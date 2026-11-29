@@ -55,3 +55,31 @@
  pz.onclick=function(){paused=!paused;pz.textContent=paused?'▶':'❚❚';pz.setAttribute('aria-label',paused?'Reanudar la secuencia de fotografías':'Pausar la secuencia de fotografías');loop()};
  document.addEventListener('visibilitychange',loop);loop();
 })();
+
+// 4) Modal "Hablemos" (por pasos; prototipo sin envío)
+(function(){
+ var d=document.getElementById('mdl');
+ if(!d||typeof d.showModal!=='function')return;
+ var f=document.getElementById('mf'),panes=[].slice.call(d.querySelectorAll('.mdl-pane')),n=document.getElementById('mdl-n'),
+  q=document.getElementById('mdl-q'),sub=document.getElementById('mdl-sub'),nx=document.getElementById('mdl-next'),bk=document.getElementById('mdl-back'),ok=document.getElementById('mdl-ok'),
+  Q=['¿Qué quieres entender?','¿Para qué ámbito?','¿Cómo te contactamos?'],step=0,last=null;
+ function valid(){
+  if(step<2)return !!f.querySelector('.mdl-pane[data-step="'+(step+1)+'"] input:checked');
+  return !!f.n.value.trim()&&/\S+@\S+\.\S+/.test(f.e.value)}
+ function show(i,focus){step=i;panes.forEach(function(p,k){p.hidden=k!==i});
+  n.textContent=(i+1)+' DE 3';q.textContent=Q[i];sub.hidden=i>0;ok.textContent='';
+  bk.hidden=i===0;nx.firstChild.nodeValue=i===2?'Enviar ':'Continuar ';nx.disabled=!valid();
+  if(focus)q.focus()}
+ function open(){last=document.activeElement;f.reset();show(0,false);d.showModal();document.documentElement.classList.add('mdl-open');q.focus()}
+ function close(){d.close()}
+ d.addEventListener('close',function(){document.documentElement.classList.remove('mdl-open');if(last&&last.focus)last.focus()});
+ d.addEventListener('click',function(e){if(e.target===d||!e.target.closest('.mdl-card'))close()});
+ document.getElementById('mdl-x').onclick=close;
+ document.querySelectorAll('[data-modal]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
+ f.addEventListener('input',function(){nx.disabled=!valid()});
+ f.addEventListener('change',function(){nx.disabled=!valid()});
+ bk.onclick=function(){show(step-1,true)};
+ f.onsubmit=function(e){e.preventDefault();if(!valid()){ok.textContent='Escribe tu nombre y un correo válido para continuar.';return}
+  if(step<2){show(step+1,true);return}
+  ok.textContent='Gracias, '+f.n.value.trim()+'. En la versión final tu mensaje llegará al equipo.';nx.disabled=true}
+})();

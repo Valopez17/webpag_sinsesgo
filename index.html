@@ -32,7 +32,7 @@
   <h1 class="hl"><span class="w w1">Entender</span><span class="w w2">cómo</span><span class="w w3">decide</span><span class="w w4" aria-live="polite"><span id="vw">México</span></span></h1>
   <div class="h2-foot">
    <p>20 años de investigación electoral y opinión pública.</p>
-   <a class="btn primary" href="#contacto">Hablemos <i>→</i></a>
+   <a class="btn primary" href="#contacto" data-modal>Hablemos <i>→</i></a>
    <button class="pz" id="pz" type="button" aria-label="Pausar la secuencia de fotografías">❚❚</button>
   </div>
  </div>
@@ -55,7 +55,7 @@
    <span class="kicker" data-r>Servicios</span>
    <h2 data-split id="s-t">Qué hacemos</h2>
    <p class="lede" data-r>Investigación pensada para una decisión concreta: saber dónde está el electorado y por qué.</p>
-   <p style="margin-top:32px" data-r><a class="btn" href="#contacto">Cuéntanos tu caso <i>→</i></a></p>
+   <p style="margin-top:32px" data-r><a class="btn" href="#contacto" data-modal>Cuéntanos tu caso <i>→</i></a></p>
   </div>
   <div class="svc-list" data-stagger>
    <div class="svc" data-open="true"><button aria-expanded="true" aria-controls="p1" id="b1"><h3>Encuestas preelectorales</h3><span class="pm" aria-hidden="true">+</span></button>
@@ -164,6 +164,49 @@
   <div class="legal small"><span>© 2026 Sin Sesgo. Todos los derechos reservados.</span></div>
  </div>
 </footer>
+
+<dialog class="mdl" id="mdl" aria-labelledby="mdl-q">
+ <div class="mdl-card">
+  <div class="mdl-main">
+   <form id="mf" novalidate>
+    <p class="mdl-step"><span id="mdl-n">1 DE 3</span></p>
+    <p class="mdl-sub" id="mdl-sub">Tres preguntas cortas para orientar la conversación.</p>
+    <h2 class="mdl-q" id="mdl-q" tabindex="-1">¿Qué quieres entender?</h2>
+    <div class="mdl-pane" data-step="1">
+     <div class="opts" role="radiogroup" aria-labelledby="mdl-q">
+      <label><input type="radio" name="s" value="Encuestas preelectorales"><span>Encuestas preelectorales</span></label>
+      <label><input type="radio" name="s" value="Encuestas de entrada"><span>Encuestas de entrada</span></label>
+      <label><input type="radio" name="s" value="Encuestas de salida"><span>Encuestas de salida</span></label>
+      <label><input type="radio" name="s" value="Conteos rápidos"><span>Conteos rápidos</span></label>
+      <label><input type="radio" name="s" value="Aún no lo sé"><span>Aún no lo sé</span></label>
+     </div>
+    </div>
+    <div class="mdl-pane" data-step="2" hidden>
+     <div class="opts" role="radiogroup" aria-labelledby="mdl-q">
+      <label><input type="radio" name="a" value="Federal"><span>Federal</span></label>
+      <label><input type="radio" name="a" value="Estatal"><span>Estatal</span></label>
+      <label><input type="radio" name="a" value="Municipal o local"><span>Municipal o local</span></label>
+      <label><input type="radio" name="a" value="Aún no lo sé"><span>Aún no lo sé</span></label>
+     </div>
+    </div>
+    <div class="mdl-pane" data-step="3" hidden>
+     <div class="flds">
+      <label>Nombre<input name="n" autocomplete="name"></label>
+      <label>Correo electrónico<input name="e" type="email" autocomplete="email"></label>
+      <label>Mensaje (opcional)<textarea name="m" rows="2"></textarea></label>
+     </div>
+     <p id="mdl-ok" role="status"></p>
+    </div>
+    <div class="mdl-foot">
+     <button type="button" class="mdl-back" id="mdl-back" hidden>Atrás</button>
+     <button type="submit" class="btn primary" id="mdl-next" disabled>Continuar <i>→</i></button>
+    </div>
+   </form>
+  </div>
+  <div class="mdl-img" aria-hidden="true"></div>
+  <button type="button" class="mdl-x" id="mdl-x" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ </div>
+</dialog>
 
 <script src="assets/js/main.js"></script>
 </body>
