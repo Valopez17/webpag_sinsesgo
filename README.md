@@ -108,6 +108,7 @@ Pendiente: cargos (no se muestran hasta confirmarse) y la página "Conoce al equ
 
 ## Historial reciente
 
+- **v0.9:** se elimina la sección "Las personas detrás de los datos" (retratos, nombres y enlace "Conoce al equipo"), junto con su CSS y la tipografía Caveat. Los retratos siguen guardados en `assets/img/team/` por si se retoma. Queda el bloque de texto "Equipo" dentro de "Por qué Sin Sesgo".
 - **v0.8.1:** se elimina la rayita inclinada que antecedía a las etiquetas de sección (`.kicker`); las etiquetas quedan alineadas con el titular.
 - **v0.8:** los botones "Hablemos" del hero y "Cuéntanos tu caso" (servicios) abren un modal por pasos (`<dialog>` nativo: Esc, foco atrapado, bloqueo de scroll): 1) qué quiere entender, 2) ámbito, 3) nombre y correo. Imagen lateral con la fotografía del Zócalo (oculta en móvil). Sin JavaScript o sin soporte de `<dialog>`, los enlaces llevan a `#contacto`. El formulario del cierre coral se conserva tal cual. Sigue sin backend: el envío es de prototipo.
 - **v0.7.1:** "En territorio" a 88vh y cierre coral a 100svh en desktop.
