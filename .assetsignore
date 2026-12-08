@@ -1,0 +1,17 @@
+# Archivos que NO se publican en Cloudflare (siguen en el repositorio)
+.assetsignore
+.gitignore
+.git
+.github
+node_modules
+wrangler.jsonc
+wrangler.json
+wrangler.toml
+README.md
+docs
+
+# Imágenes que la web ya no utiliza
+assets/img/logo-original.png
+assets/img/wordmark-ink.png
+assets/img/wordmark-ivory.png
+assets/img/team

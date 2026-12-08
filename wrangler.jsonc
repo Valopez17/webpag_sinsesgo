@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sinsesgo",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    // El sitio es estático: se sirve la raíz del repositorio.
+    // Lo que no es parte de la web se excluye en .assetsignore.
+    "directory": "./"
+  }
+}

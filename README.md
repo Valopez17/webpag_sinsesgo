@@ -106,8 +106,20 @@ Pendiente: cargos (no se muestran hasta confirmarse) y la página "Conoce al equ
 3. Extraer header y footer a plantillas compartidas cuando existan varias páginas.
 4. Auditoría de rendimiento y accesibilidad con el contenido final.
 
+## Despliegue en Cloudflare (Workers Static Assets)
+
+El sitio es estático y no tiene paso de compilación. Se despliega con la integración automática de Cloudflare con GitHub.
+
+- `wrangler.jsonc`: proyecto `sinsesgo`; sirve la raíz del repositorio (`"directory": "./"`), por lo que todas las rutas relativas (`assets/css`, `assets/js`, `assets/img`) se conservan idénticas.
+- `.assetsignore`: excluye de la publicación lo que no es web (README, `docs/`, archivos de configuración e imágenes sin uso). Siguen en el repositorio.
+- Peso: el archivo más grande publicado es `plaza-caminando.png` (~2.4 MiB); el límite de Cloudflare es 25 MiB por archivo. No hay videos.
+- Sin formularios de terceros: el formulario sigue siendo de prototipo, sin backend.
+
+Configuración en Cloudflare (Workers & Pages → Create → Import a repository): repositorio `Valopez17/webpag_sinsesgo`, rama `main`, nombre del proyecto `sinsesgo` (debe coincidir con `name` de `wrangler.jsonc`), comando de build vacío y comando de deploy `npx wrangler deploy`. Cada push a `main` publica de nuevo.
+
 ## Historial reciente
 
+- **v1.0:** configuración para Cloudflare Workers Static Assets (`wrangler.jsonc` y `.assetsignore`). Sin cambios de diseño, textos, animaciones ni comportamiento.
 - **v0.9.1:** el paso 3 del modal "Hablemos" incluye el campo opcional "Celular o WhatsApp" (`type="tel"`, teclado numérico en móvil).
 - **v0.9:** se elimina la sección "Las personas detrás de los datos" (retratos, nombres y enlace "Conoce al equipo"), junto con su CSS y la tipografía Caveat. Los retratos siguen guardados en `assets/img/team/` por si se retoma. Queda el bloque de texto "Equipo" dentro de "Por qué Sin Sesgo".
 - **v0.8.1:** se elimina la rayita inclinada que antecedía a las etiquetas de sección (`.kicker`); las etiquetas quedan alineadas con el titular.
