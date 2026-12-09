@@ -119,6 +119,7 @@ Configuración en Cloudflare (Workers & Pages → Create → Import a repository
 
 ## Historial reciente
 
+- **v1.1:** ajustes de móvil y contacto. (1) El titular del hero ya no se corta en 320–430 px: la palabra rotativa podía no partirse por una regla de especificidad y "compradores" sobresalía; ahora parte la línea y, solo para "los compradores", reduce la sangría lo necesario. Desktop sin cambios. (2) Concordancia: el verbo rotatorio es `decide` con México y la Gen Z, y `deciden` con los compradores ("Entender cómo deciden los compradores"). (3) `contacto@sinsesgo.com` como `mailto` en contacto y footer. (4) Espacio oculto (`hidden`, `data-wa`) para WhatsApp Business: se activa poniendo el número en `https://wa.me/52XXXXXXXXXX` y quitando `hidden`. (5) Los formularios ya no simulan un envío exitoso: avisan que aún no envían y remiten al correo. Propuesta de integración en `docs/propuesta-formulario.md` (no implementada).
 - **v1.0:** configuración para Cloudflare Workers Static Assets (`wrangler.jsonc` y `.assetsignore`). Sin cambios de diseño, textos, animaciones ni comportamiento.
 - **v0.9.1:** el paso 3 del modal "Hablemos" incluye el campo opcional "Celular o WhatsApp" (`type="tel"`, teclado numérico en móvil).
 - **v0.9:** se elimina la sección "Las personas detrás de los datos" (retratos, nombres y enlace "Conoce al equipo"), junto con su CSS y la tipografía Caveat. Los retratos siguen guardados en `assets/img/team/` por si se retoma. Queda el bloque de texto "Equipo" dentro de "Por qué Sin Sesgo".

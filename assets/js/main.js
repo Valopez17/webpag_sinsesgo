@@ -41,16 +41,19 @@
  // form (prototype, no network)
  document.getElementById('cf').onsubmit=function(e){e.preventDefault();var f=e.target,ok=document.getElementById('ok');
   if(!f.n.value.trim()||!/\S+@\S+\.\S+/.test(f.e.value)){ok.textContent='Escribe tu nombre y un correo válido para continuar.';return}
-  ok.textContent='Gracias, '+f.n.value.trim()+'. En la versión final tu mensaje llegará al equipo.';f.reset()};
+  ok.textContent='Este formulario todavía no envía mensajes. Escríbenos a contacto@sinsesgo.com.'};
 
 })();
 
 (function(){
  var hd=document.querySelector('header'),hero=document.getElementById('hero');
  function sc(){hd.classList.toggle('solid',scrollY>hero.offsetHeight-90)}addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
- var S=[].slice.call(hero.querySelectorAll('.s')),W=['México','la Gen Z','los compradores'],vw=document.getElementById('vw'),pz=document.getElementById('pz'),i=0,paused=false,t;
+ var S=[].slice.call(hero.querySelectorAll('.s')),W=['México','la Gen Z','los compradores'],V=['decide','decide','deciden'],vw=document.getElementById('vw'),vb=document.getElementById('vb'),w4=hero.querySelector('.w4'),pz=document.getElementById('pz'),i=0,paused=false,t;
  function go(){var n=(i+1)%S.length;S[i].classList.remove('on');S[n].classList.add('on');
-  vw.classList.add('out');setTimeout(function(){vw.textContent=W[n];vw.classList.remove('out');vw.classList.add('pre');void vw.offsetWidth;vw.classList.remove('pre')},280);i=n}
+  var ch=vb.textContent!==V[n];vw.classList.add('out');if(ch)vb.classList.add('out');
+  setTimeout(function(){vw.textContent=W[n];w4.classList.toggle('lg',n===2);vw.classList.remove('out');vw.classList.add('pre');
+   if(ch){vb.textContent=V[n];vb.classList.remove('out');vb.classList.add('pre')}
+   void vw.offsetWidth;vw.classList.remove('pre');vb.classList.remove('pre')},280);i=n}
  function loop(){clearTimeout(t);if(paused||document.hidden)return;t=setTimeout(function(){go();loop()},4500)}
  pz.onclick=function(){paused=!paused;pz.textContent=paused?'▶':'❚❚';pz.setAttribute('aria-label',paused?'Reanudar la secuencia de fotografías':'Pausar la secuencia de fotografías');loop()};
  document.addEventListener('visibilitychange',loop);loop();
@@ -81,5 +84,5 @@
  bk.onclick=function(){show(step-1,true)};
  f.onsubmit=function(e){e.preventDefault();if(!valid()){ok.textContent='Escribe tu nombre y un correo válido para continuar.';return}
   if(step<2){show(step+1,true);return}
-  ok.textContent='Gracias, '+f.n.value.trim()+'. En la versión final tu mensaje llegará al equipo.';nx.disabled=true}
+  ok.textContent='Este formulario todavía no envía mensajes. Escríbenos a contacto@sinsesgo.com.'}
 })();

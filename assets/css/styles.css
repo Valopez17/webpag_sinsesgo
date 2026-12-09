@@ -130,9 +130,9 @@ nav a:not(.btn){background-image:linear-gradient(currentColor,currentColor)}
 .hl{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;font:500 clamp(44px,6.5vw,112px)/1.02 "Inter Tight",var(--sans);letter-spacing:-.045em;text-shadow:0 1px 24px rgba(0,0,0,.25)}
 .hl .w{display:block;white-space:nowrap}
 .w1{grid-column:1/6}.w2{grid-column:2/7}.w3{grid-column:4/9}.w4{grid-column:5/13}
-#vw{display:inline-block;transition:opacity .28s ease,transform .28s ease}
-#vw.out{opacity:0;transform:translateY(-.14em)}
-#vw.pre{opacity:0;transform:translateY(.14em);transition:none}
+#vw,#vb{display:inline-block;transition:opacity .28s ease,transform .28s ease}
+#vw.out,#vb.out{opacity:0;transform:translateY(-.14em)}
+#vw.pre,#vb.pre{opacity:0;transform:translateY(.14em);transition:none}
 .h2-foot{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end;border-top:1px solid rgba(255,255,255,.55);padding-top:22px}
 .h2-foot p{grid-column:1/5;font:400 clamp(16px,1.35vw,20px)/1.45 "Inter Tight",var(--sans);max-width:20em}
 .h2-foot .btn{grid-column:5/10;justify-self:start}
@@ -143,10 +143,11 @@ nav a:not(.btn){background-image:linear-gradient(currentColor,currentColor)}
  .hero2{min-height:600px}
  .slides .s{background-position:var(--pm)}
  .hl{display:block;font-size:clamp(46px,13.2vw,76px);line-height:1}
- .w2{padding-left:5vw}.w3{padding-left:10vw}.w4{padding-left:15vw;white-space:normal;min-height:2em}
+ .w2{padding-left:5vw}.w3{padding-left:10vw}.hl .w4{padding-left:15vw;white-space:normal;min-height:2em}
+ .hl .w4.lg{padding-left:clamp(0px,calc(100vw - 2*var(--pad) - 6.1em),15vw)}
  .h2-foot{grid-template-columns:1fr auto;row-gap:18px}
  .h2-foot p{grid-column:1/-1;max-width:none}.h2-foot .btn{grid-column:1/2}.pz{grid-column:2/3}}
-@media(prefers-reduced-motion:reduce){.slides .s.on{transform:none}#vw.out,#vw.pre{transform:none}}
+@media(prefers-reduced-motion:reduce){.slides .s.on{transform:none}#vw.out,#vw.pre,#vb.out,#vb.pre{transform:none}}
 
 /* ---------- Animaciones de entrada ----------
    Solo con JS (html.js) y sin preferencia de movimiento reducido.
@@ -264,3 +265,11 @@ html.mdl-open{overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.mdl-card,.mdl::backdrop,.mdl-pane{transition:none;animation:none}.mdl-card{opacity:1;transform:none}}
 .mdl-foot .btn:hover{color:var(--ivory)}
+
+/* ---------- Contacto directo (correo y WhatsApp) ---------- */
+.direct{margin:22px 0 0;font-weight:700;font-size:17px}
+.direct[hidden]{display:none}
+.direct a,footer li a[href^="mailto"]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;transition:text-decoration-thickness .25s}
+.direct a:hover,footer li a[href^="mailto"]:hover{text-decoration-thickness:3px}
+footer li[hidden]{display:none}
+footer ul+h3{margin-top:26px}
