@@ -47,8 +47,8 @@ Las tipografías se cargan desde Google Fonts, así que se necesita conexión pa
 | `--ink` | `#17212B` | Texto, fondos oscuros |
 | `--ivory` | `#F3F0E9` | Fondo base |
 | `--blue` | `#C4D7E4` | Sección de método, acentos sobre oscuro |
-| `--coral` | `#A8A4CE` | Acento (lavanda ahumado): acción y cierre comercial |
-| `--coral-d` | `#8F8AB8` | Acento profundo: hover y detalles; `#D8D4EA` disponible para fondos sutiles |
+| `--coral` | `#DFFF80` | Acento (verde ácido): acción y cierre comercial |
+| `--coral-d` | `#6E8A12` | Acento profundo: hover, foco y detalles finos sobre fondos claros |
 
 **Tipografía:** Instrument Serif (titulares de sección y numerales), Manrope (texto, botones, etiquetas) e Inter Tight (titular del hero).
 
