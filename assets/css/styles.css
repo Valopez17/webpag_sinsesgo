@@ -273,3 +273,9 @@ html.mdl-open{overflow:hidden}
 .direct a:hover,footer li a[href^="mailto"]:hover{text-decoration-thickness:3px}
 footer li[hidden]{display:none}
 footer ul+h3{margin-top:26px}
+
+/* ---------- Formularios: honeypot, Turnstile y estados de envío ---------- */
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.ts{min-height:0}
+.ts iframe{max-width:100%}
+#cf .btn:disabled,.mdl-foot .btn:disabled{cursor:progress}

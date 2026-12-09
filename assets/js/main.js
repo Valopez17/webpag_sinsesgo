@@ -38,10 +38,6 @@
  ul.onclick=function(e){if(e.target.closest('a'))setMenu(false)};
  addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
  document.querySelectorAll('.svc>button').forEach(function(b){b.onclick=function(){var s=b.parentElement,o=s.dataset.open!=='true';s.dataset.open=o;b.setAttribute('aria-expanded',o)}});
- // form (prototype, no network)
- document.getElementById('cf').onsubmit=function(e){e.preventDefault();var f=e.target,ok=document.getElementById('ok');
-  if(!f.n.value.trim()||!/\S+@\S+\.\S+/.test(f.e.value)){ok.textContent='Escribe tu nombre y un correo válido para continuar.';return}
-  ok.textContent='Este formulario todavía no envía mensajes. Escríbenos a contacto@sinsesgo.com.'};
 
 })();
 
@@ -59,30 +55,95 @@
  document.addEventListener('visibilitychange',loop);loop();
 })();
 
+// 3b) Envío de formularios: Cloudflare Turnstile + POST /api/contact (Worker "sinsesgo")
+//     La Site Key es pública. El secreto (TURNSTILE_SECRET_KEY) vive solo en Cloudflare.
+(function(){
+ var KEY='0x4AAAAAAGnyKYaHKOpj60kl',ACTION='contact',loading=null;
+ var NET='No pudimos enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo, o escríbenos a contacto@sinsesgo.com.';
+ var CHK='No pudimos completar la verificación de seguridad. Recarga la página e inténtalo de nuevo, o escríbenos a contacto@sinsesgo.com.';
+ function load(){
+  if(window.turnstile)return Promise.resolve();
+  if(!loading)loading=new Promise(function(res,rej){var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=res;s.onerror=function(){loading=null;rej(new Error('turnstile'))};document.head.appendChild(s)});
+  return loading}
+ function Widget(box){
+  var id=null,tok='',waiting=[],self=this;
+  function flush(v){var w=waiting;waiting=[];w.forEach(function(f){f(v)})}
+  self.ensure=function(){
+   if(id!==null)return Promise.resolve();
+   return load().then(function(){
+    if(id!==null)return;
+    id=window.turnstile.render(box,{sitekey:KEY,action:ACTION,theme:'light',size:'flexible',language:'es',appearance:'interaction-only',
+     callback:function(t){tok=t;flush(t)},
+     'expired-callback':function(){tok=''},
+     'timeout-callback':function(){tok=''},
+     'error-callback':function(){tok=''}})})};
+  // Cada token es de un solo uso: tras cada intento (éxito o error) se pide uno nuevo con reset().
+  self.reset=function(){tok='';if(id!==null&&window.turnstile)window.turnstile.reset(id)};
+  self.token=function(){
+   if(tok)return Promise.resolve(tok);
+   return self.ensure().then(function(){
+    if(tok)return tok;
+    return new Promise(function(res){var done=false,to=setTimeout(function(){if(!done){done=true;res(null)}},20000);
+     waiting.push(function(v){if(!done){done=true;clearTimeout(to);res(v)}})})
+   }).catch(function(){return null})}}
+ // ui: { status(msg), busy(bool, sent), success() }
+ function submit(w,payload,ui){
+  ui.busy(true);ui.status('Verificando…');
+  return w.token().then(function(t){
+   if(!t){ui.status(CHK);return false}
+   ui.status('Enviando…');payload.turnstileToken=t;
+   var ac=new AbortController(),to=setTimeout(function(){ac.abort()},20000);
+   return fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:ac.signal,credentials:'same-origin'})
+    .then(function(r){clearTimeout(to);return r.json().catch(function(){return null}).then(function(d){return {r:r,d:d}})})
+    .then(function(x){
+     if(x.r.ok&&x.d&&x.d.ok===true){ui.success();return true}
+     var m=x.d&&x.d.message;
+     if(x.d&&x.d.fields){var k=Object.keys(x.d.fields)[0];if(k)m=x.d.fields[k]}
+     ui.status(m||NET);return false})
+  }).catch(function(){ui.status(NET);return false})
+  .then(function(ok){w.reset();ui.busy(false,ok);return ok})}
+ window.SSForm={Widget:Widget,submit:submit};
+
+ // Formulario de la sección de contacto
+ var cf=document.getElementById('cf');if(!cf)return;
+ var ok=document.getElementById('ok'),btn=cf.querySelector('button[type=submit]'),cw=new Widget(document.getElementById('ts-cf'));
+ if('IntersectionObserver' in window){new IntersectionObserver(function(en,o){if(en[0].isIntersecting){cw.ensure().catch(function(){});o.disconnect()}},{rootMargin:'600px'}).observe(cf)}
+ var busy=false;
+ cf.onsubmit=function(e){e.preventDefault();if(busy)return;
+  if(!cf.n.value.trim()||!/\S+@\S+\.\S+/.test(cf.e.value)){ok.textContent='Escribe tu nombre y un correo válido para continuar.';return}
+  submit(cw,{name:cf.n.value,email:cf.e.value,interest:cf.s.value,message:cf.m.value,website:cf.website.value},
+   {status:function(m){ok.textContent=m},busy:function(b){busy=b;btn.disabled=b},
+    success:function(){ok.textContent='Gracias. Recibimos tu mensaje.';cf.reset()}})}
+})();
+
 // 4) Modal "Hablemos" (por pasos; prototipo sin envío)
 (function(){
  var d=document.getElementById('mdl');
  if(!d||typeof d.showModal!=='function')return;
  var f=document.getElementById('mf'),panes=[].slice.call(d.querySelectorAll('.mdl-pane')),n=document.getElementById('mdl-n'),
   q=document.getElementById('mdl-q'),sub=document.getElementById('mdl-sub'),nx=document.getElementById('mdl-next'),bk=document.getElementById('mdl-back'),ok=document.getElementById('mdl-ok'),
-  Q=['¿Qué quieres entender?','¿Para qué ámbito?','¿Cómo te contactamos?'],step=0,last=null;
+  Q=['¿Qué quieres entender?','¿Para qué ámbito?','¿Cómo te contactamos?'],step=0,last=null,busy=false,mw=window.SSForm?new window.SSForm.Widget(document.getElementById('ts-mf')):null;
  function valid(){
   if(step<2)return !!f.querySelector('.mdl-pane[data-step="'+(step+1)+'"] input:checked');
   return !!f.n.value.trim()&&/\S+@\S+\.\S+/.test(f.e.value)}
- function show(i,focus){step=i;panes.forEach(function(p,k){p.hidden=k!==i});
+ function show(i,focus){step=i;if(i===2&&mw)mw.ensure().catch(function(){});panes.forEach(function(p,k){p.hidden=k!==i});
   n.textContent=(i+1)+' DE 3';q.textContent=Q[i];sub.hidden=i>0;ok.textContent='';
   bk.hidden=i===0;nx.firstChild.nodeValue=i===2?'Enviar ':'Continuar ';nx.disabled=!valid();
   if(focus)q.focus()}
- function open(){last=document.activeElement;f.reset();show(0,false);d.showModal();document.documentElement.classList.add('mdl-open');q.focus()}
+ function open(){last=document.activeElement;f.reset();if(mw)mw.reset();show(0,false);d.showModal();document.documentElement.classList.add('mdl-open');q.focus()}
  function close(){d.close()}
  d.addEventListener('close',function(){document.documentElement.classList.remove('mdl-open');if(last&&last.focus)last.focus()});
  d.addEventListener('click',function(e){if(e.target===d||!e.target.closest('.mdl-card'))close()});
  document.getElementById('mdl-x').onclick=close;
  document.querySelectorAll('[data-modal]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
- f.addEventListener('input',function(){nx.disabled=!valid()});
- f.addEventListener('change',function(){nx.disabled=!valid()});
+ f.addEventListener('input',function(){nx.disabled=busy||!valid()});
+ f.addEventListener('change',function(){nx.disabled=busy||!valid()});
  bk.onclick=function(){show(step-1,true)};
- f.onsubmit=function(e){e.preventDefault();if(!valid()){ok.textContent='Escribe tu nombre y un correo válido para continuar.';return}
+ f.onsubmit=function(e){e.preventDefault();if(busy)return;if(!valid()){ok.textContent='Escribe tu nombre y un correo válido para continuar.';return}
   if(step<2){show(step+1,true);return}
-  ok.textContent='Este formulario todavía no envía mensajes. Escríbenos a contacto@sinsesgo.com.'}
+  var S=window.SSForm;if(!S){ok.textContent='No pudimos enviar tu mensaje. Escríbenos a contacto@sinsesgo.com.';return}
+  var sv=f.querySelector('input[name=s]:checked'),av=f.querySelector('input[name=a]:checked');
+  S.submit(mw,{name:f.n.value,email:f.e.value,phone:f.t.value,message:f.m.value,interest:sv?sv.value:'',scope:av?av.value:'',website:f.website.value},
+   {status:function(m){ok.textContent=m},busy:function(b,sent){busy=b;nx.disabled=b||!!sent||!valid()},
+    success:function(){ok.textContent='Gracias. Recibimos tu mensaje.';f.reset()}})}
 })();

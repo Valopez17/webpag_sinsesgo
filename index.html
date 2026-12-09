@@ -123,8 +123,9 @@
     <label>Correo electrónico<input name="e" type="email" autocomplete="email"></label>
     <label>Interés<select name="s"><option>Encuestas preelectorales</option><option>Encuestas de entrada</option><option>Encuestas de salida</option><option>Conteos rápidos</option><option>Aún no lo sé</option></select></label>
     <label>Mensaje<textarea name="m" rows="3"></textarea></label>
-    <div><button class="btn solid" type="submit">Enviar mensaje <i>→</i></button></div>
-    <p id="ok" role="status"></p>
+    <div class="hp" aria-hidden="true"><label>No rellenar este campo<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div><button class="btn solid" type="submit">Enviar mensaje <i>→</i></button><div class="ts" id="ts-cf"></div></div>
+    <p id="ok" role="status" aria-live="polite"></p>
    </form>
   </div>
  </div>
@@ -176,7 +177,9 @@
       <label>Celular o WhatsApp (opcional)<input name="t" type="tel" inputmode="tel" autocomplete="tel"></label>
       <label>Mensaje (opcional)<textarea name="m" rows="2"></textarea></label>
      </div>
-     <p id="mdl-ok" role="status"></p>
+     <div class="hp" aria-hidden="true"><label>No rellenar este campo<input name="website" tabindex="-1" autocomplete="off"></label></div>
+     <p id="mdl-ok" role="status" aria-live="polite"></p>
+     <div class="ts" id="ts-mf"></div>
     </div>
     <div class="mdl-foot">
      <button type="button" class="mdl-back" id="mdl-back" hidden>Atrás</button>

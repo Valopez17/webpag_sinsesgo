@@ -3,12 +3,21 @@
 .gitignore
 .git
 .github
+.wrangler
+.dev.vars
+.dev.vars.*
+.env
+.env.*
 node_modules
+package.json
+package-lock.json
 wrangler.jsonc
 wrangler.json
 wrangler.toml
 README.md
 docs
+src
+tests
 
 # Imágenes que la web ya no utiliza
 assets/img/logo-original.png

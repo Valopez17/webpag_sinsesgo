@@ -1,10 +1,34 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sinsesgo",
+  "main": "src/worker.js",
   "compatibility_date": "2025-01-01",
+
+  // Sitio estático: se sirve la raíz del repositorio. Lo que no es parte de la web
+  // (código del Worker, pruebas, documentación, configuración) se excluye en .assetsignore.
+  // Solo /api/* pasa primero por el Worker; el resto lo sirven los assets directamente.
   "assets": {
-    // El sitio es estático: se sirve la raíz del repositorio.
-    // Lo que no es parte de la web se excluye en .assetsignore.
-    "directory": "./"
-  }
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Cloudflare Email Sending. El binding solo puede enviar a contacto@sinsesgo.com
+  // y únicamente desde notificaciones@notify.sinsesgo.com.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "contacto@sinsesgo.com",
+      "allowed_sender_addresses": ["notificaciones@notify.sinsesgo.com"],
+      "remote": true
+    }
+  ],
+
+  // Variables públicas (no sensibles). El secreto TURNSTILE_SECRET_KEY NO va aquí:
+  // se configura en Cloudflare (ver docs/formulario-contacto.md).
+  "vars": {
+    "ALLOWED_HOSTNAMES": "sinsesgo.com,www.sinsesgo.com"
+  },
+
+  "observability": { "enabled": true }
 }

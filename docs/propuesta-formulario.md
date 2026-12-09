@@ -1,4 +1,6 @@
-# Propuesta: formulario de contacto funcional (no implementada)
+# Propuesta: formulario de contacto funcional (SUPERADA)
+
+> Esta propuesta ya fue implementada con Cloudflare Email Sending (binding `send_email`) y Turnstile. Ver `formulario-contacto.md`.
 
 Estado actual: el sitio se sirve con Cloudflare Workers Static Assets (`wrangler.jsonc`, proyecto `sinsesgo`). Los formularios (sección de contacto y modal "Hablemos") **no envían nada**: validan y muestran un aviso honesto con el correo `contacto@sinsesgo.com`. No hay credenciales en el repositorio.
 
