@@ -67,7 +67,13 @@ Sin Sesgo Consulting, S.C. adoptará medidas administrativas y técnicas razonab
 
 El sitio utiliza tecnologías necesarias para su funcionamiento, seguridad y prevención de actividades automatizadas abusivas, incluyendo Cloudflare Turnstile.
 
-El uso de tecnologías adicionales de medición o análisis de navegación será informado mediante la actualización correspondiente de este aviso.
+Asimismo, utilizamos Cloudflare Web Analytics para obtener estadísticas de navegación, tales como visitas, páginas consultadas, procedencia geográfica aproximada y métricas de rendimiento, con la finalidad de evaluar y mejorar nuestro sitio web.
+
+De acuerdo con la documentación de Cloudflare, este servicio de analítica no utiliza cookies ni mecanismos de identificación persistente para realizar un seguimiento individual de los visitantes.
+
+La información adicional sobre estas tecnologías puede consultarse en https://www.cloudflare.com/privacypolicy/.
+
+El uso de tecnologías adicionales de medición o análisis será informado mediante la actualización correspondiente de este aviso.
 
 ### 8. Modificaciones al aviso de privacidad
 

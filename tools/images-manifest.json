@@ -1,0 +1,226 @@
+{
+ "orig:zocalo.jpg": {
+  "file": "assets/img/photos/zocalo.jpg",
+  "bytes": 143287,
+  "size": [
+   1122,
+   1402
+  ]
+ },
+ "hero-zocalo-d.7d98deb2.avif": {
+  "file": "assets/img/opt/hero-zocalo-d.7d98deb2.avif",
+  "bytes": 103940,
+  "size": [
+   1122,
+   1402
+  ],
+  "psnr_db": 41.04,
+  "ssim": 0.9877
+ },
+ "hero-zocalo-d.7a01c0ec.webp": {
+  "file": "assets/img/opt/hero-zocalo-d.7a01c0ec.webp",
+  "bytes": 128806,
+  "size": [
+   1122,
+   1402
+  ],
+  "psnr_db": 40.32,
+  "ssim": 0.9673
+ },
+ "hero-zocalo-m.a101c7fc.avif": {
+  "file": "assets/img/opt/hero-zocalo-m.a101c7fc.avif",
+  "bytes": 54829,
+  "size": [
+   900,
+   1125
+  ],
+  "psnr_db": 37.82,
+  "ssim": 0.9536
+ },
+ "hero-zocalo-m.453fb5f7.webp": {
+  "file": "assets/img/opt/hero-zocalo-m.453fb5f7.webp",
+  "bytes": 87114,
+  "size": [
+   900,
+   1125
+  ],
+  "psnr_db": 39.13,
+  "ssim": 0.958
+ },
+ "orig:jovenes.jpg": {
+  "file": "assets/img/photos/jovenes.jpg",
+  "bytes": 41080,
+  "size": [
+   900,
+   1125
+  ]
+ },
+ "hero-jovenes-d.48051adb.avif": {
+  "file": "assets/img/opt/hero-jovenes-d.48051adb.avif",
+  "bytes": 25372,
+  "size": [
+   900,
+   1125
+  ],
+  "psnr_db": 44.55,
+  "ssim": 0.9904
+ },
+ "hero-jovenes-d.98335c4e.webp": {
+  "file": "assets/img/opt/hero-jovenes-d.98335c4e.webp",
+  "bytes": 27726,
+  "size": [
+   900,
+   1125
+  ],
+  "psnr_db": 44.3,
+  "ssim": 0.9847
+ },
+ "hero-jovenes-m.48051adb.avif": {
+  "file": "assets/img/opt/hero-jovenes-m.48051adb.avif",
+  "bytes": 25372,
+  "size": [
+   900,
+   1125
+  ],
+  "psnr_db": 44.55,
+  "ssim": 0.9904
+ },
+ "hero-jovenes-m.98335c4e.webp": {
+  "file": "assets/img/opt/hero-jovenes-m.98335c4e.webp",
+  "bytes": 27726,
+  "size": [
+   900,
+   1125
+  ],
+  "psnr_db": 44.3,
+  "ssim": 0.9847
+ },
+ "orig:calle.jpg": {
+  "file": "assets/img/photos/calle.jpg",
+  "bytes": 192307,
+  "size": [
+   1122,
+   1402
+  ]
+ },
+ "hero-calle-d.a2d1cd9c.avif": {
+  "file": "assets/img/opt/hero-calle-d.a2d1cd9c.avif",
+  "bytes": 127783,
+  "size": [
+   1122,
+   1402
+  ],
+  "psnr_db": 39.61,
+  "ssim": 0.9863
+ },
+ "hero-calle-d.792903b5.webp": {
+  "file": "assets/img/opt/hero-calle-d.792903b5.webp",
+  "bytes": 177088,
+  "size": [
+   1122,
+   1402
+  ],
+  "psnr_db": 39.58,
+  "ssim": 0.9787
+ },
+ "hero-calle-m.d96822c3.avif": {
+  "file": "assets/img/opt/hero-calle-m.d96822c3.avif",
+  "bytes": 83668,
+  "size": [
+   900,
+   1125
+  ],
+  "psnr_db": 36.88,
+  "ssim": 0.9708
+ },
+ "hero-calle-m.e5120d2f.webp": {
+  "file": "assets/img/opt/hero-calle-m.e5120d2f.webp",
+  "bytes": 133480,
+  "size": [
+   900,
+   1125
+  ],
+  "psnr_db": 38.34,
+  "ssim": 0.975
+ },
+ "orig:plaza-caminando.png": {
+  "file": "assets/img/photos/plaza-caminando.png",
+  "bytes": 2502304,
+  "size": [
+   1122,
+   1402
+  ]
+ },
+ "plaza-560.f13784de.avif": {
+  "file": "assets/img/opt/plaza-560.f13784de.avif",
+  "bytes": 32347,
+  "size": [
+   560,
+   700
+  ],
+  "psnr_db": 37.32,
+  "ssim": 0.9172
+ },
+ "plaza-560.fc9ec5b0.webp": {
+  "file": "assets/img/opt/plaza-560.fc9ec5b0.webp",
+  "bytes": 41632,
+  "size": [
+   560,
+   700
+  ],
+  "psnr_db": 37.93,
+  "ssim": 0.9217
+ },
+ "plaza-1122.aabbd7b5.avif": {
+  "file": "assets/img/opt/plaza-1122.aabbd7b5.avif",
+  "bytes": 132028,
+  "size": [
+   1122,
+   1402
+  ],
+  "psnr_db": 38.52,
+  "ssim": 0.9344
+ },
+ "plaza-1122.ccf0cda9.webp": {
+  "file": "assets/img/opt/plaza-1122.ccf0cda9.webp",
+  "bytes": 168266,
+  "size": [
+   1122,
+   1402
+  ],
+  "psnr_db": 38.7,
+  "ssim": 0.929
+ },
+ "orig:logo-ink.png": {
+  "file": "assets/img/logo-ink.png",
+  "bytes": 107187,
+  "size": [
+   1882,
+   648
+  ]
+ },
+ "logo-ink-560.1778fec5.webp": {
+  "file": "assets/img/opt/logo-ink-560.1778fec5.webp",
+  "bytes": 29896,
+  "size": [
+   560,
+   193
+  ]
+ },
+ "orig:logo-ivory.png": {
+  "file": "assets/img/logo-ivory.png",
+  "bytes": 106727,
+  "size": [
+   1882,
+   648
+  ]
+ },
+ "logo-ivory-560.6450b841.webp": {
+  "file": "assets/img/opt/logo-ivory-560.6450b841.webp",
+  "bytes": 38490,
+  "size": [
+   560,
+   193
+  ]
+ }
+}

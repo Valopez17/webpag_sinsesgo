@@ -78,7 +78,7 @@ test('Aviso de privacidad: contenido íntegro respecto al texto entregado', () =
   const norm = (s) => s.replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
   const mdText = norm(md.replace(/^#+\s*/gm, '').replace(/^- /gm, '').replace(/\*\*/g, ''));
   const article = aviso.match(/<article class="prose">([\s\S]*?)<\/article>/)[1];
-  const htmlText = norm(article.replace(/<[^>]+>/g, ' '));
+  const htmlText = norm(article.replace(/<\/?a\b[^>]*>/g, '').replace(/<[^>]+>/g, ' '));
   assert.equal(htmlText, mdText);
   assert.equal(attr(aviso, /<link rel="canonical" href="([^"]*)"/), 'https://sinsesgo.com/aviso-de-privacidad');
   assert.match(aviso, /<html lang="es-MX">/);
@@ -134,4 +134,31 @@ test('Sin rastreadores ni secretos; configuración del Worker intacta', () => {
     const diff = execSync(`git diff --stat HEAD -- ${f}`, { cwd: root }).toString().trim();
     assert.equal(diff, '', `${f} no debe modificarse`);
   }
+});
+
+test('Rendimiento: imágenes optimizadas publicadas, originales conservados, preload y caché', () => {
+  const css = read('assets/css/styles.css');
+  const pub = fs.readdirSync(path.join(root, 'assets/img/opt'));
+  assert.ok(pub.length >= 10);
+  // todo recurso optimizado referenciado existe y se publica (no está en .assetsignore)
+  const refs = new Set([...(index + css + aviso).matchAll(/img\/opt\/([\w.\-]+\.(?:avif|webp))/g)].map((m) => m[1]));
+  assert.ok(refs.size >= 14);
+  for (const f of refs) assert.ok(pub.includes(f), `falta ${f}`);
+  const ign = read('.assetsignore');
+  assert.ok(!/assets\/img\/opt/.test(ign) && /^tools$/m.test(ign), 'opt se publica; tools no');
+  // originales intactos en el repositorio
+  for (const f of ['zocalo.jpg', 'jovenes.jpg', 'calle.jpg', 'plaza-caminando.png']) assert.ok(fs.existsSync(path.join(root, 'assets/img/photos', f)), f);
+  for (const f of ['logo-ink.png', 'logo-ivory.png']) assert.ok(fs.existsSync(path.join(root, 'assets/img', f)), f);
+  // preload de la primera foto (móvil y escritorio) con prioridad alta y URL idéntica a la del CSS
+  const pre = [...index.matchAll(/<link rel="preload" as="image" href="([^"]+)"[^>]*fetchpriority="high"[^>]*>/g)].map((m) => m[1].replace(/^\//, ''));
+  assert.equal(pre.length, 2);
+  for (const u of pre) assert.ok(css.includes(u.replace('assets/img/', '../img/')), `el preload ${u} debe coincidir con el CSS`);
+  // las fotos 2 y 3 y la banda no se piden en la carga inicial
+  assert.ok(/\.js \.slides \.s:not\(\.on\):not\(\.rdy\)/.test(css));
+  // caché larga solo para archivos con hash en el nombre
+  const hd = read('_headers');
+  assert.ok(/\/assets\/img\/opt\/\*\s+Cache-Control: public, max-age=31536000, immutable/.test(hd));
+  for (const f of pub) assert.ok(/\.[0-9a-f]{8}\.(avif|webp)$/.test(f), `${f} debe llevar hash`);
+  // la analítica de Cloudflare no se duplica ni se agrega otra
+  assert.ok(!/cloudflareinsights|beacon\.min\.js/.test(index + aviso + read('assets/js/main.js')));
 });

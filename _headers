@@ -1,0 +1,4 @@
+# Cabeceras de caché para los recursos publicados con Cloudflare Workers Static Assets.
+# Las imágenes de assets/img/opt llevan un hash del contenido en el nombre: si cambian, cambia la URL.
+/assets/img/opt/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -50,7 +50,9 @@
   setTimeout(function(){vw.textContent=W[n];w4.classList.toggle('lg',n===2);vw.classList.remove('out');vw.classList.add('pre');
    if(ch){vb.textContent=V[n];vb.classList.remove('out');vb.classList.add('pre')}
    void vw.offsetWidth;vw.classList.remove('pre');vb.classList.remove('pre')},280);i=n}
- function loop(){clearTimeout(t);if(paused||document.hidden)return;t=setTimeout(function(){go();loop()},4500)}
+ function warm(){S.forEach(function(s){s.classList.add('rdy')});var b=document.querySelector('.band');if(b)b.classList.add('rdy')}
+ if(document.readyState==='complete')setTimeout(warm,600);else addEventListener('load',function(){setTimeout(warm,600)});
+ function loop(){clearTimeout(t);if(paused||document.hidden)return;t=setTimeout(function(){if(S[(i+1)%S.length].classList.contains('rdy'))go();loop()},4500)}
  pz.onclick=function(){paused=!paused;pz.textContent=paused?'▶':'❚❚';pz.setAttribute('aria-label',paused?'Reanudar la secuencia de fotografías':'Pausar la secuencia de fotografías');loop()};
  document.addEventListener('visibilitychange',loop);loop();
 })();
