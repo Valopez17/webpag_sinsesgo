@@ -113,7 +113,18 @@
   if(!cf.n.value.trim()||!/\S+@\S+\.\S+/.test(cf.e.value)){ok.textContent='Escribe tu nombre y un correo válido para continuar.';return}
   submit(cw,{name:cf.n.value,email:cf.e.value,interest:cf.s.value,message:cf.m.value,website:cf.website.value},
    {status:function(m){ok.textContent=m},busy:function(b){busy=b;btn.disabled=b},
-    success:function(){ok.textContent='Gracias. Recibimos tu mensaje.';cf.reset()}})}
+    success:function(){cf.reset();if(window.SSThanks&&window.SSThanks.show())ok.textContent='';else ok.textContent='Gracias. Recibimos tu mensaje.'}})}
+})();
+
+// 3c) Confirmación de envío (ventana independiente)
+(function(){
+ var t=document.getElementById('thx');
+ if(!t||typeof t.showModal!=='function')return;
+ var b=document.getElementById('thx-b');
+ t.addEventListener('close',function(){if(!document.querySelector('dialog[open]'))document.documentElement.classList.remove('mdl-open')});
+ t.addEventListener('click',function(e){if(!e.target.closest('.thx-card'))t.close()});
+ b.onclick=function(){t.close();var r=matchMedia('(prefers-reduced-motion:reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'})};
+ window.SSThanks={show:function(){document.documentElement.classList.add('mdl-open');if(!t.open)t.showModal();b.focus({preventScroll:true});return true}};
 })();
 
 // 4) Modal "Hablemos" (por pasos; prototipo sin envío)
@@ -132,7 +143,7 @@
   if(focus)q.focus()}
  function open(){last=document.activeElement;f.reset();if(mw)mw.reset();show(0,false);d.showModal();document.documentElement.classList.add('mdl-open');q.focus()}
  function close(){d.close()}
- d.addEventListener('close',function(){document.documentElement.classList.remove('mdl-open');if(last&&last.focus)last.focus()});
+ d.addEventListener('close',function(){if(!document.querySelector('dialog[open]'))document.documentElement.classList.remove('mdl-open');if(last&&last.focus)last.focus()});
  d.addEventListener('click',function(e){if(e.target===d||!e.target.closest('.mdl-card'))close()});
  document.getElementById('mdl-x').onclick=close;
  document.querySelectorAll('[data-modal]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
@@ -145,5 +156,5 @@
   var sv=f.querySelector('input[name=s]:checked'),av=f.querySelector('input[name=a]:checked');
   S.submit(mw,{name:f.n.value,email:f.e.value,phone:f.t.value,message:f.m.value,interest:sv?sv.value:'',scope:av?av.value:'',website:f.website.value},
    {status:function(m){ok.textContent=m},busy:function(b,sent){busy=b;nx.disabled=b||!!sent||!valid()},
-    success:function(){ok.textContent='Gracias. Recibimos tu mensaje.';f.reset()}})}
+    success:function(){f.reset();if(window.SSThanks){ok.textContent='';d.close();window.SSThanks.show()}else ok.textContent='Gracias. Recibimos tu mensaje.'}})}
 })();
