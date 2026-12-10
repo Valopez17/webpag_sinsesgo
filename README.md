@@ -47,8 +47,8 @@ Las tipografías se cargan desde Google Fonts, así que se necesita conexión pa
 | `--ink` | `#17212B` | Texto, fondos oscuros |
 | `--ivory` | `#F3F0E9` | Fondo base |
 | `--blue` | `#C4D7E4` | Sección de método, acentos sobre oscuro |
-| `--coral` | `#DFFF80` | Acento (verde ácido): acción y cierre comercial |
-| `--coral-d` | `#6E8A12` | Acento profundo: hover, foco y detalles finos sobre fondos claros |
+| `--coral` | `#F47755` | Acento (naranja coral): acción y cierre comercial |
+| `--coral-d` | `#B83A1E` | Coral profundo para texto sobre marfil (contraste AA) |
 
 **Tipografía:** Instrument Serif (titulares de sección y numerales), Manrope (texto, botones, etiquetas) e Inter Tight (titular del hero).
 
