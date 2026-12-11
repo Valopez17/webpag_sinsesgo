@@ -172,3 +172,10 @@ nav a[aria-current="page"]{background-size:100% 2px}
 .case.c4.agg{grid-column:10/13}
 .case.c3.agg .yr{color:var(--blue)}
 @media(max-width:960px){.case.agg{min-height:0}.case.c4.agg{grid-column:1/-1}}
+/* Hero más arriba en escritorio; foto fija mientras avanza la columna derecha; foto ya en B/N */
+@media(min-width:961px){
+ .sv-hero{padding-top:calc(92px + env(safe-area-inset-top,0px))}
+ .sv-hero .crumbs{margin-bottom:32px}
+ .sv-photo{grid-row:1/4;align-self:start;position:sticky;top:96px;min-height:0;height:min(560px,calc(100vh - 128px))}
+}
+.sv-photo img{filter:none}
