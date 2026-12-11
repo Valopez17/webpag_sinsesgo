@@ -162,3 +162,13 @@
 .case.c3 .dif{color:var(--paper);opacity:.9}
 @media(max-width:960px){.sv-stats{grid-template-columns:1fr}.sv-stats div:nth-child(2){border-right:0}.sv-stats div:last-child{padding-left:0}}
 nav a[aria-current="page"]{background-size:100% 2px}
+/* Fichas de indicadores agregados (experiencia acumulada) */
+.case.agg{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(220px,20vw,300px)}
+.case.agg .yr{display:inline-flex;align-items:center;gap:8px}
+.case.agg .pin{flex:none}
+.case.agg .fig{font-size:clamp(96px,10vw,176px);margin:28px 0 14px;display:flex;align-items:baseline}
+.case.agg .fig .u{font-size:.5em;letter-spacing:-.02em;margin-left:.04em}
+.case.agg .lbl{font-size:clamp(17px,1.4vw,21px);max-width:16em}
+.case.c4.agg{grid-column:10/13}
+.case.c3.agg .yr{color:var(--blue)}
+@media(max-width:960px){.case.agg{min-height:0}.case.c4.agg{grid-column:1/-1}}
