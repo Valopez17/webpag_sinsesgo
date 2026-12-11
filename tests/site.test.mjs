@@ -126,7 +126,20 @@ test('Archivos publicados (.assetsignore): web pública sí; código, pruebas, d
 
 test('Sin rastreadores ni secretos; configuración del Worker intacta', () => {
   const all = [index, aviso, read('assets/js/main.js'), read('assets/css/styles.css')].join('\n');
-  for (const bad of ['googletagmanager', 'google-analytics', 'gtag(', 'fbq(', 'hotjar', 'clarity.ms', 'plausible', 'segment.com']) assert.ok(!all.toLowerCase().includes(bad), bad);
+  // Única analítica permitida: Google Tag Manager (GTM-NGPRJS52) con consentimiento por defecto; sin GA4 directo ni otros rastreadores.
+  for (const bad of ['gtag/js?id=', 'google-analytics.com/analytics.js', 'fbq(', 'hotjar', 'clarity.ms', 'plausible', 'segment.com']) assert.ok(!all.toLowerCase().includes(bad), bad);
+  const pages = fs.readdirSync(root).filter((f) => f.endsWith('.html'));
+  assert.ok(pages.length >= 3);
+  for (const f of pages) {
+    const h = read(f);
+    assert.equal((h.match(/googletagmanager\.com\/gtm\.js\?id=/g) || []).length, 1, `${f}: un solo GTM`);
+    assert.match(h, /'dataLayer','GTM-NGPRJS52'\)/, `${f}: contenedor GTM`);
+    assert.match(h, /<body[^>]*>\n<!-- Google Tag Manager \(noscript\) -->\n<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=GTM-NGPRJS52"/, `${f}: noscript tras <body>`);
+    const c = h.indexOf("gtag('consent','default'"), g = h.indexOf('googletagmanager.com/gtm.js');
+    assert.ok(c > -1 && c < g, `${f}: consentimiento antes de GTM`);
+    assert.match(h, /ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'/, `${f}: publicidad desactivada`);
+    assert.ok(h.indexOf('googletagmanager.com/gtm.js') < h.indexOf('</head>'), `${f}: GTM en <head>`);
+  }
   const w = read('wrangler.jsonc');
   assert.ok(!/TURNSTILE_SECRET_KEY\s*["']?\s*[:=]/.test(w), 'sin secreto en wrangler.jsonc');
   assert.ok(!/(1x0000|0x4AAAAAAA[\w-]{30,}\b.*secret)/i.test(w));
@@ -175,9 +188,12 @@ test('Conversión: CTA «Cotiza», WhatsApp activo con código de origen y barra
   assert.ok(!/data-wa hidden/.test(index), 'WhatsApp ya no está oculto');
   assert.match(index, /<aside class="mbar"/);
   const js = read('assets/js/main.js');
-  for (const ev of ['cta_cotiza_click', 'whatsapp_click', 'form_start', 'form_step', 'generate_lead']) assert.ok(js.includes(ev), ev);
+  for (const ev of ['whatsapp_click', 'email_click', 'quote_start', 'quote_step', 'generate_lead']) assert.ok(js.includes(ev), ev);
+  for (const ev of ['cta_cotiza_click', 'form_start', 'form_step']) assert.ok(!js.includes("'" + ev + "'"), `sin evento antiguo ${ev}`);
+  // generate_lead solo dentro de success (respuesta correcta del servidor)
+  for (const m of js.matchAll(/window\.SSTrack\('generate_lead'/g)) assert.match(js.slice(Math.max(0, m.index - 30), m.index), /success:function\(\)\{$/);
   // los eventos nunca llevan datos personales del formulario
-  for (const m of js.matchAll(/SSTrack\('[^']+',\{([^}]*)\}/g)) assert.ok(!/\.(n|e|t|m)\.value/.test(m[1]), m[1]);
+  for (const m of js.matchAll(/SSTrack\('[^']+',\{([^}]*)\}/g)) assert.ok(!/\.value|servicio|ambito|interest|scope/.test(m[1]), m[1]);
 });
 
 test('Página /encuestas-electorales: SEO, enlaces y conversión', () => {

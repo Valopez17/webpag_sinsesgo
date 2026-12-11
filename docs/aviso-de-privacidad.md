@@ -2,7 +2,7 @@
 
 **Sin Sesgo Consulting, S.C.**
 
-Última actualización: 9 de diciembre de 2026.
+Última actualización: 11 de diciembre de 2026.
 
 ### 1. Identidad y domicilio del responsable
 
@@ -38,7 +38,7 @@ No utilizaremos los datos para campañas publicitarias no relacionadas con la so
 
 ### 4. Proveedores tecnológicos y transferencias
 
-Para operar nuestro sitio web y gestionar las comunicaciones utilizamos servicios tecnológicos de Cloudflare y Namecheap, cuyos sistemas pueden procesar información fuera de México.
+Para operar nuestro sitio web y gestionar las comunicaciones utilizamos servicios tecnológicos de Cloudflare y Namecheap. Para la medición estadística del sitio utilizamos Google Analytics y Google Tag Manager, de Google LLC. Los sistemas de estos proveedores pueden procesar información fuera de México.
 
 El tratamiento por parte de proveedores que actúen por nuestra cuenta deberá limitarse a la prestación de los servicios contratados y sujetarse a las obligaciones aplicables de protección de datos.
 
@@ -72,6 +72,16 @@ Asimismo, utilizamos Cloudflare Web Analytics para obtener estadísticas de nave
 De acuerdo con la documentación de Cloudflare, este servicio de analítica no utiliza cookies ni mecanismos de identificación persistente para realizar un seguimiento individual de los visitantes.
 
 La información adicional sobre estas tecnologías puede consultarse en https://www.cloudflare.com/privacypolicy/.
+
+Utilizamos también Google Analytics 4, administrado mediante Google Tag Manager, para obtener estadísticas agregadas de uso del sitio: páginas visitadas, origen de las visitas, tipo de dispositivo y navegador, ubicación geográfica aproximada e interacciones con botones y formularios, como los clics en «Cotiza», WhatsApp o correo electrónico y el envío exitoso de una solicitud.
+
+Google Analytics utiliza cookies propias, como _ga y _ga_SPRL9KR22Z, e identificadores seudónimos del navegador. No enviamos a Google Analytics nombres, correos electrónicos, teléfonos, el contenido de los formularios ni información sobre preferencias políticas.
+
+No utilizamos estas herramientas con fines publicitarios ni para personalizar anuncios.
+
+Puedes desactivar la medición de Google Analytics en tu navegador con el botón que aparece al final de este aviso, borrando o bloqueando las cookies desde la configuración del navegador, o mediante el complemento de inhabilitación de Google Analytics disponible en https://tools.google.com/dlpage/gaoptout.
+
+La información sobre el tratamiento de datos por parte de Google puede consultarse en https://policies.google.com/privacy.
 
 El uso de tecnologías adicionales de medición o análisis será informado mediante la actualización correspondiente de este aviso.
 

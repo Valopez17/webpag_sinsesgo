@@ -57,4 +57,5 @@ Componentes del inicio que se reutilizan tal cual: cabecera, menú, botones (`bt
 - Title, description, canonical, Open Graph y JSON-LD `Service` + `BreadcrumbList`; alta en `sitemap.xml`.
 - CTA «Cotiza» (modal) y WhatsApp con código de origen `[XX-UBICACION]` en héroe, CTA intermedio y cierre.
 - Enlace desde el menú o desde el servicio correspondiente del inicio.
+- Incluir el bloque de consentimiento + Google Tag Manager y el `<noscript>` (ver `docs/analitica.md`); los CTA llevan `data-loc` para atribuir eventos.
 - Verificar con `node --test tests/*.mjs`, axe y Lighthouse móvil antes de publicar.

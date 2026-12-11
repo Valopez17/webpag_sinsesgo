@@ -1,0 +1,36 @@
+# Analítica de sinsesgo.com
+
+- Contenedor: Google Tag Manager `GTM-NGPRJS52`. Propiedad GA4: `G-SPRL9KR22Z` (se configura **solo dentro de GTM**; no instalar gtag.js en el código).
+- Consentimiento (Consent Mode v2) antes de GTM, en `<head>` de cada página: publicidad siempre `denied`; `analytics_storage` `granted` salvo que la persona lo desactive en /aviso-de-privacidad (clave `ss_analytics` en localStorage) y `denied` por defecto en EEE, Reino Unido y Suiza.
+- Toda página nueva debe copiar el bloque «Consentimiento + Google Tag Manager» del `<head>` y el `<noscript>` justo después de `<body>`. La prueba `tests/site.test.mjs` lo exige para cada `.html`.
+
+## Eventos (dataLayer, `assets/js/main.js`)
+
+| Evento | Cuándo | Parámetros |
+| --- | --- | --- |
+| `whatsapp_click` | Clic en cualquier enlace `https://wa.me/` | `page_path`, `cta_location` |
+| `email_click` | Clic en cualquier enlace `mailto:` | `page_path`, `cta_location` |
+| `quote_start` | Apertura del modal «Cotiza» o primer foco en el formulario de contacto | `page_path`, `form_id` (`modal` / `contacto`), `cta_location` |
+| `quote_step` | Avance a los pasos 2 y 3 del modal | `page_path`, `form_id`, `step`, `cta_location` |
+| `generate_lead` | Solo cuando `/api/contact` responde `ok:true` | `page_path`, `form_id`, `cta_location` |
+
+Nunca se envían nombre, correo, teléfono, mensaje ni respuestas del formulario (servicio, ámbito).
+
+## Configuración en GTM
+
+Variables (capa de datos): `DLV - page_path` → `page_path`; `DLV - cta_location` → `cta_location`; `DLV - form_id` → `form_id`; `DLV - step` → `step`.
+
+Activadores (evento personalizado, coincidencia exacta): `CE - whatsapp_click`, `CE - email_click`, `CE - quote_start`, `CE - quote_step`, `CE - generate_lead`.
+
+Etiquetas:
+1. **Etiqueta de Google** con ID `G-SPRL9KR22Z`, activador *Initialization - All Pages*. Parámetros de configuración: `allow_google_signals` = `false`, `allow_ad_personalization_signals` = `false`. Configuración de consentimiento: requiere `analytics_storage`.
+2. **GA4 - Evento** (una por evento o una sola con nombre `{{Event}}` y los cinco activadores), con ID de medición `G-SPRL9KR22Z` y parámetros `page_path`, `cta_location`, `form_id`, `step`.
+
+## Configuración en GA4
+
+- Marcar `generate_lead` como evento clave.
+- Dimensiones personalizadas (ámbito evento): `cta_location`, `form_id`, `step`.
+- Medición mejorada: **desactivar «Interacciones con formularios»** (generaría form_start/form_submit duplicados y contaría envíos fallidos). Mantener vistas de página y desplazamientos.
+- Recopilación de datos: Google Signals desactivado; personalización de anuncios desactivada para todas las regiones.
+- Retención de datos: la que defina la empresa (14 meses recomendado).
+- Probar con la vista previa de GTM (Tag Assistant) antes de publicar el contenedor.
