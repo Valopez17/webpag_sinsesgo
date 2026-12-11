@@ -138,3 +138,11 @@ Configuración en Cloudflare (Workers & Pages → Create → Import a repository
 ## Páginas generadas
 
 `encuestas-electorales.html` y `404.html` se generan con `python3 tools/build_paginas.py` a partir de `tools/plantillas/` y de la cabecera, pie y ventana de cotización de `index.html`. No editarlas a mano: editar la plantilla y volver a generar. Requiere Node para prerenderizar el mapa por entidad.
+
+## Inteligencia digital (Apps Script)
+
+`tools/inteligencia-digital/` contiene el MVP gratuito que guarda informes agregados de GA4 y Search Console en Google Sheets. Guía de instalación: [`tools/inteligencia-digital/README.md`](tools/inteligencia-digital/README.md). Esquema: [`ESQUEMA.md`](tools/inteligencia-digital/ESQUEMA.md). No se publica con el sitio (`tools` está en `.assetsignore`).
+
+## Pruebas
+
+`node --test tests/site.test.mjs tests/worker.test.mjs tests/inteligencia.test.mjs`

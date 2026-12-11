@@ -6,3 +6,7 @@ node_modules/
 .dev.vars
 .dev.vars.*
 .env.*
+
+# Apps Script (clasp): el ID del script y las credenciales locales no se versionan
+tools/inteligencia-digital/.clasp.json
+.clasprc.json
