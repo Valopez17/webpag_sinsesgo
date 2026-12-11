@@ -162,3 +162,20 @@ test('Rendimiento: imágenes optimizadas publicadas, originales conservados, pre
   // la analítica de Cloudflare no se duplica ni se agrega otra
   assert.ok(!/cloudflareinsights|beacon\.min\.js/.test(index + aviso + read('assets/js/main.js')));
 });
+
+test('Conversión: CTA «Cotiza», WhatsApp activo con código de origen y barra móvil', () => {
+  assert.ok(!/>Hablemos/.test(index), 'sin CTA «Hablemos»');
+  assert.ok((index.match(/data-ev="cotiza"/g) || []).length >= 4);
+  const wa = [...index.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(wa.length >= 4, 'enlaces de WhatsApp');
+  for (const u of wa) {
+    assert.match(u, /^https:\/\/wa\.me\/971528903027\?text=/);
+    assert.match(decodeURIComponent(u), /\[WEB-[A-Z]+\]$/);
+  }
+  assert.ok(!/data-wa hidden/.test(index), 'WhatsApp ya no está oculto');
+  assert.match(index, /<div class="mbar"/);
+  const js = read('assets/js/main.js');
+  for (const ev of ['cta_cotiza_click', 'whatsapp_click', 'form_start', 'form_step', 'generate_lead']) assert.ok(js.includes(ev), ev);
+  // los eventos nunca llevan datos personales del formulario
+  for (const m of js.matchAll(/SSTrack\('[^']+',\{([^}]*)\}/g)) assert.ok(!/\.(n|e|t|m)\.value/.test(m[1]), m[1]);
+});

@@ -328,3 +328,11 @@ footer ul+h3{margin-top:26px}
 .prose a:hover{color:var(--coral-d)}
 .legal-body footer{padding-top:0}
 .legal-body footer .legal{margin-top:0;border-top:0;padding:28px 0}
+
+/* Barra fija de contacto en móvil (Cotiza + WhatsApp) */
+.mbar{display:none}
+@media(max-width:720px){
+ .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(243,240,233,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+ .mbar .btn{justify-content:center;padding:13px 16px}
+ html.mdl-open .mbar,body:has(#menu.open) .mbar{display:none}
+ footer{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}

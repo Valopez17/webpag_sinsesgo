@@ -1,6 +1,20 @@
 /* Sin Sesgo — comportamiento del sitio
    1) Entradas animadas  2) Menú, acordeón y formulario  3) Hero: fotografías y encabezado */
 
+// 0) Eventos de conversión, sin rastreadores externos.
+//    Cada evento se agrega a window.dataLayer y se emite como evento "ss:track" del documento.
+//    Una herramienta de analítica (GA4 vía Zaraz o GTM) puede leerlos cuando se apruebe e instale,
+//    previa actualización del aviso de privacidad. Nunca se envían nombre, correo, teléfono ni mensaje.
+(function(){
+ window.dataLayer=window.dataLayer||[];
+ window.SSTrack=function(name,params){
+  var d={event:name,pagina:location.pathname};for(var k in params)if(params[k])d[k]=params[k];
+  try{window.dataLayer.push(d);document.dispatchEvent(new CustomEvent('ss:track',{detail:d}))}catch(e){}};
+ var EV={cotiza:'cta_cotiza_click',whatsapp:'whatsapp_click',email:'email_click'};
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-ev]');
+  if(a&&EV[a.dataset.ev])window.SSTrack(EV[a.dataset.ev],{ubicacion:a.dataset.loc})},true);
+})();
+
 // 1) Entradas animadas (titulares por palabra, bloques y grupos en cascada)
 //    Si algo falla, se retira la clase "js" y todo el contenido queda visible.
 (function(){
@@ -109,13 +123,14 @@
  // Formulario de la sección de contacto
  var cf=document.getElementById('cf');if(!cf)return;
  var ok=document.getElementById('ok'),btn=cf.querySelector('button[type=submit]'),cw=new Widget(document.getElementById('ts-cf'));
+ var started=false;cf.addEventListener('focusin',function(){if(!started){started=true;window.SSTrack('form_start',{formulario:'contacto'})}});
  if('IntersectionObserver' in window){new IntersectionObserver(function(en,o){if(en[0].isIntersecting){cw.ensure().catch(function(){});o.disconnect()}},{rootMargin:'600px'}).observe(cf)}
  var busy=false;
  cf.onsubmit=function(e){e.preventDefault();if(busy)return;
   if(!cf.n.value.trim()||!/\S+@\S+\.\S+/.test(cf.e.value)){ok.textContent='Escribe tu nombre y un correo válido para continuar.';return}
   submit(cw,{name:cf.n.value,email:cf.e.value,interest:cf.s.value,message:cf.m.value,website:cf.website.value},
    {status:function(m){ok.textContent=m},busy:function(b){busy=b;btn.disabled=b},
-    success:function(){cf.reset();if(window.SSThanks&&window.SSThanks.show())ok.textContent='';else ok.textContent='Gracias. Recibimos tu mensaje.'}})}
+    success:function(){window.SSTrack('generate_lead',{formulario:'contacto',servicio:cf.s.value});cf.reset();if(window.SSThanks&&window.SSThanks.show())ok.textContent='';else ok.textContent='Gracias. Recibimos tu mensaje.'}})}
 })();
 
 // 3c) Confirmación de envío (ventana independiente)
@@ -129,7 +144,7 @@
  window.SSThanks={show:function(){document.documentElement.classList.add('mdl-open');if(!t.open)t.showModal();b.focus({preventScroll:true});return true}};
 })();
 
-// 4) Modal "Hablemos" (por pasos; prototipo sin envío)
+// 4) Modal "Cotiza" (por pasos)
 (function(){
  var d=document.getElementById('mdl');
  if(!d||typeof d.showModal!=='function')return;
@@ -143,7 +158,7 @@
   n.textContent=(i+1)+' DE 3';q.textContent=Q[i];sub.hidden=i>0;ok.textContent='';
   bk.hidden=i===0;nx.firstChild.nodeValue=i===2?'Enviar ':'Continuar ';nx.disabled=!valid();
   if(focus)q.focus()}
- function open(){last=document.activeElement;f.reset();if(mw)mw.reset();show(0,false);d.showModal();document.documentElement.classList.add('mdl-open');q.focus()}
+ function open(){last=document.activeElement;f.reset();if(mw)mw.reset();show(0,false);window.SSTrack('form_start',{formulario:'modal'});d.showModal();document.documentElement.classList.add('mdl-open');q.focus()}
  function close(){d.close()}
  d.addEventListener('close',function(){if(!document.querySelector('dialog[open]'))document.documentElement.classList.remove('mdl-open');if(last&&last.focus)last.focus()});
  d.addEventListener('click',function(e){if(e.target===d||!e.target.closest('.mdl-card'))close()});
@@ -153,10 +168,10 @@
  f.addEventListener('change',function(){nx.disabled=busy||!valid()});
  bk.onclick=function(){show(step-1,true)};
  f.onsubmit=function(e){e.preventDefault();if(busy)return;if(!valid()){ok.textContent='Escribe tu nombre y un correo válido para continuar.';return}
-  if(step<2){show(step+1,true);return}
+  if(step<2){show(step+1,true);window.SSTrack('form_step',{formulario:'modal',paso:step+1});return}
   var S=window.SSForm;if(!S){ok.textContent='No pudimos enviar tu mensaje. Escríbenos a contacto@sinsesgo.com.';return}
   var sv=f.querySelector('input[name=s]:checked'),av=f.querySelector('input[name=a]:checked');
   S.submit(mw,{name:f.n.value,email:f.e.value,phone:f.t.value,message:f.m.value,interest:sv?sv.value:'',scope:av?av.value:'',website:f.website.value},
    {status:function(m){ok.textContent=m},busy:function(b,sent){busy=b;nx.disabled=b||!!sent||!valid()},
-    success:function(){f.reset();if(window.SSThanks){ok.textContent='';d.close();window.SSThanks.show()}else ok.textContent='Gracias. Recibimos tu mensaje.'}})}
+    success:function(){window.SSTrack('generate_lead',{formulario:'modal',servicio:sv?sv.value:'',ambito:av?av.value:''});f.reset();if(window.SSThanks){ok.textContent='';d.close();window.SSThanks.show()}else ok.textContent='Gracias. Recibimos tu mensaje.'}})}
 })();

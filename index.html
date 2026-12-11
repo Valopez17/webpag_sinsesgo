@@ -86,7 +86,7 @@
  <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menú</button>
  <nav aria-label="Principal"><ul id="menu">
   <li><a href="#servicios">Servicios</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#metodologia">Metodología</a></li>
-  <li><a href="#contacto" class="btn solid" style="padding:11px 22px">Contacto</a></li>
+  <li><a href="#contacto" class="btn solid" style="padding:11px 22px" data-modal data-ev="cotiza" data-loc="header">Cotiza</a></li>
  </ul></nav>
 </div></header>
 
@@ -101,7 +101,7 @@
   <h1 class="hl"><span class="w w1">Entender</span><span class="w w2">cómo</span><span class="w w3"><span id="vb">decide</span></span><span class="w w4" aria-live="polite"><span id="vw">México</span></span></h1>
   <div class="h2-foot">
    <p>20 años de investigación electoral y opinión pública.</p>
-   <a class="btn primary" href="#contacto" data-modal>Hablemos <i>→</i></a>
+   <a class="btn primary" href="#contacto" data-modal data-ev="cotiza" data-loc="hero">Cotiza <i>→</i></a>
    <button class="pz" id="pz" type="button" aria-label="Pausar la secuencia de fotografías">❚❚</button>
   </div>
  </div>
@@ -124,7 +124,7 @@
    <span class="kicker" data-r>Servicios</span>
    <h2 data-split id="s-t">Qué hacemos</h2>
    <p class="lede" data-r>Investigación pensada para una decisión concreta: saber dónde está el electorado y por qué.</p>
-   <p style="margin-top:32px" data-r><a class="btn" href="#contacto" data-modal>Cuéntanos tu caso <i>→</i></a></p>
+   <p style="margin-top:32px" data-r><a class="btn" href="#contacto" data-modal data-ev="cotiza" data-loc="servicios">Cuéntanos tu caso <i>→</i></a></p>
   </div>
   <div class="svc-list" data-stagger>
    <div class="svc" data-open="true"><button aria-expanded="true" aria-controls="p1" id="b1"><h3>Encuestas preelectorales</h3><span class="pm" aria-hidden="true">+</span></button>
@@ -181,12 +181,12 @@
 <section class="cta" id="contacto" aria-labelledby="c-t">
  <div class="wrap">
   <h2 data-split id="c-t">Tu próxima decisión merece <span class="l2">datos que se puedan defender.</span></h2>
-  <div class="ctas" data-r><a class="btn solid" href="#form">Hablemos <i>→</i></a></div>
+  <div class="ctas" data-r><a class="btn solid" href="#form" data-modal data-ev="cotiza" data-loc="contacto">Cotiza <i>→</i></a><a class="btn" href="https://wa.me/971528903027?text=Hola%2C%20quiero%20cotizar%20un%20estudio%20con%20Sin%20Sesgo.%20%5BWEB-CONTACTO%5D" rel="noopener" target="_blank" data-ev="whatsapp" data-loc="contacto">WhatsApp <i>↗</i></a></div>
   <div class="contact" id="form" data-r>
    <div><p class="lede" data-r>Cuéntanos qué elección o escenario quieres entender. Te respondemos para definir el siguiente paso.</p>
-    <p class="direct" data-r><a href="mailto:contacto@sinsesgo.com">contacto@sinsesgo.com</a></p>
-    <!-- WhatsApp Business: oculto hasta tener el número definitivo. Para activarlo, poner el número en el href (https://wa.me/52XXXXXXXXXX) y quitar el atributo hidden. -->
-    <p class="direct" data-wa hidden><a href="#" rel="noopener" target="_blank">WhatsApp</a></p></div>
+    <p class="direct" data-r><a href="mailto:contacto@sinsesgo.com" data-ev="email" data-loc="contacto">contacto@sinsesgo.com</a></p>
+    <!-- WhatsApp Business. El código entre corchetes del mensaje identifica desde dónde escribió la persona. -->
+    <p class="direct" data-r><a href="https://wa.me/971528903027?text=Hola%2C%20quiero%20cotizar%20un%20estudio%20con%20Sin%20Sesgo.%20%5BWEB-CONTACTO%5D" rel="noopener" target="_blank" data-ev="whatsapp" data-loc="contacto-directo">WhatsApp</a></p></div>
    <form id="cf" novalidate>
     <label>Nombre<input name="n" autocomplete="name"></label>
     <label>Correo electrónico<input name="e" type="email" autocomplete="email"></label>
@@ -202,14 +202,16 @@
 </section>
 </main>
 
+<!-- Barra fija en móvil: Cotiza y WhatsApp siempre a mano. -->
+<div class="mbar" aria-label="Contacto rápido"><a class="btn solid" href="#contacto" data-modal data-ev="cotiza" data-loc="barra-movil">Cotiza</a><a class="btn" href="https://wa.me/971528903027?text=Hola%2C%20quiero%20cotizar%20un%20estudio%20con%20Sin%20Sesgo.%20%5BWEB-MOVIL%5D" rel="noopener" target="_blank" data-ev="whatsapp" data-loc="barra-movil">WhatsApp</a></div>
+
 <footer>
  <div class="wrap">
   <div class="fgrid" data-stagger>
    <div><a class="logo" href="#inicio" aria-label="Sin Sesgo Consulting SC"><img class="logo-img" src="assets/img/opt/logo-ivory-560.6450b841.webp" alt="Sin Sesgo Consulting SC" width="1882" height="648" loading="lazy"></a><p style="margin-top:14px;max-width:28em;color:#AEB9C3">Investigación electoral y opinión pública para México.</p></div>
-   <div><h3>Navegación</h3><ul><li><a href="#servicios">Servicios</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#metodologia">Metodología</a></li><li><a href="#contacto">Contacto</a></li></ul>
-    <h3>Escríbenos</h3><ul><li><a href="mailto:contacto@sinsesgo.com">contacto@sinsesgo.com</a></li>
-    <!-- WhatsApp Business: oculto hasta tener el número definitivo (ver nota en la sección de contacto). -->
-    <li data-wa hidden><a href="#" rel="noopener" target="_blank">WhatsApp</a></li></ul></div>
+   <div><h3>Navegación</h3><ul><li><a href="#servicios">Servicios</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#metodologia">Metodología</a></li><li><a href="#contacto">Cotiza</a></li></ul>
+    <h3>Escríbenos</h3><ul><li><a href="mailto:contacto@sinsesgo.com" data-ev="email" data-loc="pie">contacto@sinsesgo.com</a></li>
+    <li><a href="https://wa.me/971528903027?text=Hola%2C%20quiero%20cotizar%20un%20estudio%20con%20Sin%20Sesgo.%20%5BWEB-PIE%5D" rel="noopener" target="_blank" data-ev="whatsapp" data-loc="pie">WhatsApp</a></li></ul></div>
   </div>
   <div class="word" aria-hidden="true">Sin Sesgo</div>
   <div class="legal small"><span>© 2026 Sin Sesgo. Todos los derechos reservados.</span><a href="/aviso-de-privacidad">Aviso de privacidad</a></div>
