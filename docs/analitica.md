@@ -13,6 +13,7 @@
 | `quote_start` | Apertura del modal «Cotiza» o primer foco en el formulario de contacto | `page_path`, `form_id` (`modal` / `contacto`), `cta_location` |
 | `quote_step` | Avance a los pasos 2 y 3 del modal | `page_path`, `form_id`, `step`, `cta_location` |
 | `generate_lead` | Solo cuando `/api/contact` responde `ok:true` | `page_path`, `form_id`, `cta_location` |
+| `map_interaction` | Mapa por entidad (`assets/js/tilemap.js`): primer uso (`first_use`), selección de una entidad con clic, toque, Enter o selector (`select`), y apertura de una página estatal (`open`). El paso del cursor no se mide. | `page_path`, `map_id`, `interaction`, `state_code` (clave de entidad, p. ej. `ZAC`) |
 | `service_link_click` | Clic en un enlace editorial a una página de servicio (`data-ev="servicio"`, p. ej. el hero de inicio) | `page_path`, `cta_location`, `link_url` (ruta interna) |
 
 Nunca se envían nombre, correo, teléfono, mensaje ni respuestas del formulario (servicio, ámbito).
@@ -23,7 +24,9 @@ Variables (capa de datos): `DLV - page_path` → `page_path`; `DLV - cta_locatio
 
 Activadores (evento personalizado, coincidencia exacta): `CE - whatsapp_click`, `CE - email_click`, `CE - quote_start`, `CE - quote_step`, `CE - generate_lead`, `CE - service_link_click`.
 
-Variable adicional: `DLV - link_url` → `link_url` (solo para `service_link_click`).
+Variables adicionales: `DLV - link_url` → `link_url` (`service_link_click`); `DLV - map_id`, `DLV - interaction` y `DLV - state_code` (`map_interaction`).
+
+Importación lista: `docs/gtm/sinsesgo-eventos-comerciales.json` (ver la sección «Importar en GTM» más abajo).
 
 Etiquetas:
 1. **Etiqueta de Google** con ID `G-SPRL9KR22Z`, activador *Initialization - All Pages*. Parámetros de configuración: `allow_google_signals` = `false`, `allow_ad_personalization_signals` = `false`. Configuración de consentimiento: requiere `analytics_storage`.
@@ -37,3 +40,15 @@ Etiquetas:
 - Recopilación de datos: Google Signals desactivado; personalización de anuncios desactivada para todas las regiones.
 - Retención de datos: la que defina la empresa (14 meses recomendado).
 - Probar con la vista previa de GTM (Tag Assistant) antes de publicar el contenedor.
+
+## Importar en GTM
+
+Archivo: `docs/gtm/sinsesgo-eventos-comerciales.json` (formato de exportación de GTM, versión 2). Contiene:
+
+- 8 variables de capa de datos (`DLV · page_path`, `cta_location`, `form_id`, `step`, `link_url`, `map_id`, `interaction`, `state_code`).
+- 7 activadores de evento personalizado (`CE · whatsapp_click`, `email_click`, `quote_start`, `quote_step`, `generate_lead`, `service_link_click`, `map_interaction`).
+- 1 etiqueta «Evento de GA4» con nombre `{{Event}}` y ID de medición `G-SPRL9KR22Z`. **No incluye etiqueta de Google**: usa la que ya está publicada.
+
+Pasos: GTM › Administrar › Importar contenedor › elegir el archivo › Espacio de trabajo existente › **Combinar** › «Cambiar el nombre de las etiquetas, activadores y variables en conflicto» › Confirmar. Después: Vista previa (Tag Assistant), comprobar los eventos y **Enviar › Publicar**.
+
+En GA4 (Administrar): registrar como dimensiones personalizadas de evento `cta_location`, `form_id`, `step`, `link_url`, `map_id`, `interaction`, `state_code`; marcar `generate_lead` como evento clave; desactivar «Interacciones con formularios» en la medición mejorada.

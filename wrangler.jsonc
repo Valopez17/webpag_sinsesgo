@@ -10,7 +10,9 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*"],
+    // URL inexistente → contenido de 404.html con estado HTTP 404 (no un 404 vacío ni un 200)
+    "not_found_handling": "404-page"
   },
 
   // Cloudflare Email Sending. El binding solo puede enviar a contacto@sinsesgo.com

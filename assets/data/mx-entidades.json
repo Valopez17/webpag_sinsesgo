@@ -1,0 +1,454 @@
+{
+ "id": "mx-entidades",
+ "descripcion": "Rejillas de mosaicos para las 32 entidades de México. hex: columna/fila en rejilla hexagonal con filas impares desplazadas media celda a la derecha. sq: columna/fila en rejilla cuadrada. Posiciones aproximadas a la geografía, no a escala.",
+ "entidades": [
+  {
+   "clave": "01",
+   "code": "AGS",
+   "abbr": "Ags.",
+   "name": "Aguascalientes",
+   "hex": [
+    3,
+    2
+   ],
+   "sq": [
+    3,
+    2
+   ]
+  },
+  {
+   "clave": "02",
+   "code": "BC",
+   "abbr": "BC",
+   "name": "Baja California",
+   "hex": [
+    0,
+    0
+   ],
+   "sq": [
+    0,
+    0
+   ]
+  },
+  {
+   "clave": "03",
+   "code": "BCS",
+   "abbr": "BCS",
+   "name": "Baja California Sur",
+   "hex": [
+    0,
+    1
+   ],
+   "sq": [
+    0,
+    1
+   ]
+  },
+  {
+   "clave": "04",
+   "code": "CAMP",
+   "abbr": "Camp.",
+   "name": "Campeche",
+   "hex": [
+    7,
+    5
+   ],
+   "sq": [
+    8,
+    4
+   ]
+  },
+  {
+   "clave": "05",
+   "code": "COAH",
+   "abbr": "Coah.",
+   "name": "Coahuila",
+   "hex": [
+    3,
+    0
+   ],
+   "sq": [
+    3,
+    0
+   ]
+  },
+  {
+   "clave": "06",
+   "code": "COL",
+   "abbr": "Col.",
+   "name": "Colima",
+   "hex": [
+    2,
+    4
+   ],
+   "sq": [
+    2,
+    4
+   ]
+  },
+  {
+   "clave": "07",
+   "code": "CHIS",
+   "abbr": "Chis.",
+   "name": "Chiapas",
+   "hex": [
+    6,
+    6
+   ],
+   "sq": [
+    7,
+    5
+   ]
+  },
+  {
+   "clave": "08",
+   "code": "CHIH",
+   "abbr": "Chih.",
+   "name": "Chihuahua",
+   "hex": [
+    2,
+    0
+   ],
+   "sq": [
+    2,
+    0
+   ]
+  },
+  {
+   "clave": "09",
+   "code": "CDMX",
+   "abbr": "CDMX",
+   "name": "Ciudad de México",
+   "hex": [
+    5,
+    4
+   ],
+   "sq": [
+    5,
+    3
+   ]
+  },
+  {
+   "clave": "10",
+   "code": "DGO",
+   "abbr": "Dgo.",
+   "name": "Durango",
+   "hex": [
+    2,
+    1
+   ],
+   "sq": [
+    2,
+    1
+   ]
+  },
+  {
+   "clave": "11",
+   "code": "GTO",
+   "abbr": "Gto.",
+   "name": "Guanajuato",
+   "hex": [
+    3,
+    3
+   ],
+   "sq": [
+    4,
+    2
+   ]
+  },
+  {
+   "clave": "12",
+   "code": "GRO",
+   "abbr": "Gro.",
+   "name": "Guerrero",
+   "hex": [
+    3,
+    5
+   ],
+   "sq": [
+    3,
+    4
+   ]
+  },
+  {
+   "clave": "13",
+   "code": "HGO",
+   "abbr": "Hgo.",
+   "name": "Hidalgo",
+   "hex": [
+    5,
+    3
+   ],
+   "sq": [
+    6,
+    2
+   ]
+  },
+  {
+   "clave": "14",
+   "code": "JAL",
+   "abbr": "Jal.",
+   "name": "Jalisco",
+   "hex": [
+    2,
+    3
+   ],
+   "sq": [
+    2,
+    3
+   ]
+  },
+  {
+   "clave": "15",
+   "code": "MEX",
+   "abbr": "Edomex",
+   "name": "Estado de México",
+   "hex": [
+    4,
+    4
+   ],
+   "sq": [
+    4,
+    3
+   ]
+  },
+  {
+   "clave": "16",
+   "code": "MICH",
+   "abbr": "Mich.",
+   "name": "Michoacán",
+   "hex": [
+    3,
+    4
+   ],
+   "sq": [
+    3,
+    3
+   ]
+  },
+  {
+   "clave": "17",
+   "code": "MOR",
+   "abbr": "Mor.",
+   "name": "Morelos",
+   "hex": [
+    4,
+    5
+   ],
+   "sq": [
+    4,
+    4
+   ]
+  },
+  {
+   "clave": "18",
+   "code": "NAY",
+   "abbr": "Nay.",
+   "name": "Nayarit",
+   "hex": [
+    2,
+    2
+   ],
+   "sq": [
+    2,
+    2
+   ]
+  },
+  {
+   "clave": "19",
+   "code": "NL",
+   "abbr": "NL",
+   "name": "Nuevo León",
+   "hex": [
+    4,
+    1
+   ],
+   "sq": [
+    4,
+    0
+   ]
+  },
+  {
+   "clave": "20",
+   "code": "OAX",
+   "abbr": "Oax.",
+   "name": "Oaxaca",
+   "hex": [
+    5,
+    6
+   ],
+   "sq": [
+    6,
+    4
+   ]
+  },
+  {
+   "clave": "21",
+   "code": "PUE",
+   "abbr": "Pue.",
+   "name": "Puebla",
+   "hex": [
+    5,
+    5
+   ],
+   "sq": [
+    5,
+    4
+   ]
+  },
+  {
+   "clave": "22",
+   "code": "QRO",
+   "abbr": "Qro.",
+   "name": "Querétaro",
+   "hex": [
+    4,
+    3
+   ],
+   "sq": [
+    5,
+    2
+   ]
+  },
+  {
+   "clave": "23",
+   "code": "QROO",
+   "abbr": "Q. Roo",
+   "name": "Quintana Roo",
+   "hex": [
+    8,
+    5
+   ],
+   "sq": [
+    9,
+    4
+   ]
+  },
+  {
+   "clave": "24",
+   "code": "SLP",
+   "abbr": "SLP",
+   "name": "San Luis Potosí",
+   "hex": [
+    4,
+    2
+   ],
+   "sq": [
+    4,
+    1
+   ]
+  },
+  {
+   "clave": "25",
+   "code": "SIN",
+   "abbr": "Sin.",
+   "name": "Sinaloa",
+   "hex": [
+    1,
+    1
+   ],
+   "sq": [
+    1,
+    1
+   ]
+  },
+  {
+   "clave": "26",
+   "code": "SON",
+   "abbr": "Son.",
+   "name": "Sonora",
+   "hex": [
+    1,
+    0
+   ],
+   "sq": [
+    1,
+    0
+   ]
+  },
+  {
+   "clave": "27",
+   "code": "TAB",
+   "abbr": "Tab.",
+   "name": "Tabasco",
+   "hex": [
+    6,
+    5
+   ],
+   "sq": [
+    7,
+    4
+   ]
+  },
+  {
+   "clave": "28",
+   "code": "TAMS",
+   "abbr": "Tamps.",
+   "name": "Tamaulipas",
+   "hex": [
+    5,
+    2
+   ],
+   "sq": [
+    5,
+    1
+   ]
+  },
+  {
+   "clave": "29",
+   "code": "TLAX",
+   "abbr": "Tlax.",
+   "name": "Tlaxcala",
+   "hex": [
+    6,
+    4
+   ],
+   "sq": [
+    6,
+    3
+   ]
+  },
+  {
+   "clave": "30",
+   "code": "VER",
+   "abbr": "Ver.",
+   "name": "Veracruz",
+   "hex": [
+    6,
+    3
+   ],
+   "sq": [
+    7,
+    3
+   ]
+  },
+  {
+   "clave": "31",
+   "code": "YUC",
+   "abbr": "Yuc.",
+   "name": "Yucatán",
+   "hex": [
+    8,
+    4
+   ],
+   "sq": [
+    9,
+    3
+   ]
+  },
+  {
+   "clave": "32",
+   "code": "ZAC",
+   "abbr": "Zac.",
+   "name": "Zacatecas",
+   "hex": [
+    3,
+    1
+   ],
+   "sq": [
+    3,
+    1
+   ]
+  }
+ ]
+}

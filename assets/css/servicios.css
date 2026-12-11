@@ -179,3 +179,53 @@ nav a[aria-current="page"]{background-size:100% 2px}
  .sv-photo{grid-row:1/4;align-self:start;position:sticky;top:96px;min-height:0;height:min(560px,calc(100vh - 128px))}
 }
 .sv-photo img{filter:none}
+
+/* ---------- Mapa de mosaicos por entidad (assets/js/tilemap.js) — solo tokens del sistema visual ---------- */
+.tm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
+.tm-map{grid-column:1/9;min-width:0}
+.tm-side{grid-column:9/13;position:sticky;top:110px}
+.tm-svg{display:block;width:100%;height:auto;overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tm-t{cursor:pointer;outline:none}
+.tm-t path,.tm-t rect{fill:var(--blue-l);stroke:var(--paper);stroke-width:.02;transition:fill .18s,transform .18s}
+.tm-t text{font:700 .3px var(--sans);fill:var(--ink);text-anchor:middle;dominant-baseline:central;pointer-events:none;letter-spacing:-.005em}
+.tm-sq .tm-t text{font-size:.2px}
+.tm-t.is-pagina path,.tm-t.is-pagina rect{fill:var(--mineral)}
+.tm-t.is-pagina text{fill:#fff}
+.tm-t.hov path,.tm-t.hov rect,.tm-t.sel path,.tm-t.sel rect,.tm-t:focus-visible path,.tm-t:focus-visible rect{fill:var(--ink)}
+.tm-t.hov text,.tm-t.sel text,.tm-t:focus-visible text{fill:#fff}
+.tm-t:focus-visible path,.tm-t:focus-visible rect{stroke:var(--coral);stroke-width:.07}
+.tm-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;font:500 13px/1.3 var(--sans);color:#4A5560}
+.tm-legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:8px;vertical-align:-1px;background:var(--blue-l)}
+.tm-legend .p i{background:var(--mineral)}
+.tm-legend .s i{background:var(--ink)}
+.tm-panel{border-top:1px solid var(--ink);padding-top:22px;min-height:230px}
+.tm-panel .kicker{margin-bottom:14px}
+.tm-name{font:400 clamp(36px,3.4vw,56px)/.95 var(--serif);letter-spacing:-.025em;margin:0 0 16px}
+.tm-status{display:inline-block;font:600 12px/1 var(--sans);border:1px solid var(--line,#C9D1D8);border-radius:999px;padding:7px 11px;margin-bottom:14px}
+.tm-status.is-pagina{background:var(--mineral);border-color:var(--mineral);color:#fff}
+.tm-text{margin:0 0 22px;color:#3A4651;max-width:28em}
+.tm-empty{color:#4A5560;margin:0}
+.tm-panel .tm-body{display:none}
+.tm-panel.has .tm-body{display:block}
+.tm-panel.has .tm-empty{display:none}
+.tm-note{font-size:13px;color:#4A5560;margin-top:18px}
+@media(max-width:960px){
+ .tm-map,.tm-side{grid-column:1/-1}
+ .tm-side{position:static}
+ .tm-map{margin:0 calc(var(--pad)*-.4)}
+ .tm-panel{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.tm-t path,.tm-t rect{transition:none}}
+.tm-go[hidden],.tm-alt[hidden]{display:none!important}
+.tm-body .btn{margin:0 10px 10px 0}
+.tm-t .l-c{display:none}
+.tm-pickw{display:block;margin:0 0 22px;font:600 13px/1.3 var(--sans)}
+.tm-pick{display:block;width:100%;margin-top:8px;font:500 16px/1.2 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:10px;padding:12px 14px;min-height:48px}
+.tm-pick:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:600px){
+ .tm-t .l-a{display:none}.tm-t .l-c{display:inline}
+ .tm-hex .tm-t text{font-size:.42px}.tm-sq .tm-t text{font-size:.27px}
+}
+.sv-map{padding:clamp(80px,10vw,150px) 0}
+.sv-map h2{font-size:clamp(44px,5.2vw,92px);margin-bottom:20px}
+.sv-map .lede{max-width:36em;margin-bottom:clamp(36px,4vw,56px)}

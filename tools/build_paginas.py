@@ -1,0 +1,130 @@
+"""Genera las páginas que comparten cabecera, pie, barra móvil y ventana de cotización con index.html.
+
+Uso:  python3 tools/build_paginas.py            (desde la raíz del repositorio)
+
+- encuestas-electorales.html  ← tools/plantillas/encuestas-electorales.html
+- 404.html                    ← tools/plantillas/404.html
+El mapa por entidad se prerenderiza en el HTML con assets/js/tilemap.js (Node) a partir de
+assets/data/mx-entidades.json y assets/data/mapa-encuestas-electorales.json.
+"""
+import json, os, re, subprocess, sys
+root = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TPL = os.path.join(root, 'tools', 'plantillas')
+idx = open(root + '/index.html', encoding='utf-8').read()
+header = idx[idx.index('<header>'):idx.index('</header>') + 9]
+footer = idx[idx.index('<footer>'):idx.index('</footer>') + 9]
+mstart = idx.index('<!-- Barra fija')
+mbar = idx[mstart:idx.index('</aside>', mstart) + 8]
+dialogs = idx[idx.index('<dialog class="mdl"'):idx.rindex('</dialog>') + 9]
+
+
+def fix(s):
+    s = s.replace('href="#inicio"', 'href="/"').replace('src="assets/', 'src="/assets/').replace('srcset="assets/', 'srcset="/assets/')
+    for a in ['#servicios', '#nosotros', '#metodologia']:
+        s = s.replace('href="' + a + '"', 'href="/' + a + '"')
+    return s.replace('%5BWEB-', '%5BEE-')
+
+
+header, footer, mbar, dialogs = map(fix, (header, footer, mbar, dialogs))
+IC = re.search(r'<svg class="wa-ic".*?</svg>', idx).group(0)
+WA = 'https://wa.me/971528903027?text=Hola%2C%20quiero%20cotizar%20una%20encuesta%20electoral.%20%5BEE-CODE%5D'
+
+
+def wa(code, cls='btn wa'):
+    return ('<a class="' + cls + '" href="' + WA.replace('CODE', code) + '" rel="noopener" target="_blank" data-ev="whatsapp" data-loc="ee-'
+            + code.lower() + '">' + IC + 'WhatsApp</a>')
+
+
+def cot(loc, cls='btn solid'):
+    return '<a class="' + cls + '" href="/#contacto" data-modal data-ev="cotiza" data-loc="ee-' + loc + '">Cotiza <i>→</i></a>'
+
+
+faq = [("¿Cuánto cuesta una encuesta electoral?", "Cada estudio se cotiza según su cobertura, tamaño de muestra, modalidad y plazo. Cuéntanos qué necesitas medir y te enviamos una propuesta detallada."),
+       ("¿Qué tamaño de muestra necesito?", "El que te dé la precisión suficiente para tu decisión. Si quieres comparar zonas o segmentos, la muestra debe crecer. Lo definimos contigo en el diseño."),
+       ("¿Presencial o telefónica?", "La presencial llega mejor a zonas con poca cobertura telefónica y permite usar boleta simulada; la telefónica es más rápida. Recomendamos según el territorio y el objetivo."),
+       ("¿Hacen encuestas para definir candidaturas?", "Sí. Medimos conocimiento, opinión y competitividad de aspirantes frente a distintos rivales."),
+       ("¿Los resultados son confidenciales?", "Sí. El estudio es tuyo: no publicamos resultados ni mencionamos a quien nos contrata sin autorización."),
+       ("¿Puedo publicar los resultados?", "Sí. Publicar una encuesta electoral implica obligaciones ante la autoridad electoral, como entregar el estudio completo y respetar la veda. Te acompañamos en el proceso."),
+       ("¿En qué se diferencia de una encuesta de salida?", "La encuesta electoral mide preferencias antes de la elección; la de salida pregunta por el voto ya emitido el día de la jornada.")]
+faqh = ''
+for i, (q, a) in enumerate(faq):
+    o = 'true' if i == 0 else 'false'
+    faqh += ('<div class="svc" data-open="%s"><button aria-expanded="%s" aria-controls="q%d" id="qb%d"><h3>%s</h3><span class="pm" aria-hidden="true">+</span></button>'
+             '<div class="panel" id="q%d" role="region" aria-labelledby="qb%d"><div><div class="in"><p>%s</p></div></div></div></div>\n') % (o, o, i, i, q, i, i, a)
+uses = [("Intención de voto", "Por partido y por candidatura, con escenarios de competencia."), ("Perfiles competitivos", "Quién es conocido, quién gusta y quién gana frente a cada rival."),
+        ("Rechazo", "Los límites de crecimiento de cada aspirante."), ("Agenda ciudadana", "Los problemas que pesan en el voto de ese territorio."),
+        ("Evaluación de gobierno", "Municipal, estatal o federal."), ("Segmentos y zonas", "Edad, sexo, zona urbana o rural y, si la muestra lo permite, por distrito.")]
+usesh = ''.join('<div><h3>%s</h3><p>%s</p></div>' % u for u in uses)
+specs = [("Municipal", "400–800", "±4.9 a ±3.5"), ("Distrital", "600–1,200", "±4.0 a ±2.8"), ("Estatal", "1,000–3,000", "±3.1 a ±1.8"), ("Gran escala", "3,000+", "±1.8 o menos")]
+specsh = ''.join('<tr><th scope="row">%s</th><td class="num">%s</td><td class="num sm">%s <span>pts</span></td></tr>' % s for s in specs)
+inc = ["Diseño metodológico y muestral", "Cuestionario a la medida", "Levantamiento y supervisión", "Procesamiento estadístico", "Informe ejecutivo con gráficas y tabulados", "Ficha metodológica", "Base de datos anonimizada"]
+opt = ["Presentación de resultados", "Cruces avanzados", "Análisis territorial y cartografía", "Tablero interactivo", "Comparación con mediciones anteriores", "Seguimiento periódico"]
+cases = [("2021", "7,200", "cuestionarios", "Encuesta de salida · Gubernatura, estado de Zacatecas", "En casilla", "120 casillas en muestra; estimación con remuestreo bootstrap."),
+         ("2024", "600", "entrevistas", "Encuesta municipal · Fresnillo, Zacatecas", "Presencial en vivienda", "Muestreo polietápico estratificado, levantado en una jornada."),
+         ("2024", "600", "entrevistas", "Encuesta municipal · Villanueva, Zacatecas", "Presencial en vivienda", "20 encuestadores y 5 supervisores en campo."),
+         ("2024", "600", "entrevistas", "Encuesta municipal · Zacatecas (capital)", "Telefónica automatizada", "Voz sintética y filtrado automático de contestadoras; dos jornadas.")]
+casesh = ''.join('<article class="case"><p class="yr">%s · %s</p><p class="fig">%s<span>%s</span></p><h3>%s</h3><p>%s</p></article>' % (c[0], c[4], c[1], c[2], c[3], c[5]) for c in cases)
+
+
+import random
+rnd = random.Random(7)
+rows_d = [("Municipal", "400–800", 4.9, 3.5), ("Distrital", "600–1,200", 4.0, 2.8), ("Estatal", "1,000–3,000", 3.1, 1.8), ("Gran escala", "3,000+", 1.8, None)]
+ROWS = ''
+for k, n, a, b in rows_d:
+    w2 = '<span class="w w2" style="--a:%s"></span>' % b if b else ''
+    rng = ('±%s a ±%s <span>pts</span>' % (a, b)) if b else ('±%s o menos <span>pts</span>' % a)
+    ROWS += ('<div class="sv-row" data-r><span class="k">%s</span><span class="n">%s</span><span class="sv-ci" aria-hidden="true"><span class="w w1" style="--a:%s"></span>%s<span class="ax"></span></span><span class="m">%s</span></div>\n' % (k, n, a, w2, rng))
+WAVE = ''.join('<i style="--k:%d;--h:%.2f"></i>' % (i, rnd.random()) for i in range(28))
+DOTS = '<i></i>' * 36
+bars = [("Seguridad", 34), ("Empleo", 21), ("Agua", 17), ("Servicios", 12), ("Salud", 9), ("Otro", 7)]
+BARS = ''.join('<div><span>%s</span><b style="--v:%d;--j:%d"></b><span>%d%%</span></div>' % (l, v, i, v) for i, (l, v) in enumerate(bars))
+cells = ''
+shades = ['#F8F9FA', '#DDE5F2', '#8FA6D3', '#3458A4', '#17212B']
+for r in range(7):
+    for c in range(10):
+        x = c * 26 + (13 if r % 2 else 0) + 14; y = r * 22 + 14
+        if (c == 0 and r in (0, 6)) or (c == 9 and r in (0, 1, 6)):
+            continue
+        col = shades[min(4, int(rnd.random() * 3 + (c / 9) * 2.2))]
+        pts = ' '.join('%.1f,%.1f' % (x + 13 * __import__('math').cos(__import__('math').pi / 3 * k + __import__('math').pi / 6), y + 13 * __import__('math').sin(__import__('math').pi / 3 * k + __import__('math').pi / 6)) for k in range(6))
+        cells += '<polygon points="%s" fill="%s" stroke="#fff" stroke-width="2"/>' % (pts, col)
+HEX = '<svg viewBox="0 0 290 170" aria-hidden="true">%s</svg>' % cells
+PEOPLE = '<i></i>' * 20 + '<i class="s"></i>' * 5
+# ---- Mapa por entidad: datos separados de la presentación; SVG prerenderizado (rastreable y sin JS) ----
+GEO = json.load(open(os.path.join(root, 'assets/data/mx-entidades.json'), encoding='utf-8'))
+MAPDATA = json.load(open(os.path.join(root, 'assets/data/mapa-encuestas-electorales.json'), encoding='utf-8'))
+for code, v in MAPDATA.get('valores', {}).items():
+    url = v.get('url')
+    if url:  # solo se enlaza una entidad si su página existe de verdad en el sitio
+        assert url.startswith('/') and os.path.exists(os.path.join(root, url.strip('/') + '.html')), 'página estatal inexistente: ' + url
+node = ("const t=require(process.argv[1]);const g=require(process.argv[2]);const d=require(process.argv[3]);"
+        "process.stdout.write(t.svg(g,d,{layout:'hex',title:d.titulo}))")
+TILEMAP_SVG = subprocess.run(['node', '-e', node, os.path.join(root, 'assets/js/tilemap.js'), os.path.join(root, 'assets/data/mx-entidades.json'),
+                              os.path.join(root, 'assets/data/mapa-encuestas-electorales.json')], capture_output=True, text=True, check=True).stdout
+con_pagina = sum(1 for v in MAPDATA.get('valores', {}).values() if v.get('estado') == 'pagina' and v.get('url'))
+LEGEND = ('<li class="p"><i></i>Página disponible</li>' if con_pagina else '') + '<li><i></i>Sin página por ahora</li><li class="s"><i></i>Seleccionada</li>'
+TILEMAP_JSON = ('<script type="application/json" data-tm-data>' + json.dumps(MAPDATA, ensure_ascii=False, separators=(',', ':')) + '</script>').replace('</', '<\\/').replace('<\\/script>', '</script>')
+
+page = open(os.path.join(TPL, 'encuestas-electorales.html'), encoding='utf-8').read()
+for k, v in {'{{HEADER}}': header, '{{FOOTER}}': footer, '{{MBAR}}': mbar, '{{DIALOGS}}': dialogs, '{{ROWS}}': ROWS, '{{WAVE}}': WAVE, '{{DOTS}}': DOTS, '{{BARS}}': BARS, '{{HEX}}': HEX, 
+             '{{INC}}': ''.join('<li>%s</li>' % x for x in inc), '{{OPT}}': ''.join('<li>%s</li>' % x for x in opt), '{{FAQ}}': faqh,
+             '{{TILEMAP_SVG}}': TILEMAP_SVG, '{{TILEMAP_JSON}}': TILEMAP_JSON, '{{TILEMAP_LEGEND}}': LEGEND, '{{COT_MAPA}}': cot('mapa', 'btn tm-alt'),
+             '{{COT_HERO}}': cot('hero'), '{{WA_HERO}}': wa('HERO'), '{{COT_FAQ}}': cot('faq', 'btn'), '{{COT_END}}': cot('cierre'), '{{COT_MID}}': cot('medio'), '{{WA_MID}}': wa('MEDIO'), '{{WA_END}}': wa('CIERRE')}.items():
+    assert k in page, k
+    page = page.replace(k, v)
+# Página actual: cabecera sólida y enlace del menú marcado
+page = page.replace('<header>', '<header class="solid">', 1)
+page = page.replace('<li><a href="/encuestas-electorales">Encuestas electorales</a></li>', '<li><a href="/encuestas-electorales" aria-current="page">Encuestas electorales</a></li>', 1)
+open(os.path.join(root, 'encuestas-electorales.html'), 'w', encoding='utf-8').write(page)
+print('encuestas-electorales.html', len(page))
+
+# ---- 404 ----
+p404 = open(os.path.join(TPL, '404.html'), encoding='utf-8').read()
+WA404 = 'https://wa.me/971528903027?text=Hola%2C%20quiero%20cotizar%20un%20estudio.%20%5BWEB-404%5D'
+for k, v in {'{{HEADER}}': header.replace('<header>', '<header class="solid">', 1).replace('%5BEE-', '%5B404-'), '{{FOOTER}}': footer.replace('%5BEE-', '%5B404-'), '{{MBAR}}': mbar.replace('%5BEE-', '%5B404-'),
+             '{{DIALOGS}}': dialogs, '{{COT}}': '<a class="btn solid" href="/#contacto" data-modal data-ev="cotiza" data-loc="404">Cotiza <i>→</i></a>',
+             '{{WA}}': '<a class="btn wa" href="' + WA404 + '" rel="noopener" target="_blank" data-ev="whatsapp" data-loc="404">' + IC + 'WhatsApp</a>'}.items():
+    assert k in p404, k
+    p404 = p404.replace(k, v)
+open(os.path.join(root, '404.html'), 'w', encoding='utf-8').write(p404)
+print('404.html', len(p404))

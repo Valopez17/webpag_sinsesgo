@@ -59,3 +59,11 @@ Componentes del inicio que se reutilizan tal cual: cabecera, menú, botones (`bt
 - Enlace desde el menú o desde el servicio correspondiente del inicio.
 - Incluir el bloque de consentimiento + Google Tag Manager y el `<noscript>` (ver `docs/analitica.md`); los CTA llevan `data-loc` para atribuir eventos.
 - Verificar con `node --test tests/*.mjs`, axe y Lighthouse móvil antes de publicar.
+
+## Mapa por entidad (componente editorial)
+
+- Cartograma hexagonal de las 32 entidades (opción A aprobada). Geometría en `assets/data/mx-entidades.json`; cada uso tiene su propio archivo de datos (`assets/data/mapa-*.json`) con `estados`, `porDefecto` y `valores` por clave de entidad.
+- El SVG se prerenderiza en el HTML con `tools/build_paginas.py` (llama a `assets/js/tilemap.js` desde Node). Así el mapa se ve sin JS y los enlaces a páginas estatales son `<a href>` rastreables.
+- Colores: mosaico `--blue-l`; con página `--mineral`; seleccionado o con foco `--ink`; anillo de foco de teclado `--coral`. Sin degradados ni colores partidistas.
+- Una entidad solo se marca como «Página disponible» y se enlaza cuando su página existe en el repositorio: el script de construcción y las pruebas lo verifican.
+- Para otra variable (calendario electoral, indicadores, resultados de una investigación), se crea un nuevo `assets/data/mapa-<tema>.json` y se reutiliza el mismo marcado.

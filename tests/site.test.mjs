@@ -143,10 +143,65 @@ test('Sin rastreadores ni secretos; configuración del Worker intacta', () => {
   const w = read('wrangler.jsonc');
   assert.ok(!/TURNSTILE_SECRET_KEY\s*["']?\s*[:=]/.test(w), 'sin secreto en wrangler.jsonc');
   assert.ok(!/(1x0000|0x4AAAAAAA[\w-]{30,}\b.*secret)/i.test(w));
-  for (const f of ['wrangler.jsonc', 'src/worker.js']) {
-    const diff = execSync(`git diff --stat HEAD -- ${f}`, { cwd: root }).toString().trim();
-    assert.equal(diff, '', `${f} no debe modificarse`);
+  // El Worker no cambia; en wrangler.jsonc solo se admite la configuración de assets aprobada
+  const diff = execSync('git diff --stat HEAD -- src/worker.js', { cwd: root }).toString().trim();
+  assert.equal(diff, '', 'src/worker.js no debe modificarse');
+  assert.match(w, /"run_worker_first":\s*\["\/api\/\*"\]/, 'solo /api/* pasa primero por el Worker');
+  assert.match(w, /"not_found_handling":\s*"404-page"/, '404.html con estado 404');
+  assert.match(w, /"destination_address":\s*"contacto@sinsesgo.com"/);
+  assert.ok(!/html_handling/.test(w), 'html_handling por defecto');
+});
+
+test('404: página propia con estado 404, noindex, fuera del sitemap y con enlaces a servicios', () => {
+  const p = read('404.html');
+  assert.match(p, /<meta name="robots" content="noindex">/);
+  assert.ok(!/rel="canonical"/.test(p), 'sin canonical');
+  assert.ok(!read('sitemap.xml').includes('404'), 'no va en el sitemap');
+  assert.match(p, /<h1[^>]*>Esta página <em>no existe\.<\/em><\/h1>/);
+  assert.match(p, /<a class="nf-lk" href="\/encuestas-electorales"/);
+  assert.match(p, /<a class="nf-lk" href="\/">/);
+  assert.match(p, /data-modal data-ev="cotiza" data-loc="404"/);
+  assert.match(p, /wa\.me\/971528903027\?text=[^"]*%5BWEB-404%5D/);
+  for (const m of p.matchAll(/(?:href|src)="([^"#:]+)"/g)) assert.ok(m[1].startsWith('/') || m[1].startsWith('https'), `ruta absoluta en 404: ${m[1]}`);
+});
+
+test('Redirecciones: 301 en un solo salto hacia URLs canónicas que existen', () => {
+  const lines = read('_redirects').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  const sources = new Set();
+  for (const l of lines) {
+    const [src, dst, code] = l.split(/\s+/);
+    assert.equal(code, '301', `${src} debe ser permanente`);
+    assert.ok(!sources.has(src), `regla duplicada ${src}`); sources.add(src);
+    const file = dst === '/' ? 'index.html' : dst.slice(1) + '.html';
+    assert.ok(fs.existsSync(path.join(root, file)), `${dst} debe existir`);
+    assert.ok(!lines.some((x) => x.split(/\s+/)[0] === dst), `cadena: ${dst} vuelve a redirigir`);
   }
+  for (const u of ['/index.html', '/encuestas-electorales.html', '/encuestas-electorales/', '/aviso-de-privacidad.html', '/aviso-de-privacidad/']) assert.ok(sources.has(u), u);
+  assert.ok(!/^_redirects$/m.test(read('.assetsignore')), '_redirects debe publicarse');
+});
+
+test('Mapa por entidad: SVG prerenderizado, datos separados y sin entidades marcadas sin página publicada', () => {
+  const p = read('encuestas-electorales.html');
+  const geo = JSON.parse(read('assets/data/mx-entidades.json'));
+  const data = JSON.parse(read('assets/data/mapa-encuestas-electorales.json'));
+  assert.equal(geo.entidades.length, 32);
+  assert.equal(new Set(geo.entidades.map((e) => e.hex.join(','))).size, 32, 'una celda por entidad');
+  const svg = p.match(/<svg class="tm-svg tm-hex"[\s\S]*?<\/svg>/);
+  assert.ok(svg, 'SVG hexagonal en el HTML');
+  assert.equal((svg[0].match(/data-code="/g) || []).length, 32);
+  // Solo se marca o enlaza una entidad cuando su página existe en el repositorio
+  for (const m of svg[0].matchAll(/<a href="([^"]+)"[^>]*class="tm-t/g)) assert.ok(fs.existsSync(path.join(root, m[1].slice(1) + '.html')), m[1]);
+  for (const [code, v] of Object.entries(data.valores || {})) if (v.estado === 'pagina') assert.ok(v.url && fs.existsSync(path.join(root, v.url.slice(1) + '.html')), code);
+  if (!Object.values(data.valores || {}).some((v) => v.estado === 'pagina')) {
+    assert.ok(!/is-pagina/.test(svg[0]), 'ninguna entidad como disponible');
+    assert.ok(!/Página disponible<\/li>/.test(p), 'sin leyenda de páginas disponibles');
+  }
+  assert.match(p, /s\.src='\/assets\/js\/tilemap\.js'/, 'JS del mapa cargado al acercarse');
+  assert.match(p, /<script type="application\/json" data-tm-data>/);
+  assert.equal((svg[0].match(/data-name="/g) || []).length, 32);
+  const js = read('assets/js/tilemap.js');
+  assert.match(js, /SSTrack\('map_interaction', \{ map_id: o\.mapId, interaction: interaction, state_code: code \}\)/);
+  assert.ok(!/pointerover[^\n]*track\(/.test(js), 'el hover no se mide');
 });
 
 test('Rendimiento: imágenes optimizadas publicadas, originales conservados, preload y caché', () => {
@@ -189,6 +244,7 @@ test('Conversión: CTA «Cotiza», WhatsApp activo con código de origen y barra
   assert.match(index, /<aside class="mbar"/);
   const js = read('assets/js/main.js');
   for (const ev of ['whatsapp_click', 'email_click', 'quote_start', 'quote_step', 'generate_lead', 'service_link_click']) assert.ok(js.includes(ev), ev);
+  assert.ok(read('assets/js/tilemap.js').includes('map_interaction'));
   // Enlace editorial rastreable a encuestas electorales en el hero de inicio
   assert.match(read('index.html'), /<div class="h2-svc">\s*<a class="h2-lk" href="\/encuestas-electorales" data-ev="servicio"/);
   for (const ev of ['cta_cotiza_click', 'form_start', 'form_step']) assert.ok(!js.includes("'" + ev + "'"), `sin evento antiguo ${ev}`);
@@ -212,4 +268,17 @@ test('Página /encuestas-electorales: SEO, enlaces y conversión', () => {
   for (const m of p.matchAll(/(?:src|href|srcset)="(\/assets\/[^" ]+)"/g)) assert.ok(fs.existsSync(path.join(root, m[1])), m[1]);
   assert.ok(!/Por confirmar|BORRADOR/.test(p));
   assert.match(index, /href="\/encuestas-electorales"/, 'enlace desde el inicio');
+});
+
+test('GTM: el archivo importable cubre exactamente los eventos del sitio y no duplica la etiqueta de Google', () => {
+  const c = JSON.parse(read('docs/gtm/sinsesgo-eventos-comerciales.json')).containerVersion;
+  const js = read('assets/js/main.js') + read('assets/js/tilemap.js');
+  const site = [...new Set([...js.matchAll(/SSTrack\('([a-z_]+)'/g)].map((m) => m[1]))].sort();
+  const trig = c.trigger.map((t) => t.customEventFilter[0].parameter[1].value).sort();
+  assert.deepEqual(trig, site);
+  assert.deepEqual(c.tag.map((t) => t.type), ['gaawe'], 'solo una etiqueta de evento GA4; ninguna etiqueta de Google');
+  const tag = c.tag[0];
+  assert.equal(tag.parameter.find((p) => p.key === 'measurementIdOverride').value, 'G-SPRL9KR22Z');
+  assert.deepEqual([...tag.firingTriggerId].sort(), c.trigger.map((t) => t.triggerId).sort());
+  for (const v of c.variable) assert.ok(!/nombre|correo|email|tel|phone|mensaje/i.test(v.parameter.find((p) => p.key === 'name').value), v.name);
 });
