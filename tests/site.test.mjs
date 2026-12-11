@@ -167,7 +167,7 @@ test('Conversión: CTA «Cotiza», WhatsApp activo con código de origen y barra
   assert.ok(!/>Hablemos/.test(index), 'sin CTA «Hablemos»');
   assert.ok((index.match(/data-ev="cotiza"/g) || []).length >= 4);
   const wa = [...index.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map((m) => m[1]);
-  assert.ok(wa.length >= 4, 'enlaces de WhatsApp');
+  assert.ok(wa.length >= 5, 'enlaces de WhatsApp');
   for (const u of wa) {
     assert.match(u, /^https:\/\/wa\.me\/971528903027\?text=/);
     assert.match(decodeURIComponent(u), /\[WEB-[A-Z]+\]$/);

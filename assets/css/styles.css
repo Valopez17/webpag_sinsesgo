@@ -336,3 +336,12 @@ footer ul+h3{margin-top:26px}
  .mbar .btn{justify-content:center;padding:13px 16px}
  html.mdl-open .mbar,body:has(#menu.open) .mbar{display:none}
  footer{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+
+/* WhatsApp: color de la marca para que se reconozca de un vistazo (texto oscuro: contraste AA) */
+.wa-ic{flex:none;width:1.25em;height:1.25em}
+.btn.wa{background:#25D366;border-color:#25D366;color:#0B141A;gap:.5em}
+.btn.wa::before{background:#0B141A}.btn.wa:hover{color:#fff;border-color:#0B141A}
+header:not(.solid) nav .btn.wa{background:#25D366;border-color:#25D366;color:#0B141A}
+.wa-txt{display:inline-flex;align-items:center;gap:.4em}.wa-txt .wa-ic{color:#128C7E}
+footer .wa-txt .wa-ic{color:#25D366}
+@media(max-width:860px){.nav-wa{display:none}}
