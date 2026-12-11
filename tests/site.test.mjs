@@ -99,7 +99,7 @@ test('sitemap.xml y robots.txt', () => {
   const sm = read('sitemap.xml');
   assert.match(sm, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.deepEqual(locs, ['https://sinsesgo.com/', 'https://sinsesgo.com/aviso-de-privacidad']);
+  assert.deepEqual(locs, ['https://sinsesgo.com/', 'https://sinsesgo.com/encuestas-electorales', 'https://sinsesgo.com/aviso-de-privacidad']);
   const file = (u) => { const p = new URL(u).pathname; return p === '/' ? 'index.html' : p.slice(1) + '.html'; }; // html_handling por defecto: foo.html -> /foo
   for (const u of locs) assert.ok(fs.existsSync(path.join(root, file(u))), u);
   const rb = read('robots.txt');
@@ -173,9 +173,25 @@ test('Conversión: CTA «Cotiza», WhatsApp activo con código de origen y barra
     assert.match(decodeURIComponent(u), /\[WEB-[A-Z]+\]$/);
   }
   assert.ok(!/data-wa hidden/.test(index), 'WhatsApp ya no está oculto');
-  assert.match(index, /<div class="mbar"/);
+  assert.match(index, /<aside class="mbar"/);
   const js = read('assets/js/main.js');
   for (const ev of ['cta_cotiza_click', 'whatsapp_click', 'form_start', 'form_step', 'generate_lead']) assert.ok(js.includes(ev), ev);
   // los eventos nunca llevan datos personales del formulario
   for (const m of js.matchAll(/SSTrack\('[^']+',\{([^}]*)\}/g)) assert.ok(!/\.(n|e|t|m)\.value/.test(m[1]), m[1]);
+});
+
+test('Página /encuestas-electorales: SEO, enlaces y conversión', () => {
+  const p = read('encuestas-electorales.html');
+  assert.equal(attr(p, /<title>([^<]*)<\/title>/), 'Encuestas electorales en México desde 2006 | Sin Sesgo');
+  assert.ok(meta(p, 'description').length <= 160);
+  assert.equal(attr(p, /<link rel="canonical" href="([^"]*)"/), 'https://sinsesgo.com/encuestas-electorales');
+  assert.ok(!/noindex/.test(p), 'indexable');
+  assert.equal((p.match(/<h1[\s>]/g) || []).length, 1);
+  const ld = JSON.parse(p.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
+  assert.deepEqual(ld['@graph'].map((n) => n['@type']), ['Service', 'BreadcrumbList']);
+  for (const u of [...p.matchAll(/href="https:\/\/wa\.me\/([^"]+)"/g)]) assert.match(u[1], /^971528903027\?text=.*%5BEE-[A-Z]+%5D$/);
+  // recursos locales referenciados existen
+  for (const m of p.matchAll(/(?:src|href|srcset)="(\/assets\/[^" ]+)"/g)) assert.ok(fs.existsSync(path.join(root, m[1])), m[1]);
+  assert.ok(!/Por confirmar|BORRADOR/.test(p));
+  assert.match(index, /href="\/encuestas-electorales"/, 'enlace desde el inicio');
 });

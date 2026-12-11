@@ -57,6 +57,7 @@
 
 (function(){
  var hd=document.querySelector('header'),hero=document.getElementById('hero');
+ if(!hero){hd.classList.add('solid');return} // páginas interiores: cabecera sólida, sin carrusel
  function sc(){hd.classList.toggle('solid',scrollY>hero.offsetHeight-90)}addEventListener('scroll',sc,{passive:true});addEventListener('resize',sc);sc();
  var S=[].slice.call(hero.querySelectorAll('.s')),W=['México','la Gen Z','el electorado'],V=['decide','decide','decide'],vw=document.getElementById('vw'),vb=document.getElementById('vb'),w4=hero.querySelector('.w4'),pz=document.getElementById('pz'),i=0,paused=false,t;
  function go(){var n=(i+1)%S.length;S[i].classList.remove('on');S[n].classList.add('on');
