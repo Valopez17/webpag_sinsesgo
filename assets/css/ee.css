@@ -160,3 +160,4 @@
 .ee-mid{background:var(--blue);border-color:var(--blue)}.ee-mid strong{display:block;font:400 clamp(26px,2.4vw,38px)/1.1 var(--serif);margin-bottom:8px}
 .case.c3 .dif{color:var(--ink);opacity:1}
 @media(max-width:960px){.ee-stats{grid-template-columns:1fr}.ee-stats div:nth-child(2){border-right:0}.ee-stats div:last-child{padding-left:0}}
+nav a[aria-current="page"]{background-size:100% 2px}

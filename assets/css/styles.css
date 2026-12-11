@@ -344,4 +344,13 @@ footer ul+h3{margin-top:26px}
 header:not(.solid) nav .btn.wa{background:#25D366;border-color:#25D366;color:#0B141A}
 .wa-txt{display:inline-flex;align-items:center;gap:.4em}.wa-txt .wa-ic{color:#128C7E}
 footer .wa-txt .wa-ic{color:#25D366}
-@media(max-width:860px){.nav-wa{display:none}}
+
+
+/* Menú con «Encuestas electorales»: escritorio estrecho y menú móvil */
+@media(min-width:861px) and (max-width:1180px){nav ul{gap:20px}nav a:not(.btn){font-size:14px}}
+@media(max-width:860px){nav ul{justify-content:flex-start;gap:14px;padding-top:clamp(28px,6vh,56px);overflow-y:auto;height:calc(100vh - 72px);height:calc(100dvh - 72px);box-sizing:border-box}
+ nav a:not(.btn){font-size:clamp(36px,10vw,54px);line-height:1.05}
+ nav .nav-wa{display:list-item}nav ul .btn{margin-top:8px}}
+/* En móvil el desenfoque de la cabecera convierte al menú fijo en hijo recortado: se desactiva */
+@media(max-width:860px){header,header.solid,.pg header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important}header.solid,.pg header{background:rgba(243,240,233,.98)}}
+@media(max-width:860px){nav ul .btn.solid{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}}
