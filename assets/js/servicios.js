@@ -1,14 +1,14 @@
-/* Sin Sesgo — /encuestas-electorales
+/* Sin Sesgo — Páginas de servicio (componentes sv-)
    1) Campo de puntos generativo del héroe  2) Contadores  3) Rejilla de 120 casillas
    Todo respeta prefers-reduced-motion y se detiene fuera de pantalla. */
 (function(){
  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
  // 1) Campo de puntos: hogares abstractos sobre un territorio; el círculo es una unidad de muestreo.
- var cv=document.getElementById('ee-field');
+ var cv=document.getElementById('sv-field');
  if(cv&&cv.getContext){
   var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2),pts=[],t=0,run=false,raf=0,last=0;
-  var C={ink:'23,33,43',gray:'128,136,143',coral:'242,109,109'};
+  var C={ink:'23,33,43',gray:'139,150,160',min:'52,88,164',coral:'242,109,109'};
   // ruido de valor determinista
   function h(x,y){var s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)}
   function n(x,y){var i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy);
@@ -21,7 +21,7 @@
     // territorio: dos masas que se tocan + borde irregular
     var m=Math.exp(-((nx-.33)*(nx-.33)/.05+(ny-.42)*(ny-.42)/.09))+Math.exp(-((nx-.7)*(nx-.7)/.045+(ny-.55)*(ny-.55)/.1))+ (n(nx*4,ny*4)-.5)*.7;
     if(m<.42)continue;
-    var c=n(nx*3+7,ny*3+3),col=c>.58?'coral':c>.42?'gray':'ink';
+    var c=n(nx*3+7,ny*3+3),col=c>.58?'min':c>.42?'gray':'ink';
     pts.push({x:x,y:y,s:(.28+.52*Math.min(1,m))*g*.5,c:col,a:.55+.45*n(nx*9,ny*9),p:h(x,y)*6.28});
    }
   }
@@ -59,6 +59,6 @@
   cs.forEach(function(el){io.observe(el)})}
 
  // 3) Rejilla de 120 casillas
- var g=document.getElementById('ee-casillas');
+ var g=document.getElementById('sv-casillas');
  if(g){var f=document.createDocumentFragment();for(var i=0;i<120;i++){var s=document.createElement('i');s.style.setProperty('--k',i);f.appendChild(s)}g.appendChild(f)}
 })();

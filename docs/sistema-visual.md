@@ -1,0 +1,60 @@
+# Sistema visual de Sin Sesgo
+
+Fuente de verdad: la página principal. Este sistema la evoluciona; no es un rebranding. Se aplica al inicio y a todas las páginas de servicio.
+
+## Paleta (tokens en `:root` de `assets/css/styles.css`)
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `--paper` (alias `--ivory`) | `#F8F9FA` | Fondo principal y texto claro sobre tinta |
+| `--ink` | `#17212B` | Texto, secciones oscuras, botón sólido |
+| `--blue` | `#C4D7E4` | Secciones de apoyo (experiencia, banda), datos sobre fondo oscuro |
+| `--blue-l` | `#E8EFF4` | Superficie suave (CTA intermedio) |
+| `--mineral` | `#3458A4` | Gráficas, datos estadísticos, estados interactivos y foco |
+| `--mineral-l` | `#DDE5F2` | Rangos y resaltados suaves en gráficas y tablas |
+| `--coral` | `#F26D6D` | Solo conversión y firma: botón principal del héroe, franja de cierre «Cotiza», subrayado del menú, línea del pie y una línea de tendencia por visualización |
+| `--mute` | `#55606B` | Texto secundario (contraste AA sobre `--paper`) |
+
+Reglas de color:
+- Coral con moderación: máximo un bloque grande por página (la franja de cierre) y el CTA principal.
+- Toda gráfica usa tinta, gris y mineral; el coral no codifica datos.
+- Sobre tinta, los acentos van en `--blue` (el mineral no tiene contraste suficiente sobre tinta).
+- Sin degradados, sin lavanda, sin sombras marcadas. Radios de 3-4 px en tarjetas; los botones conservan su forma de píldora.
+
+## Tipografía (sin cambios)
+
+- Titulares: Instrument Serif, con itálica para el énfasis (una palabra o línea, nunca un párrafo).
+- Texto e interfaz: Manrope. Etiquetas («kicker»): Manrope 700, 13 px.
+- Cifras protagonistas: Instrument Serif en gran escala, tracking negativo.
+
+## Fotografía
+
+- Documental, en blanco y negro para páginas de servicio, contextualizada en México y en trabajo de campo real.
+- Pie «Fotografía ilustrativa» cuando no corresponda a un estudio concreto.
+- AVIF + WebP en `assets/img/opt/` con hash en el nombre; ancho mínimo de 900 px.
+
+## Componentes compartidos de servicio (`assets/css/servicios.css`, prefijo `sv-`)
+
+| Componente | Clase | Uso |
+| --- | --- | --- |
+| Héroe con visualización | `sv-hero`, `sv-viz`, `#sv-field` | H1 + texto + CTA a la izquierda; campo de puntos a la derecha |
+| Franja de cifras | `sv-stats` | Solo cifras validadas |
+| Cuadrícula con micrográficas | `sv-uses`, `sv-ugrid`, `.mv` | Qué permite decidir |
+| Sección oscura con foto | `sv-modes`, `sv-photo`, `sv-mode`, `sv-steps` | Modalidades y proceso |
+| Tabla con intervalos | `sv-specs`, `sv-row`, `sv-ci` | Muestras y márgenes |
+| CTA intermedio | `sv-mid` | Tras especificaciones |
+| Entregables | `sv-deliver`, `doc` | Ejemplos marcados «Ilustrativo» |
+| Experiencia | `sv-cases`, `case.hero`, `case.c2-c4` | Una ficha protagonista + secundarias |
+| Preguntas frecuentes | `#preguntas` + `.svc` del inicio | Acordeón común |
+| Cierre | `cta sv-cta` | Franja coral con Cotiza y WhatsApp |
+
+Componentes del inicio que se reutilizan tal cual: cabecera, menú, botones (`btn`, `btn solid`, `btn primary`, `btn wa`), acordeón `.svc`, franja `.cta`, pie, barra móvil `.mbar`, modal de cotización y animaciones `data-r`, `data-split`, `data-stagger`.
+
+## Reglas SEO y de conversión para nuevas páginas de servicio
+
+- Un solo H1 con el nombre del servicio; H2 por bloque; H3 en tarjetas y preguntas.
+- Todo el texto en el HTML inicial; las visualizaciones son decorativas (`aria-hidden`).
+- Title, description, canonical, Open Graph y JSON-LD `Service` + `BreadcrumbList`; alta en `sitemap.xml`.
+- CTA «Cotiza» (modal) y WhatsApp con código de origen `[XX-UBICACION]` en héroe, CTA intermedio y cierre.
+- Enlace desde el menú o desde el servicio correspondiente del inicio.
+- Verificar con `node --test tests/*.mjs`, axe y Lighthouse móvil antes de publicar.
