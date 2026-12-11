@@ -13,6 +13,7 @@
 | `quote_start` | Apertura del modal «Cotiza» o primer foco en el formulario de contacto | `page_path`, `form_id` (`modal` / `contacto`), `cta_location` |
 | `quote_step` | Avance a los pasos 2 y 3 del modal | `page_path`, `form_id`, `step`, `cta_location` |
 | `generate_lead` | Solo cuando `/api/contact` responde `ok:true` | `page_path`, `form_id`, `cta_location` |
+| `service_link_click` | Clic en un enlace editorial a una página de servicio (`data-ev="servicio"`, p. ej. el hero de inicio) | `page_path`, `cta_location`, `link_url` (ruta interna) |
 
 Nunca se envían nombre, correo, teléfono, mensaje ni respuestas del formulario (servicio, ámbito).
 
@@ -20,7 +21,9 @@ Nunca se envían nombre, correo, teléfono, mensaje ni respuestas del formulario
 
 Variables (capa de datos): `DLV - page_path` → `page_path`; `DLV - cta_location` → `cta_location`; `DLV - form_id` → `form_id`; `DLV - step` → `step`.
 
-Activadores (evento personalizado, coincidencia exacta): `CE - whatsapp_click`, `CE - email_click`, `CE - quote_start`, `CE - quote_step`, `CE - generate_lead`.
+Activadores (evento personalizado, coincidencia exacta): `CE - whatsapp_click`, `CE - email_click`, `CE - quote_start`, `CE - quote_step`, `CE - generate_lead`, `CE - service_link_click`.
+
+Variable adicional: `DLV - link_url` → `link_url` (solo para `service_link_click`).
 
 Etiquetas:
 1. **Etiqueta de Google** con ID `G-SPRL9KR22Z`, activador *Initialization - All Pages*. Parámetros de configuración: `allow_google_signals` = `false`, `allow_ad_personalization_signals` = `false`. Configuración de consentimiento: requiere `analytics_storage`.

@@ -354,3 +354,25 @@ footer .wa-txt .wa-ic{color:#25D366}
 /* En móvil el desenfoque de la cabecera convierte al menú fijo en hijo recortado: se desactiva */
 @media(max-width:860px){header,header.solid,.pg header{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transform:none!important}header.solid,.pg header{background:rgba(248,249,250,.98)}}
 @media(max-width:860px){nav ul .btn.solid{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}}
+
+/* ---------- Enlaces editoriales a servicios en el hero ---------- */
+.h2-foot .btn{grid-column:5/8}
+.h2-svc{grid-column:8/12;justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.h2-lk{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#fff;text-decoration:none;font:500 clamp(19px,1.7vw,26px)/1.15 "Inter Tight",var(--sans);letter-spacing:-.01em;border-bottom:1px solid rgba(255,255,255,.55);padding:4px 0 8px;transition:border-color .25s}
+.h2-lk:hover,.h2-lk:focus-visible{border-bottom-color:#fff}
+.h2-lk:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:2px}
+.h2-ar{width:.95em;height:.95em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease,ease)}
+.h2-lk:hover .h2-ar,.h2-lk:focus-visible .h2-ar{transform:translate(3px,-3px)}
+@media(prefers-reduced-motion:no-preference){
+ .h2-ar{animation:lknudge 3.6s 2.6s ease-in-out infinite}
+ .h2-lk:hover .h2-ar,.h2-lk:focus-visible .h2-ar{animation:none}
+ @keyframes lknudge{0%,72%,100%{transform:none}82%{transform:translate(3px,-3px)}90%{transform:none}}
+}
+@media(max-width:720px){
+ .h2-foot .btn{grid-column:1/2}
+ .h2-svc{grid-column:1/-1;grid-row:3;justify-self:stretch;align-items:stretch}
+ .h2-foot .pz{grid-row:2}
+ .h2-lk{justify-content:space-between;font-size:20px}
+ .h2-in{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .hero2{height:auto;min-height:max(600px,100svh)}
+}

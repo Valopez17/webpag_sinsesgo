@@ -188,7 +188,9 @@ test('Conversión: CTA «Cotiza», WhatsApp activo con código de origen y barra
   assert.ok(!/data-wa hidden/.test(index), 'WhatsApp ya no está oculto');
   assert.match(index, /<aside class="mbar"/);
   const js = read('assets/js/main.js');
-  for (const ev of ['whatsapp_click', 'email_click', 'quote_start', 'quote_step', 'generate_lead']) assert.ok(js.includes(ev), ev);
+  for (const ev of ['whatsapp_click', 'email_click', 'quote_start', 'quote_step', 'generate_lead', 'service_link_click']) assert.ok(js.includes(ev), ev);
+  // Enlace editorial rastreable a encuestas electorales en el hero de inicio
+  assert.match(read('index.html'), /<div class="h2-svc">\s*<a class="h2-lk" href="\/encuestas-electorales" data-ev="servicio"/);
   for (const ev of ['cta_cotiza_click', 'form_start', 'form_step']) assert.ok(!js.includes("'" + ev + "'"), `sin evento antiguo ${ev}`);
   // generate_lead solo dentro de success (respuesta correcta del servidor)
   for (const m of js.matchAll(/window\.SSTrack\('generate_lead'/g)) assert.match(js.slice(Math.max(0, m.index - 30), m.index), /success:function\(\)\{$/);

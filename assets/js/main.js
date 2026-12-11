@@ -13,7 +13,8 @@
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
   var h=a.getAttribute('href')||'',loc=a.dataset.loc||'sin-ubicacion';
   if(/^https:\/\/wa\.me\//.test(h))window.SSTrack('whatsapp_click',{cta_location:loc});
-  else if(/^mailto:/.test(h))window.SSTrack('email_click',{cta_location:loc})},true);
+  else if(/^mailto:/.test(h))window.SSTrack('email_click',{cta_location:loc});
+  else if(a.dataset.ev==='servicio')window.SSTrack('service_link_click',{cta_location:loc,link_url:h})},true);
  // ubicación del último CTA «Cotiza» usado, para atribuir quote_start y generate_lead
  window.SSLoc='';
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-modal]');if(a)window.SSLoc=a.dataset.loc||'sin-ubicacion'},true);
