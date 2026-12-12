@@ -44,10 +44,10 @@ Un borrador se genera siempre con `noindex, nofollow`, una marca visible «Borra
 | Diputaciones federales | 500 = 300 MR + 200 RP | INE, comunicado 327 | INE, comunicado 536 |
 | Gubernaturas | 17 (lista) | INE, Anteproyecto de presupuesto 2027 | TEPJF; `entidades-mx.json` |
 | Congresos locales / entidades con ayuntamientos | 31 / 30 | INE, comunicado 330 | TEPJF por entidad |
-| Cargos locales | 19,609 | INE, comunicado 330 | 17 + 1,098 + 18,057 + 437 = 19,609 |
-| Regidurías / sindicaturas | 14,365 / 1,890 | INE, Yucatán 30 nov 2026 | + 1,802 presidencias = 18,057 (INE) |
-| Presidencias municipales y alcaldías | 1,802 | TEPJF (encabezado) | Cierra la suma de 18,057 |
-| Otras figuras | 437 | INE, comunicado 330 | TEPJF: 138 juntas municipales (Campeche) + 299 presidencias de comunidad (Tlaxcala) |
+| Cargos locales | 19,288 (corte 16 nov 2026) | INE, Segundo Informe del Plan Integral, tabla 1, p. 5 | 17 + 1,098 + 17,736 + 437 = 19,288 |
+| Regidurías / sindicaturas | 14,148 / 1,786 | INE, Segundo Informe | + 1,802 presidencias = 17,736 cargos de ayuntamiento |
+| Presidencias municipales y alcaldías | 1,802 | INE, Segundo Informe | Igual al encabezado del TEPJF |
+| Cargos auxiliares | 437 | INE, Segundo Informe | Campeche: 23 presidencias + 23 sindicaturas + 92 regidurías de juntas municipales; Tlaxcala: 299 presidencias de comunidad (igual en el TEPJF) |
 | Diputaciones locales por congreso | 31 valores, total 1,098 | TEPJF | Suma = 1,098 del INE (extraído dos veces del PDF) |
 | Distritos federales por entidad | total 300 | INE, distritación 2023 | Ya verificados en `entidades-mx.json` |
 | Casillas previstas | 176,741 | INE, comunicado 370 | Sesión del CG del 3 dic 2026 |
@@ -70,3 +70,20 @@ Enlaces corregidos en el cotejo: el Diario de los Debates (antes apuntaba a un a
 Coherencia automatizada (`tests/publicaciones.test.mjs`): cada fuente citada existe en `datos.json`; los totales concilian; el CSV coincide fila por fila con los datos; el texto contiene las cifras de los datos.
 
 Diferencia detectada y no usada: el INE da dos incrementos de casillas frente a 2024 (6,738 en el comunicado 370 y 6,560 según la cifra de 170,181 del anteproyecto). Por eso el texto no da ese incremento.
+
+### Conciliación de cargos locales: fechas de corte y diferencias entre fuentes
+
+| Fuente | Fecha / corte | Total | Ayuntamientos | Regidurías | Sindicaturas | Presidencias | Diputaciones | Gubernaturas | Auxiliares |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| INE, comunicado 330 | 31 jul 2026 | 19,609 | 18,057 | 14,365 | 1,890 | 1,802 | 1,098 | 17 | 437 |
+| TEPJF, Calendario Electoral Local (encabezado) | 10 nov 2026 | — | — | — | — | 1,802 | 1,098 (por entidad: 664 MR + 434 RP) | 17 | 138 + 299 |
+| **INE, Segundo Informe del Plan Integral (vigente)** | **corte 16 nov 2026; presentado 23 nov 2026** | **19,288** | **17,736** | **14,148** | **1,786** | **1,802** | **1,098 (664 MR + 434 RP)** | **17** | **437** |
+| INE, nota sobre Yucatán | 30 nov 2026 | 19,609 | — | 14,365 | 1,890 | — | — | — | — |
+
+- **Cifra que usa la investigación:** el Segundo Informe, por ser el documento oficial más reciente con fecha de corte explícita, elaborado con información de los 32 OPL (circular INE/UTVOPL/135/2026) y recibido por el Consejo General el 30 nov 2026. No se encontró un informe posterior al 12 dic 2026.
+- **Diferencia con julio:** −321 cargos, todos en ayuntamientos (−217 regidurías y −104 sindicaturas). Gubernaturas, diputaciones, presidencias y auxiliares no cambian. Regidurías: 14,148 / 19,288 = 73.35 % → **73.4 %** (antes, 73.3 % con las cifras de julio).
+- **La nota de Yucatán** (30 nov) es posterior en fecha de publicación, pero repite las cifras de julio y no indica corte; se considera arrastre del comunicado 330.
+- **Sin reparto por entidad:** no existe desglose oficial por entidad de la diferencia. El desglose por entidad de ayuntamientos del calendario del TEPJF (leído con lector web) suma 1,804 presidencias, 1,866 sindicaturas y 14,341 regidurías y concejalías, que no concilian con su propio encabezado ni con el INE. La investigación no publica cargos de ayuntamiento por entidad (el CSV solo indica si hay elección de ayuntamientos), así que nada se distribuye artificialmente.
+- **Casillas:** 176,741, corroboradas en el comunicado 370 (4 sep) y en la versión estenográfica del Consejo General del 3 dic 2026.
+- **Acceso a la fuente:** el PDF del Segundo Informe se leyó completo (31 páginas) en el navegador; la tabla 1 de la página 5 contiene el desglose y la página 4 la fecha de corte.
+

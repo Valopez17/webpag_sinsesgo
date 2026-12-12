@@ -22,6 +22,7 @@
   "gubernaturas": {
    "valor": 17,
    "fuentes": [
+    "ine-informe2",
     "ine-330",
     "ine-presupuesto",
     "tepjf-cal"
@@ -30,6 +31,7 @@
   "congresos_locales": {
    "valor": 31,
    "fuentes": [
+    "ine-informe2",
     "ine-330",
     "tepjf-cal"
    ]
@@ -37,27 +39,20 @@
   "entidades_con_ayuntamientos": {
    "valor": 30,
    "fuentes": [
+    "ine-informe2",
     "ine-330",
     "tepjf-cal"
    ]
   },
   "cargos_locales": {
-   "valor": 19609,
+   "valor": 19288,
    "desglose": [
     {
      "clave": "regidurias",
      "etiqueta": "Regidurías",
-     "valor": 14365,
+     "valor": 14148,
      "fuentes": [
-      "ine-yuc"
-     ]
-    },
-    {
-     "clave": "sindicaturas",
-     "etiqueta": "Sindicaturas",
-     "valor": 1890,
-     "fuentes": [
-      "ine-yuc"
+      "ine-informe2"
      ]
     },
     {
@@ -65,40 +60,78 @@
      "etiqueta": "Presidencias municipales y alcaldías",
      "valor": 1802,
      "fuentes": [
+      "ine-informe2",
       "tepjf-cal"
+     ]
+    },
+    {
+     "clave": "sindicaturas",
+     "etiqueta": "Sindicaturas",
+     "valor": 1786,
+     "fuentes": [
+      "ine-informe2"
      ]
     },
     {
      "clave": "diputaciones",
      "etiqueta": "Diputaciones locales",
      "valor": 1098,
+     "mr": 664,
+     "rp": 434,
      "fuentes": [
-      "ine-330"
+      "ine-informe2",
+      "ine-330",
+      "tepjf-cal"
      ]
     },
     {
      "clave": "otros",
-     "etiqueta": "Juntas municipales y otras figuras locales",
+     "etiqueta": "Cargos auxiliares (Campeche y Tlaxcala)",
      "valor": 437,
      "fuentes": [
-      "ine-330"
+      "ine-informe2",
+      "tepjf-cal"
      ],
-     "nota": "138 integrantes de juntas municipales de Campeche + 299 presidencias de comunidad de Tlaxcala = 437 (TEPJF)."
+     "detalle": {
+      "Campeche: presidencias de juntas municipales": 23,
+      "Campeche: sindicaturas de juntas municipales": 23,
+      "Campeche: regidurías de juntas municipales": 92,
+      "Tlaxcala: presidencias de comunidad": 299
+     }
     },
     {
      "clave": "gubernaturas",
      "etiqueta": "Gubernaturas",
      "valor": 17,
      "fuentes": [
+      "ine-informe2",
       "ine-330"
      ]
     }
    ],
-   "conciliacion": "14,365 + 1,890 + 1,802 = 18,057 cargos en ayuntamientos (INE, comunicado 330). 17 + 1,098 + 18,057 + 437 = 19,609 (INE, comunicado 330).",
+   "conciliacion": "Cifra vigente: INE, Segundo Informe (corte al 16 nov 2026): 17 + 1,098 + 17,736 + 437 = 19,288; ayuntamientos 1,802 + 1,786 + 14,148 = 17,736; auxiliares 23 + 23 + 92 (juntas municipales de Campeche) + 299 (presidencias de comunidad de Tlaxcala) = 437. Cifra anterior: INE, comunicado 330 (31 jul 2026): 19,609 con 18,057 cargos de ayuntamiento (14,365 regidurías y 1,890 sindicaturas). Diferencia: −321 cargos, todos en ayuntamientos (−217 regidurías, −104 sindicaturas); gubernaturas, diputaciones, presidencias y auxiliares no cambian. No hay desglose oficial por entidad de esa diferencia: no se distribuye entre entidades.",
    "fuentes": [
-    "ine-330",
-    "ine-yuc",
-    "tepjf-cal"
+    "ine-informe2"
+   ],
+   "corte": "2026-11-16",
+   "historial": [
+    {
+     "fecha": "2026-07-31",
+     "fuente": "ine-330",
+     "total": 19609,
+     "regidurias": 14365,
+     "sindicaturas": 1890,
+     "ayuntamientos": 18057
+    },
+    {
+     "corte": "2026-11-16",
+     "fecha": "2026-11-23",
+     "fuente": "ine-informe2",
+     "total": 19288,
+     "regidurias": 14148,
+     "sindicaturas": 1786,
+     "ayuntamientos": 17736
+    }
    ]
   },
   "casillas": {
@@ -177,6 +210,13 @@
  },
  "fuentes": [
   {
+   "id": "ine-informe2",
+   "institucion": "INE",
+   "titulo": "Segundo Informe de Seguimiento al Plan Integral y Calendarios de Coordinación de los Procesos Electorales Locales Concurrentes con el Federal 2026-2027 (Comisión de Vinculación con los OPL; corte al 16 de noviembre de 2026), tabla 1, p. 5",
+   "fecha": "2026-11-23",
+   "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191024/Segundo-Informe-Plan-Integral-PEC-26-27-CVOPL.pdf#page=5"
+  },
+  {
    "id": "ine-370",
    "institucion": "INE",
    "titulo": "Destaca INE preparación, innovación e integridad rumbo al Proceso Electoral 2026-2027 (comunicado 370)",
@@ -203,13 +243,6 @@
    "titulo": "Presenta Comisión Temporal cifras del Anteproyecto de Presupuesto 2027",
    "fecha": "2026-07-29",
    "url": "https://centralelectoral.ine.mx/2026/07/29/presenta-comision-temporal-cifras-del-anteproyecto-de-presupuesto-2027/"
-  },
-  {
-   "id": "ine-yuc",
-   "institucion": "INE",
-   "titulo": "Instala INE sus seis consejos distritales electorales federales en Yucatán",
-   "fecha": "2026-11-30",
-   "url": "https://centralelectoral.ine.mx/2026/11/30/instala-ine-sus-seis-consejos-distritales-electorales-federales-en-yucatan/"
   },
   {
    "id": "ine-536",
@@ -276,7 +309,11 @@
    "Un boletín de la Cámara con 269 a favor y 225 en contra corresponde a otra reforma (2022); no aplica.",
    "Distritación: la guía de geografía electoral del INE solo da totales por circunscripción; se sustituyó por el Acuerdo INE/CG130/2023, que da el desglose por entidad.",
    "DOF: el archivo .doc no era legible; se cita el PDF del decreto (transitorio tercero: elección judicial federal y local el primer domingo de junio de 2028).",
-   "TEPJF: Campeche 138 cargos de juntas municipales (MR) y Tlaxcala 299 presidencias de comunidad suman 437; 1,802 presidencias municipales incluye las 16 alcaldías de la CDMX."
+   "Cargos locales: el Segundo Informe del INE (corte al 16 nov 2026) sustituye la cifra de julio: 19,288 en lugar de 19,609. La diferencia (−321) está toda en ayuntamientos: −217 regidurías y −104 sindicaturas.",
+   "La nota del INE sobre Yucatán (30 nov 2026) repite las cifras de julio (19,609; 14,365; 1,890); se considera arrastre del comunicado 330 y no se usa.",
+   "Diputaciones locales: el Segundo Informe da 664 de mayoría relativa y 434 de representación proporcional, igual que la suma por entidad del calendario del TEPJF.",
+   "El desglose por entidad de ayuntamientos del calendario del TEPJF (leído con lector web) suma 1,804 presidencias, 1,866 sindicaturas y 14,341 regidurías y concejalías; no concilia con su propio encabezado (1,802) ni con ninguna cifra del INE, por lo que no se usa para repartir diferencias entre entidades. La publicación no presenta cargos de ayuntamiento por entidad.",
+   "No se encontró un informe posterior al Segundo Informe a la fecha de corte de esta investigación (12 dic 2026)."
   ]
  }
 }

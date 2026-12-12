@@ -63,7 +63,7 @@ def construir(ctx):
     # 2 · Círculos proporcionales
     estilo = {'regidurias': (MINERAL, '#FFFFFF', 'Regidurías'), 'sindicaturas': (BLUE, INK, 'Sindicaturas'),
               'presidencias': ('#8FA6D3', INK, 'Presidencias|y alcaldías'), 'diputaciones': (INK, '#FFFFFF', 'Dip. locales'),
-              'otros': ('#B7C1CA', INK, 'Otras figuras'), 'gubernaturas': (CORAL, INK, 'Gubernaturas')}
+              'otros': ('#B7C1CA', INK, 'Auxiliares'), 'gubernaturas': (CORAL, INK, 'Gubernaturas')}
     partes = [dict(clave=p['clave'], etiqueta=p['etiqueta'], valor=p['valor'], color=estilo[p['clave']][0], txt=estilo[p['clave']][1], corta=estilo[p['clave']][2])
               for p in C['cargos_locales']['desglose']]
     tot = C['cargos_locales']['valor']
@@ -71,10 +71,11 @@ def construir(ctx):
     reg_pct = partes[0]['valor'] * 100 / tot
     lab = 'Círculos proporcionales de los %s cargos locales: las regidurías son el %.1f %% de los cargos locales; las 17 gubernaturas son menos del 0.1 %%.' % (num(tot), reg_pct)
     add('fig-cargos', 'Tres de cada cuatro cargos locales son regidurías',
-        'Los %s cargos locales de 2027; no incluye las 500 diputaciones federales. El área de cada círculo es proporcional al número de cargos.' % num(tot),
-        lambda m, u: circulos(partes, m, lab, u), ['ine-330', 'ine-yuc', 'tepjf-cal'],
+        'Los %s cargos locales de 2027 (INE, corte al 16 de noviembre de 2026); no incluye las 500 diputaciones federales. El área de cada círculo es proporcional al número de cargos.' % num(tot),
+        lambda m, u: circulos(partes, m, lab, u), ['ine-informe2'],
         [['Cargo', 'Número', '% del total']] + [[p['etiqueta'], num(p['valor']), '%.2f %%' % (p['valor'] * 100 / tot)] for p in partes] + [['Total', num(tot), '100 %']],
         clase='is-wide',
+        nota='Auxiliares: 138 integrantes de juntas municipales en Campeche y 299 presidencias de comunidad en Tlaxcala. En julio de 2026 el INE había informado 19,609 cargos locales; la cifra vigente del INE, con corte al 16 de noviembre, es %s.' % num(tot),
         social={'titulo': 'Tres de cada cuatro cargos locales que se votan en 2027 son regidurías', 'sub': 'Los %s cargos locales (sin contar las 500 diputaciones federales). El área de cada círculo es proporcional al número de cargos.' % num(tot), 'fondo': MARFIL})
 
     # 3 · Unidades: un cuadro por distrito

@@ -121,7 +121,12 @@ test('Elecciones México 2027: las cifras concilian con sus fuentes', () => {
   const c = d.cifras;
   assert.equal(c.diputaciones_federales.mr + c.diputaciones_federales.rp, c.diputaciones_federales.valor);
   assert.equal(c.cargos_locales.desglose.reduce((a, x) => a + x.valor, 0), c.cargos_locales.valor);
-  assert.equal(c.cargos_locales.desglose.filter((x) => ['regidurias', 'sindicaturas', 'presidencias'].includes(x.clave)).reduce((a, x) => a + x.valor, 0), 18057);
+  assert.equal(c.cargos_locales.desglose.filter((x) => ['regidurias', 'sindicaturas', 'presidencias'].includes(x.clave)).reduce((a, x) => a + x.valor, 0), 17736);
+  // auxiliares: Campeche (23 + 23 + 92) + Tlaxcala (299)
+  const aux = c.cargos_locales.desglose.find((x) => x.clave === 'otros');
+  assert.equal(Object.values(aux.detalle).reduce((a, b) => a + b, 0), aux.valor);
+  assert.equal(c.cargos_locales.valor, 19288);
+  assert.equal((c.cargos_locales.desglose[0].valor * 100 / c.cargos_locales.valor).toFixed(1), '73.4');
   const dl = Object.values(d.diputaciones_locales.valores);
   assert.equal(dl.length, c.congresos_locales.valor);
   assert.equal(dl.reduce((a, b) => a + b, 0), c.cargos_locales.desglose.find((x) => x.clave === 'diputaciones').valor);
@@ -135,7 +140,8 @@ test('Elecciones México 2027: las cifras concilian con sus fuentes', () => {
   assert.equal(r.requeridos_dos_tercios_presentes, Math.ceil((r.presentes * 2) / 3));
   // Las cifras del texto coinciden con los datos
   const html = read('publicaciones/elecciones-mexico-2027.html');
-  for (const s of ['19,609', '176,741', '14,365', '1,890', '1,802', '1,098', '18,057']) assert.ok(html.includes(s), s);
+  for (const s of ['19,288', '176,741', '14,148', '1,786', '1,802', '1,098', '17,736', '73.4%']) assert.ok(html.includes(s), s);
+  assert.doesNotMatch(html.replace(/había informado 19,609|\(19,609 cargos locales/g, ''), /19,609|14,365|1,890|18,057|73\.3%/, 'cifras de julio fuera del contexto histórico');
   const gubDist = E.filter((e) => e.eleccion_2027.gubernatura).reduce((a, e) => a + e.distritos_federales, 0);
   assert.match(html, new RegExp(`Juntas suman ${gubDist} de los 300 distritos`));
 });
