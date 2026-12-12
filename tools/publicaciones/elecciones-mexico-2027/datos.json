@@ -1,0 +1,319 @@
+{
+ "id": "elecciones-mexico-2027",
+ "descripcion": "Datos de la investigación «Elecciones México 2027». Cada cifra lleva la clave de su fuente. Los datos por entidad de gubernatura, congreso, ayuntamientos y distritos federales se leen de assets/data/entidades-mx.json (ya verificados); aquí se añaden las diputaciones locales por congreso.",
+ "corte": "2026-12-12",
+ "cifras": {
+  "jornada": {
+   "valor": "2027-06-06",
+   "fuentes": [
+    "ine-330",
+    "tepjf-cal"
+   ]
+  },
+  "diputaciones_federales": {
+   "valor": 500,
+   "mr": 300,
+   "rp": 200,
+   "fuentes": [
+    "ine-327",
+    "ine-536"
+   ]
+  },
+  "gubernaturas": {
+   "valor": 17,
+   "fuentes": [
+    "ine-informe2",
+    "ine-330",
+    "ine-presupuesto",
+    "tepjf-cal"
+   ]
+  },
+  "congresos_locales": {
+   "valor": 31,
+   "fuentes": [
+    "ine-informe2",
+    "ine-330",
+    "tepjf-cal"
+   ]
+  },
+  "entidades_con_ayuntamientos": {
+   "valor": 30,
+   "fuentes": [
+    "ine-informe2",
+    "ine-330",
+    "tepjf-cal"
+   ]
+  },
+  "cargos_locales": {
+   "valor": 19288,
+   "desglose": [
+    {
+     "clave": "regidurias",
+     "etiqueta": "Regidurías",
+     "valor": 14148,
+     "fuentes": [
+      "ine-informe2"
+     ]
+    },
+    {
+     "clave": "presidencias",
+     "etiqueta": "Presidencias municipales y alcaldías",
+     "valor": 1802,
+     "fuentes": [
+      "ine-informe2",
+      "tepjf-cal"
+     ]
+    },
+    {
+     "clave": "sindicaturas",
+     "etiqueta": "Sindicaturas",
+     "valor": 1786,
+     "fuentes": [
+      "ine-informe2"
+     ]
+    },
+    {
+     "clave": "diputaciones",
+     "etiqueta": "Diputaciones locales",
+     "valor": 1098,
+     "mr": 664,
+     "rp": 434,
+     "fuentes": [
+      "ine-informe2",
+      "ine-330",
+      "tepjf-cal"
+     ]
+    },
+    {
+     "clave": "otros",
+     "etiqueta": "Cargos auxiliares (Campeche y Tlaxcala)",
+     "valor": 437,
+     "fuentes": [
+      "ine-informe2",
+      "tepjf-cal"
+     ],
+     "detalle": {
+      "Campeche: presidencias de juntas municipales": 23,
+      "Campeche: sindicaturas de juntas municipales": 23,
+      "Campeche: regidurías de juntas municipales": 92,
+      "Tlaxcala: presidencias de comunidad": 299
+     }
+    },
+    {
+     "clave": "gubernaturas",
+     "etiqueta": "Gubernaturas",
+     "valor": 17,
+     "fuentes": [
+      "ine-informe2",
+      "ine-330"
+     ]
+    }
+   ],
+   "conciliacion": "Cifra vigente: INE, Segundo Informe (corte al 16 nov 2026): 17 + 1,098 + 17,736 + 437 = 19,288; ayuntamientos 1,802 + 1,786 + 14,148 = 17,736; auxiliares 23 + 23 + 92 (juntas municipales de Campeche) + 299 (presidencias de comunidad de Tlaxcala) = 437. Cifra anterior: INE, comunicado 330 (31 jul 2026): 19,609 con 18,057 cargos de ayuntamiento (14,365 regidurías y 1,890 sindicaturas). Diferencia: −321 cargos, todos en ayuntamientos (−217 regidurías, −104 sindicaturas); gubernaturas, diputaciones, presidencias y auxiliares no cambian. No hay desglose oficial por entidad de esa diferencia: no se distribuye entre entidades.",
+   "fuentes": [
+    "ine-informe2"
+   ],
+   "corte": "2026-11-16",
+   "historial": [
+    {
+     "fecha": "2026-07-31",
+     "fuente": "ine-330",
+     "total": 19609,
+     "regidurias": 14365,
+     "sindicaturas": 1890,
+     "ayuntamientos": 18057
+    },
+    {
+     "corte": "2026-11-16",
+     "fecha": "2026-11-23",
+     "fuente": "ine-informe2",
+     "total": 19288,
+     "regidurias": 14148,
+     "sindicaturas": 1786,
+     "ayuntamientos": 17736
+    }
+   ]
+  },
+  "casillas": {
+   "valor": 176741,
+   "nota": "Proyección del INE; «la cifra más alta registrada hasta ahora».",
+   "fuentes": [
+    "ine-370",
+    "ine-cg-2026-12-03"
+   ]
+  },
+  "reforma_electoral_rechazada": {
+   "fecha": "2026-03-11",
+   "a_favor": 259,
+   "en_contra": 234,
+   "abstenciones": 1,
+   "fuentes": [
+    "dip-debates-2026-03-11",
+    "dip-gaceta-vot"
+   ],
+   "presentes": 494,
+   "requeridos_dos_tercios_presentes": 330,
+   "nota": "Las reformas constitucionales requieren dos terceras partes de los presentes: 2/3 de 494 = 329.3, es decir, 330 votos."
+  },
+  "eleccion_judicial": {
+   "fecha_nueva": "2028-06-04",
+   "publicacion_dof": "2026-06-02",
+   "fuentes": [
+    "dof-2026-06-02"
+   ]
+  },
+  "rp_mecanismo": {
+   "fecha": "2026-11-30",
+   "asignacion_limite": "2027-08-23",
+   "fuentes": [
+    "ine-536",
+    "ine-cg-2026-12-01"
+   ]
+  }
+ },
+ "diputaciones_locales": {
+  "fuente": "tepjf-cal",
+  "nota": "Total de diputaciones locales (mayoría relativa + representación proporcional) por congreso. La suma de las 31 entidades es 1,098, igual a la cifra del INE.",
+  "valores": {
+   "AGS": 27,
+   "BC": 25,
+   "BCS": 21,
+   "CAMP": 35,
+   "CHIS": 40,
+   "CHIH": 33,
+   "CDMX": 66,
+   "COL": 25,
+   "DGO": 25,
+   "MEX": 75,
+   "GTO": 36,
+   "GRO": 46,
+   "HGO": 30,
+   "JAL": 38,
+   "MICH": 40,
+   "MOR": 20,
+   "NAY": 30,
+   "NL": 42,
+   "OAX": 42,
+   "PUE": 41,
+   "QRO": 25,
+   "QROO": 25,
+   "SLP": 27,
+   "SIN": 40,
+   "SON": 33,
+   "TAB": 35,
+   "TAMS": 36,
+   "TLAX": 25,
+   "VER": 50,
+   "YUC": 35,
+   "ZAC": 30
+  }
+ },
+ "fuentes": [
+  {
+   "id": "ine-informe2",
+   "institucion": "INE",
+   "titulo": "Segundo Informe de Seguimiento al Plan Integral y Calendarios de Coordinación de los Procesos Electorales Locales Concurrentes con el Federal 2026-2027 (Comisión de Vinculación con los OPL; corte al 16 de noviembre de 2026), tabla 1, p. 5",
+   "fecha": "2026-11-23",
+   "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191024/Segundo-Informe-Plan-Integral-PEC-26-27-CVOPL.pdf#page=5"
+  },
+  {
+   "id": "ine-370",
+   "institucion": "INE",
+   "titulo": "Destaca INE preparación, innovación e integridad rumbo al Proceso Electoral 2026-2027 (comunicado 370)",
+   "fecha": "2026-09-04",
+   "url": "https://centralelectoral.ine.mx/2026/09/04/destaca-ine-preparacion-innovacion-e-integridad-rumbo-al-proceso-electoral-2026-2027/"
+  },
+  {
+   "id": "ine-327",
+   "institucion": "INE",
+   "titulo": "Perfila INE organizar el Proceso Electoral Federal y 32 concurrentes 2026-2027 (comunicado 327)",
+   "fecha": "2026-07-30",
+   "url": "https://centralelectoral.ine.mx/2026/07/30/perfila-ine-organizar-el-proceso-electoral-federal-y-32-concurrentes-2026-2027/"
+  },
+  {
+   "id": "ine-330",
+   "institucion": "INE",
+   "titulo": "Planeará y organizará INE más de 500 actividades del Proceso Electoral Federal 2026-2027 (comunicado 330)",
+   "fecha": "2026-07-31",
+   "url": "https://centralelectoral.ine.mx/2026/07/31/planeara-y-organizara-ine-mas-de-500-actividades-del-proceso-electoral-federal-2026%E2%80%912027/"
+  },
+  {
+   "id": "ine-presupuesto",
+   "institucion": "INE",
+   "titulo": "Presenta Comisión Temporal cifras del Anteproyecto de Presupuesto 2027",
+   "fecha": "2026-07-29",
+   "url": "https://centralelectoral.ine.mx/2026/07/29/presenta-comision-temporal-cifras-del-anteproyecto-de-presupuesto-2027/"
+  },
+  {
+   "id": "ine-536",
+   "institucion": "INE",
+   "titulo": "Define INE mecanismo para la asignación de diputaciones de representación proporcional en el Proceso Electoral Federal 2026-2027 (comunicado 536)",
+   "fecha": "2026-11-30",
+   "url": "https://centralelectoral.ine.mx/2026/11/30/define-ine-mecanismo-para-la-asignacion-de-diputaciones-de-representacion-proporcional-en-el-proceso-electoral-federal-2026-2027/"
+  },
+  {
+   "id": "ine-cg-2026-12-01",
+   "institucion": "INE",
+   "titulo": "INE define criterios para asignación de diputaciones federales para 2027",
+   "fecha": "2026-12-01",
+   "url": "https://centralelectoral.ine.mx/2026/12/01/ine-define-criterios-para-asignacion-de-diputaciones-federales-para-2027/"
+  },
+  {
+   "id": "ine-cg-2026-12-03",
+   "institucion": "INE",
+   "titulo": "Versión estenográfica de la sesión extraordinaria del Consejo General, 3 de diciembre de 2026",
+   "fecha": "2026-12-03",
+   "url": "https://centralelectoral.ine.mx/2026/12/03/version-estenografica-de-la-sesion-extraordinaria-del-consejo-general-del-ine-3-de-diciembre-de-2026/"
+  },
+  {
+   "id": "tepjf-cal",
+   "institucion": "TEPJF",
+   "titulo": "Calendario Electoral Local, procesos locales 2026-2027 (actualización del 10 de noviembre de 2026)",
+   "fecha": "2026-11-10",
+   "url": "https://www.te.gob.mx/media/files/calendarioElectoral/Calendario_Electoral_Local.pdf"
+  },
+  {
+   "id": "ine-distritacion",
+   "institucion": "INE",
+   "titulo": "Acuerdo INE/CG130/2023: circunscripciones plurinominales y distritos federales por entidad",
+   "fecha": "2023-02-27",
+   "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/149740/CGex202302-27-ap-1.pdf"
+  },
+  {
+   "id": "dip-debates-2026-03-11",
+   "institucion": "Cámara de Diputados",
+   "titulo": "Diario de los Debates, sesión No. 24 del 11 de marzo de 2026 (votación del dictamen de reforma constitucional en materia electoral)",
+   "fecha": "2026-03-11",
+   "url": "https://cronica.diputados.gob.mx/DDebates/66/2do/2Ord/mar/01L66A2P224.html"
+  },
+  {
+   "id": "dof-2026-06-02",
+   "institucion": "DOF",
+   "titulo": "Decreto por el que se reforman y adicionan diversas disposiciones de la Constitución, en materia de reforma al Poder Judicial (DOF, edición vespertina del 2 de junio de 2026)",
+   "fecha": "2026-06-02",
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/dof/CPEUM_ref_283_02jun26.pdf"
+  },
+  {
+   "id": "dip-gaceta-vot",
+   "institucion": "Cámara de Diputados",
+   "titulo": "Gaceta Parlamentaria: votaciones de la LXVI Legislatura (dictamen en materia electoral, rechazado el 11 de marzo de 2026)",
+   "fecha": "2026-03-11",
+   "url": "https://gaceta.diputados.gob.mx/Gaceta/Votaciones/66/vot66_a2segundo.html"
+  }
+ ],
+ "validacion": {
+  "fecha": "2026-12-12",
+  "metodo": "Cada cifra se cotejó contra el documento oficial citado (lectura del documento completo mediante lector web; el entorno de construcción no tiene acceso directo a los dominios oficiales). Las diputaciones locales por congreso se extrajeron tres veces del PDF del TEPJF con resultados idénticos; la suma (1,098) coincide con el INE. Los distritos por entidad coinciden con el Acuerdo INE/CG130/2023 en las 32 entidades y en los totales de las cinco circunscripciones (61, 59, 60, 61, 59).",
+  "hallazgos": [
+   "Diario de los Debates: el enlace anterior apuntaba al anexo con el dictamen, sin la votación; se sustituyó por la sesión No. 24, que registra 259 a favor, 234 en contra y 1 abstención.",
+   "Un boletín de la Cámara con 269 a favor y 225 en contra corresponde a otra reforma (2022); no aplica.",
+   "Distritación: la guía de geografía electoral del INE solo da totales por circunscripción; se sustituyó por el Acuerdo INE/CG130/2023, que da el desglose por entidad.",
+   "DOF: el archivo .doc no era legible; se cita el PDF del decreto (transitorio tercero: elección judicial federal y local el primer domingo de junio de 2028).",
+   "Cargos locales: el Segundo Informe del INE (corte al 16 nov 2026) sustituye la cifra de julio: 19,288 en lugar de 19,609. La diferencia (−321) está toda en ayuntamientos: −217 regidurías y −104 sindicaturas.",
+   "La nota del INE sobre Yucatán (30 nov 2026) repite las cifras de julio (19,609; 14,365; 1,890); se considera arrastre del comunicado 330 y no se usa.",
+   "Diputaciones locales: el Segundo Informe da 664 de mayoría relativa y 434 de representación proporcional, igual que la suma por entidad del calendario del TEPJF.",
+   "El desglose por entidad de ayuntamientos del calendario del TEPJF (leído con lector web) suma 1,804 presidencias, 1,866 sindicaturas y 14,341 regidurías y concejalías; no concilia con su propio encabezado (1,802) ni con ninguna cifra del INE, por lo que no se usa para repartir diferencias entre entidades. La publicación no presenta cargos de ayuntamiento por entidad.",
+   "No se encontró un informe posterior al Segundo Informe a la fecha de corte de esta investigación (12 dic 2026)."
+  ]
+ }
+}

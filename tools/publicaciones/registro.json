@@ -1,0 +1,49 @@
+{
+ "serie": "México, en datos",
+ "descripcion_serie": "Investigaciones originales de Sin Sesgo sobre elecciones, mercados y sociedad en México, construidas con datos oficiales verificables, gráficas propias y metodología abierta.",
+ "categorias": [
+  {
+   "slug": "electoral",
+   "nombre": "Electoral",
+   "descripcion": "Procesos electorales, reglas, participación y geografía del voto."
+  },
+  {
+   "slug": "mercados",
+   "nombre": "Mercados",
+   "descripcion": "Consumo, marcas y comportamiento de compra."
+  },
+  {
+   "slug": "economia-y-sociedad",
+   "nombre": "Economía y sociedad",
+   "descripcion": "Población, bienestar, trabajo y opinión pública."
+  }
+ ],
+ "publicaciones": [
+  {
+   "slug": "elecciones-mexico-2027",
+   "estado": "publicada",
+   "categoria": "electoral",
+   "titulo": "Elecciones México 2027: qué se elige, dónde y con qué reglas",
+   "titulo_seo": "Elecciones México 2027: qué se elige, dónde y con qué reglas | Sin Sesgo",
+   "descripcion": "El 6 de junio de 2027 se eligen 500 diputaciones federales y 19,288 cargos locales en las 32 entidades. Cartograma, gráficas y datos del INE y el TEPJF.",
+   "entradilla": "El 6 de junio de 2027 votan las 32 entidades: 500 diputaciones federales y 19,288 cargos locales, la mayoría en los ayuntamientos. Ordenamos lo que está en juego con datos oficiales del INE y del Tribunal Electoral.",
+   "resumen_tarjeta": "500 diputaciones federales, 17 gubernaturas y 19,288 cargos locales: el mapa de lo que se vota el 6 de junio.",
+   "autor": {
+    "tipo": "Organization",
+    "nombre": "Equipo de investigación de Sin Sesgo"
+   },
+   "fecha_publicacion": "2026-12-12",
+   "fecha_actualizacion": "2026-12-12",
+   "lectura_min": 7,
+   "etiquetas": [
+    "Elecciones 2027",
+    "INE",
+    "Gubernaturas",
+    "Cámara de Diputados",
+    "Ayuntamientos"
+   ],
+   "imagen_alt": "Cartograma hexagonal de México con las 17 entidades que eligen gubernatura en 2027 resaltadas en azul",
+   "hero_pie": "En azul claro, las 17 entidades que eligen gubernatura el 6 de junio de 2027. Fuente: TEPJF e INE."
+  }
+ ]
+}
