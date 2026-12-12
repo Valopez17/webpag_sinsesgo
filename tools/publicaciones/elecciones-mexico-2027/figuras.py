@@ -15,8 +15,9 @@ def construir(ctx):
     figs, sociales, n = {}, [], [0]
     E = ENT['entidades']
 
-    def add(fid, titulo, subtitulo, svgs, ids, tabla, clase='', nota=None, social=None):
-        """svgs: función (modo, uid) -> svg. social: dict(titulo, sub, fondo) para la pieza de 1080×1350."""
+    def add(fid, titulo, subtitulo, svgs, ids, tabla, clase='', nota=None, social=None, descarga=False):
+        """svgs: función (modo, uid) -> svg. social: dict(titulo, sub, fondo) para la pieza de 1080×1350.
+        descarga: la gráfica tiene una variante propia para el SVG descargable (p. ej., con la leyenda que en la página va en HTML)."""
         n[0] += 1
         dls = [('Gráfica (SVG)', base + fid + '.svg')]
         if social:
@@ -25,7 +26,7 @@ def construir(ctx):
         figs[fid] = figura(fid, n[0], titulo, subtitulo, sw, sm, fs(*ids), tabla, dls, nota, clase)
         refs_txt = ', '.join(REF[i] for i in ids)
         sociales.append({'id': fid, 'n': n[0], 'titulo': titulo, 'subtitulo': subtitulo, 'svg': sm, 'svg_ancho': sw,
-                         'svg_social': svgs('social', fid + '-s') if social else None, 'fuente': inst(*ids),
+                         'svg_social': svgs('social', fid + '-s') if social else None, 'svg_descarga': svgs('descarga', fid + '-d') if descarga else sw, 'fuente': inst(*ids),
                          'fuente_larga': refs_txt, 'social': social})
 
     # ------------------------------------------------ categorías por entidad
@@ -47,8 +48,14 @@ def construir(ctx):
     est_osc = {'gub': (BLUE, INK), 'cong-ayto': (INK_2, '#8D99A5'), 'solo-congreso': (INK_2, '#8D99A5'), 'solo-ayuntamientos': (INK_2, '#8D99A5')}
     lab_h = 'Cartograma de México con las %d entidades que eligen gubernatura en 2027 resaltadas; suman %d de los 300 distritos federales.' % (cuenta['gub'], gub_dist)
     figs['HERO'] = ('<div class="v-w">%s</div><div class="v-m">%s</div>' % (
+        cartograma2(GEO, cat, est_osc, None, 'ancho', lab_h, 'hero-a', hallazgo=hall, oscuro=True, variante='encabezado'),
+        cartograma2(GEO, cat, est_osc, None, 'movil', lab_h, 'hero-m', oscuro=True, variante='miniatura')))
+    # biblioteca e inicio: la visualización destacada se conserva como estaba aprobada
+    figs['HERO_BIBLIOTECA'] = ('<div class="v-w">%s</div><div class="v-m">%s</div>' % (
         cartograma2(GEO, cat, est_osc, None, 'ancho', lab_h, 'hero-a', hallazgo=hall, oscuro=True),
-        cartograma2(GEO, cat, est_osc, None, 'movil', lab_h, 'hero-m', hallazgo=hall, oscuro=True)))
+        cartograma2(GEO, cat, est_osc, None, 'movil', lab_h, 'hero-m', hallazgo=hall, oscuro=True, variante='aprobada')))
+    # portada 1200×630: la composición aprobada (rótulos y anotación a su escala original)
+    figs['HERO_PORTADA'] = cartograma2(GEO, cat, est_osc, None, 'ancho', lab_h, 'hero-p', hallazgo=hall, oscuro=True)
     figs['HERO_SOCIAL'] = cartograma2(GEO, cat, est_osc, None, 'social', lab_h, 'hero-s', hallazgo=hall, oscuro=True)
 
     # 1 · Cartograma
@@ -59,9 +66,9 @@ def construir(ctx):
     ley = '<ul class="pub-key">' + ''.join('<li><i class="k-%s"></i>%s <b>%d</b></li>' % (k, nombres[k], cuenta[k]) for k in ['gub', 'cong-ayto', 'solo-congreso', 'solo-ayuntamientos']) + '</ul>'
     add('fig-cartograma', '17 entidades eligen gubernatura; las 32 votan',
         'Cargos locales en juego el 6 de junio de 2027, por entidad. Todas eligen además diputaciones federales.',
-        lambda m, u: cartograma2(GEO, cat, est, None if m == 'ancho' else nombres, m, lab, u, hallazgo=hall),
+        lambda m, u: cartograma2(GEO, cat, est, None if m == 'ancho' else nombres, 'ancho' if m == 'descarga' else m, lab, u, hallazgo=hall),
         ['tepjf-cal', 'ine-330'], [['Entidad', 'Qué elige']] + [[e['nombre'], nombres[cat[c]]] for c, e in orden],
-        clase='is-band is-marfil', nota=ley,
+        clase='is-band is-marfil', nota=ley, descarga=True,
         social={'titulo': 'En 2027, 17 entidades eligen gubernatura', 'sub': 'Las 32 votan el 6 de junio. Estas 17 entidades suman %d de los 300 distritos federales.' % gub_dist, 'fondo': MARFIL})
 
     # 2 · Círculos proporcionales
@@ -104,7 +111,9 @@ def construir(ctx):
     comp = {'n': suma11,
             'lineas': ['%d: las 11 entidades con menos distritos juntas*' % suma11, 'menos que los %d del Estado de México' % mex],
             'nota': '* Contorno: las 11 entidades con menos distritos. La undécima puede ser %s (%d distritos cada una); la suma es %d con cualquiera.' % (nombres_empate, asc[10][0], suma11),
-            'nota_corta': '* La 11.ª puede ser %s (%d cada una).' % (nombres_empate, asc[10][0])}
+            'lineas_m': ['%d: las 11 entidades con menos' % suma11, 'distritos juntas*', 'menos que los %d del Estado de México' % mex],
+            'nota_corta': ['* Contorno. La 11.ª puede ser %s' % ', '.join(E[c]['nombre'] for c in sexta[:-1]),
+                           'o %s: %d distritos cada una.' % (E[sexta[-1]]['nombre'], asc[10][0])]}
     # Dos universos distintos suman 101 distritos: se comprueba que no se traslapan y se aclara en la nota
     top_codes = [c for c, e in E.items() if e['nombre'] in [t[0] for t in top]]
     assert not any(cat[c] == 'gub' for c in top_codes)
@@ -150,7 +159,7 @@ def construir(ctx):
           (C['eleccion_judicial']['fecha_nueva'], 'Elección judicial', 'Federal y locales, el mismo día', True)]
     lab = 'Línea de tiempo del proceso electoral 2026-2027, del 11 de marzo de 2026 al 4 de junio de 2028.'
     add('fig-calendario', 'De la reforma rechazada a la elección judicial',
-        'Decisiones ya tomadas y fechas previstas, con corte al %s.' % fecha_larga(D['corte']),
+        'Decisiones ya tomadas y fechas previstas, según fuentes consultadas al %s.' % fecha_larga(D['corte']),
         lambda m, u: calendario(ev, D['corte'], ANCHO if m == 'ancho' else (MOVIL if m == 'movil' else 540), lab, u),
         ['dip-debates-2026-03-11', 'dof-2026-06-02', 'ine-327', 'ine-536', 'ine-cg-2026-12-01'],
         [['Fecha', 'Hecho']] + [[fecha_corta(a), b + '. ' + c] for a, b, c, _ in ev], clase='is-wide')

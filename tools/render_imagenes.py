@@ -74,7 +74,7 @@ def render(root, p, sociales, assets_rel, cats, figs):
             pg.screenshot(path=os.path.join(out, s['id'] + '-redes.png'))
             print('  ', s['id'] + '-redes.png')
         # Portada 1200×630: banda tinta, titular y cartograma con el hallazgo
-        mapa = figs['HERO'].split('<div class="v-m">')[0].replace('<div class="v-w">', '')
+        mapa = figs.get('HERO_PORTADA') or figs['HERO'].split('<div class="v-m">')[0].replace('<div class="v-w">', '')
         body = ('<div style="width:1200px;height:630px;background:%s;color:%s;display:grid;grid-template-columns:470px 1fr;gap:36px;padding:52px 56px 44px;align-items:stretch">'
                 '<div style="display:flex;flex-direction:column"><p class="k" style="--acc:%s">México, en datos <b>%s</b></p>'
                 '<h1 style="font-size:60px;margin-top:28px">%s</h1><div style="flex:1"></div>'

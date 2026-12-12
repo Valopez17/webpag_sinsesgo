@@ -203,43 +203,43 @@ def calendario(eventos, hoy, w, label, uid):
         t0, t1 = D(eventos[0][0]), D(eventos[-1][0])
         span = (t1 - t0).days
         x = lambda s: 24 + (D(s) - t0).days / span * (w - 48)
-        ay = 178
+        ay = 206
         out.append('<path d="M14 %sH%s" stroke="%s" stroke-width="2"/>' % (ay, w - 14, INK))
         for yr in range(t0.year + 1, t1.year + 1):
             xx = x('%d-01-01' % yr)
             out.append('<path d="M%s %sV%s" stroke="%s"/>' % (r(xx), ay - 6, ay + 6, INK))
-            out.append(text(xx + 5, ay - 8, str(yr), size=12, weight=700, fill=MUTE))
+            out.append(text(xx + 6, ay - 9, str(yr), size=15, weight=700, fill=MUTE))
         hx = x(hoy)
         out.append('<path d="M%s %sV%s" stroke="%s" stroke-width="2.5"/>' % (r(hx), ay - 10, ay + 10, CORAL))
-        out.append(text(hx, ay + 26, 'Hoy (corte de datos)', size=11, weight=700, fill=INK, anchor='middle'))
+        out.append(text(hx, ay + 30, 'Consulta de fuentes', size=15, weight=700, fill=INK, anchor='middle'))
         # carriles: arriba (1, 2) y abajo (-1, -2); cada etiqueta va al primer carril donde no se encime
         carriles = {1: [], -1: [], 2: [], -2: []}
         for i, (iso, tit, det, dest) in enumerate(eventos):
             xx = x(iso)
-            wl = max(len(tit) * 8.4, len(det) * 6.7, 80)
+            wl = max(len(tit) * 9.9, len(det) * 8.2, 90)
             anchor = 'start' if xx - wl / 2 < 0 else ('end' if xx + wl / 2 > w else 'middle')
             x0 = xx if anchor == 'start' else (xx - wl if anchor == 'end' else xx - wl / 2)
             orden = [1, -1, 2, -2] if i % 2 == 0 else [-1, 1, -2, 2]
             lane = next(l for l in orden if all(x0 + wl + 16 < a or x0 > b + 16 for a, b in carriles[l]))
             carriles[lane].append((x0, x0 + wl))
-            base = ay - 40 - (abs(lane) - 1) * 66 if lane > 0 else ay + 58 + (abs(lane) - 1) * 66
+            base = ay - 44 - (abs(lane) - 1) * 76 if lane > 0 else ay + 66 + (abs(lane) - 1) * 76
             ly1 = base + 18 if lane > 0 else base - 30
             out.append('<path d="M%s %sV%s" stroke="%s"/>' % (r(xx), ay, r(ly1), INK if dest else GRAY))
             out.append('<circle cx="%s" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="2"/>' % (r(xx), ay, 7 if dest else 5, MINERAL if dest else PAPER, MINERAL if dest else INK))
-            ty = base - 26 if lane > 0 else base - 6
-            out.append(text(xx, ty - 14, fecha_corta(iso), size=12, weight=700, fill=MINERAL if dest else MUTE, anchor=anchor))
-            out.append(text(xx, ty + 4, tit, size=15, weight=700, anchor=anchor))
-            out.append(text(xx, ty + 21, det, size=12, weight=500, fill=MUTE, anchor=anchor))
-        h = ay + 152
+            ty = base - 30 if lane > 0 else base - 4
+            out.append(text(xx, ty - 16, fecha_corta(iso), size=15, weight=700, fill=MINERAL if dest else MUTE, anchor=anchor))
+            out.append(text(xx, ty + 5, tit, size=17, weight=700, anchor=anchor))
+            out.append(text(xx, ty + 25, det, size=15, weight=500, fill=MUTE, anchor=anchor))
+        h = ay + 178
     else:
         y = 6
-        out.append('<path d="M9 10V%s" stroke="%s" stroke-width="2"/>' % (len(eventos) * 74 - 50, INK))
+        out.append('<path d="M9 10V%s" stroke="%s" stroke-width="2"/>' % (len(eventos) * 84 - 58, INK))
         for iso, tit, det, dest in eventos:
             out.append('<circle cx="9" cy="%s" r="%s" fill="%s" stroke="%s" stroke-width="2"/>' % (y + 8, 7 if dest else 5, MINERAL if dest else PAPER, MINERAL if dest else INK))
-            out.append(text(28, y + 12, fecha_corta(iso), size=12, weight=700, fill=MINERAL if dest else MUTE))
-            out.append(text(28, y + 32, tit, size=15, weight=700))
-            out.append(text(28, y + 50, det, size=12, weight=500, fill=MUTE))
-            y += 74
+            out.append(text(28, y + 13, fecha_corta(iso), size=14, weight=700, fill=MINERAL if dest else MUTE))
+            out.append(text(28, y + 35, tit, size=17, weight=700))
+            out.append(text(28, y + 56, det, size=14, weight=500, fill=MUTE))
+            y += 84
         h = y - 12
     return svg(w, h, ''.join(out), label, uid)
 
@@ -294,7 +294,7 @@ def figura(fid, n, titulo, subtitulo, svg_ancho, svg_movil, refs, tabla, descarg
             '<div class="pub-data" id="%s-datos"><div class="pub-tw"><table><caption>Datos de la gráfica %d</caption><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div></div>'
             '</div></figure>') % (
         (' ' + clase) if clase else '', fid, fid, fid, n, fid, esc(titulo), subtitulo, svg_ancho, svg_movil,
-        ('<p class="pub-fig-note">%s</p>' % nota) if nota else '',
+        (('<div class="pub-fig-note">%s</div>' if nota.lstrip().startswith('<') else '<p class="pub-fig-note">%s</p>') % nota) if nota else '',
         'Fuentes' if len(refs) > 1 else 'Fuente', ref, n,
         fid, icono('ampliar'), fid, icono('datos'), icono('descargar'), dl,
         fid, icono('enlace'), fid, esc('Gráfica %d. %s' % (n, titulo)), icono('citar'),
@@ -399,9 +399,12 @@ def circulos(partes, modo, label, uid):
 
 
 # ---------------------------------------------------------------- cartograma con hallazgo
-def cartograma2(geo, categoria, estilos, nombres, modo, label, uid, hallazgo=None, oscuro=False):
+def cartograma2(geo, categoria, estilos, nombres, modo, label, uid, hallazgo=None, oscuro=False, variante=None):
     """Cartograma hexagonal con anotación protagonista en el hueco del golfo (arriba a la derecha)
-    y leyenda con conteos abajo a la izquierda (océano Pacífico). hallazgo: (cifra, [líneas])."""
+    y leyenda con conteos abajo a la izquierda (océano Pacífico). hallazgo: (cifra, [líneas]).
+    variante: 'encabezado' (se ve a escala reducida: claves cortas y textos mayores para conservar ≥12 px),
+    'miniatura' (sin rótulos; se usa en el encabezado móvil, donde la gráfica 1 da el detalle)
+    o 'aprobada' (rótulos con la escala original; biblioteca e inicio no cambian)."""
     T = tema(oscuro)
     S3 = math.sqrt(3)
     W = ANCHOS[modo]
@@ -428,8 +431,18 @@ def cartograma2(geo, categoria, estilos, nombres, modo, label, uid, hallazgo=Non
         poly = ' '.join('%s,%s' % (r(x * k + rr * math.cos(math.radians(60 * i - 90))), r(top + y * k + rr * math.sin(math.radians(60 * i - 90)))) for i in range(6))
         stroke = ' stroke="%s" stroke-width="%s"' % (T['txt'], r(max(1.2, k * .05))) if fill in ('none', T['fondo']) else ''
         out.append('<g><title>%s</title><polygon points="%s" fill="%s"%s/>' % (esc(e['name']), poly, fill, stroke))
-        lab = e['abbr'] if modo == 'ancho' else e['code']
-        out.append(text(x * k, top + y * k + k * .13, lab, size=k * (.32 if modo == 'ancho' else .40), weight=700, fill=tc, anchor='middle') + '</g>')
+        if variante == 'miniatura':
+            out.append('</g>')
+            continue
+        lab = e['abbr'] if modo == 'ancho' and variante != 'encabezado' else e['code']
+        if variante == 'encabezado':
+            fsz, dy, peso, ls = k * .47, k * .47 * .36, 800, ''
+        elif modo == 'movil' and variante != 'aprobada':
+            # rótulos del cartograma móvil: los más grandes que caben en el hexágono
+            fsz, dy, peso, ls = k * .44, k * .44 * .36, 800, ' letter-spacing="-.02em"'
+        else:
+            fsz, dy, peso, ls = k * (.32 if modo == 'ancho' else .40), k * .13, 700, ''
+        out.append(text(x * k, top + y * k + dy, lab, size=fsz, weight=peso, fill=tc, anchor='middle', extra=ls) + '</g>')
     h = top + gh * k
     if hallazgo and modo == 'ancho':
         # hueco superior derecho: columnas 5–8 de las filas 0–1
@@ -439,8 +452,9 @@ def cartograma2(geo, categoria, estilos, nombres, modo, label, uid, hallazgo=Non
         fs = 128
         out.append(serif(ax - 4, fs * .76, hallazgo[0], fs, fill=MINERAL if not oscuro else BLUE))
         out.append('<path d="M%s %sH%s" stroke="%s" stroke-width="1.5"/>' % (r(ax), r(fs * .76 + 18), r(min(W - 4, ax + 300)), T['txt']))
+        big = variante == 'encabezado'
         for i, l in enumerate(hallazgo[1]):
-            out.append(text(ax, fs * .76 + 48 + i * 27, l, size=24 if i == 0 else 19, weight=800 if i == 0 else 500, fill=T['txt'] if i == 0 else T['mute']))
+            out.append(text(ax, fs * .76 + (56 if big else 48) + i * (36 if big else 27), l, size=(34 if i == 0 else 27) if big else (24 if i == 0 else 19), weight=800 if i == 0 else 500, fill=T['txt'] if i == 0 else T['mute']))
     if nombres:
         # leyenda con conteos
         orden = [c for c in nombres if c in cuenta]
@@ -503,8 +517,8 @@ def unidades(grupos, resto, modo, label, uid, fondo_resto='#FFFFFF', anotacion=N
             for k, l in enumerate(comparacion['lineas']):
                 out.append(text(x1, y + 22 + k * 22, l, size=18 if k == 0 else 16, weight=800 if k == 0 else 500, fill=INK if k == 0 else MUTE, anchor='end'))
             y += 22 + len(comparacion['lineas']) * 22
-            out.append(text(0, y + 12, comparacion['nota'], size=14, weight=500, fill=MUTE))
-            y += 22
+            out.append(text(0, y + 14, comparacion['nota'], size=16, weight=500, fill=MUTE))
+            y += 24
         h = y
     else:
         per = 20 if modo == 'movil' else 30
@@ -528,11 +542,14 @@ def unidades(grupos, resto, modo, label, uid, fondo_resto='#FFFFFF', anotacion=N
                 out.append('<rect x="%s" y="%s" width="%s" height="%s" rx="1.5" fill="%s"%s/>' % (r(cx), r(cy), r(cell), r(cell), MINERAL if dest else fondo_resto, st))
             y += rows * (cell + gap) + 12
         if comparacion and modo == 'movil':
-            for k, l in enumerate(comparacion['lineas']):
-                out.append(text(0, y + 4 + k * 18, l, size=13 if k == 0 else 12, weight=800 if k == 0 else 500, fill=INK if k == 0 else MUTE))
-            y += 4 + len(comparacion['lineas']) * 18
-            out.append(text(0, y + 6, comparacion['nota_corta'], size=11, weight=500, fill=MUTE))
-            y += 14
+            lm = comparacion.get('lineas_m', comparacion['lineas'])
+            for k, l in enumerate(lm):
+                fuerte = k < len(lm) - 1
+                out.append(text(0, y + 8 + k * 20, l, size=15 if fuerte else 14, weight=800 if fuerte else 500, fill=INK if fuerte else MUTE))
+            y += 8 + len(lm) * 20
+            for k, l in enumerate(comparacion['nota_corta'] if isinstance(comparacion['nota_corta'], list) else [comparacion['nota_corta']]):
+                out.append(text(0, y + 8 + k * 18, l, size=13.5, weight=500, fill=MUTE))
+                y += 18
         h = y
     return svg(W, h, ''.join(out), label, uid)
 
@@ -568,10 +585,10 @@ def hemiciclo(grupos, modo, label, uid, centro=None):
     if centro:
         fs = {'ancho': 110, 'movil': 50, 'social': 92}[modo]
         out.append(serif(cx, cy - 6, centro[0], fs, anchor='middle'))
-        out.append(text(cx, cy + fs * .22, centro[1], size=fs * .15 + 4, weight=700, anchor='middle', fill=MUTE))
+        out.append(text(cx, cy + fs * .22 + (4 if modo == 'movil' else 0), centro[1], size=fs * .15 + 4 if modo != 'movil' else 15, weight=700, anchor='middle', fill=MUTE))
     h = cy + 10
     # etiquetas directas bajo cada extremo
-    fs = 15 if modo != 'movil' else 13
+    fs = 15 if modo != 'movil' else 14
     y = h + 26
     for i, (lab, k, col) in enumerate(grupos):
         x = 0 if i == 0 else W
@@ -602,7 +619,7 @@ def votacion(v, modo, label, uid, oscuro=True):
     out.append('<rect x="%s" y="%s" width="%s" height="%s" fill="url(#%s-h)" opacity=".9"/>' % (r(favor * sx + 2), y0, r(falta * sx - 2), bh, uid))
     tx = req * sx
     out.append('<path d="M%s %sV%s" stroke="%s" stroke-width="3"/>' % (r(tx), y0 - 16, y0 + bh + 16, CORAL))
-    fs = {'ancho': 15, 'movil': 13, 'social': 15}[modo]
+    fs = {'ancho': 17, 'movil': 14, 'social': 15}[modo]
     out.append(text(tx, y0 - 24, 'Mayoría calificada: %d' % req, size=fs, weight=800, fill=T['txt'], anchor='middle' if modo != 'movil' else 'end'))
     out.append(text(favor * sx + falta * sx / 2, y0 + bh + 34, '%d votos' % falta, size=fs + 1, weight=800, fill=CORAL, anchor='middle'))
     yb = y0 + bh + 64
@@ -612,5 +629,5 @@ def votacion(v, modo, label, uid, oscuro=True):
         x = i * cw
         out.append(serif(x, yb + 44, n_, {'ancho': 60, 'movil': 42, 'social': 50}[modo], fill=c))
         out.append(text(x, yb + 68, l, size=fs, weight=600, fill=T['mute']))
-    out.append(text(0, y0 + bh + 34, '%d presentes' % pres, size=fs - 1, weight=500, fill=T['mute']) if modo == 'ancho' else '')
+    out.append(text(0, y0 + bh + 34, '%d presentes' % pres, size=fs, weight=500, fill=T['mute']) if modo == 'ancho' else '')
     return svg(W, yb + 78, ''.join(out), label, uid)

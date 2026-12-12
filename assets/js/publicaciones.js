@@ -66,17 +66,29 @@
   var acc=b.getAttribute('data-accion');
   if(acc==='datos'){var d=document.getElementById(b.getAttribute('aria-controls'));var abre=d.hidden;d.hidden=!abre;b.setAttribute('aria-expanded',abre?'true':'false');if(abre)track('chart_data',{chart:id});return}
   if(acc==='ampliar'&&zoom&&zoom.showModal){
+   // se amplía la versión de escritorio con su contexto: subtítulo (unidades), leyenda, notas y fuentes
    var src=fig.querySelector('.v-w .pub-svg');if(!src)return;
-   var c=zoom.querySelector('.pub-zoom-c');c.className='pub-zoom-c';
-   ['is-tinta','is-azul','is-marfil'].forEach(function(k){if(fig.classList.contains(k))c.classList.add(k)});
+   var v=zoom.querySelector('.pub-zoom-v'),x=zoom.querySelector('.pub-zoom-x'),esc=zoom.querySelector('[data-zoom-escala]');
+   v.className='pub-zoom-v';
+   ['is-tinta','is-azul','is-marfil'].forEach(function(k){if(fig.classList.contains(k))v.classList.add(k)});
    var clon=src.cloneNode(true);
    [].slice.call(clon.querySelectorAll('[id]')).concat([clon]).forEach(function(n){if(n.id)n.id='z-'+n.id});
    if(clon.getAttribute('aria-labelledby'))clon.setAttribute('aria-labelledby','z-'+clon.getAttribute('aria-labelledby'));
    [].slice.call(clon.querySelectorAll('[fill^="url(#"]')).forEach(function(n){n.setAttribute('fill',n.getAttribute('fill').replace('url(#','url(#z-'))});
-   c.innerHTML='';c.appendChild(clon);
+   v.innerHTML='';v.appendChild(clon);
+   var sub=fig.querySelector('.pub-fig-s');zoom.querySelector('.pub-zoom-s').textContent=sub?sub.textContent:'';
+   x.innerHTML='';
+   [].slice.call(fig.querySelectorAll('.pub-fig-note,.pub-fig-ref')).forEach(function(n){x.appendChild(n.cloneNode(true))});
+   esc.setAttribute('aria-pressed','false');esc.textContent='Acercar';
    zoom.querySelector('#pub-zoom-t').textContent=(fig.querySelector('.pub-fig-n')||{}).textContent+'. '+(fig.querySelector('h3')||{}).textContent;
-   zoom.showModal();track('chart_zoom',{chart:id});
+   zoom.showModal();zoom.querySelector('.pub-zoom-c').scrollTop=0;track('chart_zoom',{chart:id});
   }
+ });
+ document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-zoom-escala]');
+  if(b){var v=zoom.querySelector('.pub-zoom-v'),on=!v.classList.contains('is-cerca');v.classList.toggle('is-cerca',on);b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'Ajustar':'Acercar';return}
+  // un enlace a la fuente cierra el diálogo y lleva a la referencia
+  if(zoom&&zoom.open&&e.target.closest('.pub-zoom-x a[href^="#"]'))zoom.close();
  });
  if(zoom)zoom.addEventListener('click',function(e){if(e.target===zoom)zoom.close()});
  // cerrar el menú de descarga al elegir o al hacer clic fuera

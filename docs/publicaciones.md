@@ -97,3 +97,15 @@ Diferencia detectada y no usada: el INE da dos incrementos de casillas frente a 
 - **Fuentes**: cada una muestra Publicado, Corte (si aplica) y Consultado (`fecha`, `corte`, `consultado` en `datos.json`).
 - **Tabla por entidad**: plegada, con búsqueda sin acentos y orden por columna.
 - **Reutilización**: `registro.json → reutilizacion`. Solo se publica con `estado: "aprobada"`; con `--vista-previa` se muestra como propuesta.
+
+## Ajustes finales de la plantilla (rama `feat/publicaciones-ux`)
+
+- **Legibilidad**: los rótulos SVG se dimensionan para el tamaño al que se ven. En escritorio (1024–1920 px), mínimo efectivo de ~12 px en anotaciones y 14–16 px en etiquetas principales. El encabezado usa `cartograma2(variante='encabezado')`: claves de entidad y anotación más grandes. Excepción: en el cartograma móvil (390 px), las claves de 4 letras miden ~9.6 px, el máximo que cabe en cada hexágono; «Ampliar → Acercar» las muestra en grande.
+- **Anclas**: un solo desplazamiento: `scroll-padding-top` = cabecera (+ barra del índice por debajo de 1280 px). Los elementos solo añaden `scroll-margin-top: 10px`.
+- **Ampliar**: el diálogo abre la gráfica completa ajustada a la pantalla y el botón «Acercar» la amplía con desplazamiento. Lleva subtítulo (unidades), leyenda, notas y fuentes. En móvil ocupa toda la pantalla.
+- **Encabezado móvil**: el cartograma pasa a miniatura sin rótulos junto a su pie, porque la gráfica 1 da el detalle. La biblioteca, el inicio y la portada 1200×630 conservan su visualización (`HERO_BIBLIOTECA`, `HERO_PORTADA`).
+- **Bloque comercial**: lo añade la plantilla (`{{SERVICIOS}}`) después del artículo, fuera del índice lateral. Va a ancho completo con márgenes `.wrap` y cuatro enlaces en 2 × 2 (1 columna en móvil).
+- **Continuidad**: `{{CONTINUIDAD}}` muestra hasta 3 investigaciones publicadas (misma categoría primero). Si no hay otras, solo enlaza a la biblioteca.
+- **Fechas**: «corte» se reserva para las fuentes oficiales. Sin Sesgo indica su fecha de consulta («Fuentes consultadas al…», «Consulta de Sin Sesgo»).
+- **SVG descargable**: puede tener una variante propia (`descarga=True`). El del cartograma incluye su leyenda.
+- **Copia de revisión**: `python3 tools/copia_revision.py <slug> salida.html` genera un archivo autocontenido que funciona sin conexión, con tipografías, logotipos, estilos, scripts y descargas incluidos, y sin GTM.

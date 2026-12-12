@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Copia de revisión autocontenida de una publicación (un solo archivo .html).
+
+Uso: python3 tools/copia_revision.py <slug> <salida.html>
+
+Incluye en el propio archivo todo lo que la página necesita para verse sin conexión:
+hojas de estilo, scripts, tipografías (Manrope e Instrument Serif, OFL, de tools/fonts),
+logotipos e imágenes del sitio y las descargas de la publicación. Quita GTM y GA4 para no
+registrar visitas de revisión. Los enlaces a otras páginas apuntan a https://sinsesgo.com.
+Ejecutar después de build_publicaciones.py (con --vista-previa si se revisa un borrador).
+"""
+import base64
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'webp': 'image/webp', 'avif': 'image/avif',
+        'svg': 'image/svg+xml', 'ico': 'image/x-icon', 'csv': 'text/csv', 'ttf': 'font/ttf'}
+
+
+def data_uri(ruta):
+    ext = ruta.rsplit('.', 1)[-1].lower()
+    with open(os.path.join(ROOT, ruta.lstrip('/')), 'rb') as f:
+        return 'data:%s;base64,%s' % (MIME[ext], base64.b64encode(f.read()).decode())
+
+
+def leer(ruta):
+    with open(os.path.join(ROOT, ruta.lstrip('/')), encoding='utf-8') as f:
+        return f.read()
+
+
+def main(slug, salida):
+    s = leer('publicaciones/%s.html' % slug)
+    fuentes = os.path.join(ROOT, 'tools', 'fonts')
+    fontface = ''.join("@font-face{font-family:%s;src:url(%s) format('truetype');%s}" % (fam, data_uri('tools/fonts/' + f), extra)
+                       for fam, f, extra in [("'Manrope'", 'Manrope-wght.ttf', 'font-weight:200 800'),
+                                             ("'Instrument Serif'", 'InstrumentSerif-Regular.ttf', ''),
+                                             ("'Instrument Serif'", 'InstrumentSerif-Italic.ttf', 'font-style:italic')]
+                       if os.path.exists(os.path.join(fuentes, f)))
+    for css in ['styles.css', 'publicaciones.css']:
+        s = s.replace('<link rel="stylesheet" href="/assets/css/%s">' % css, '<style>%s</style>' % leer('assets/css/' + css))
+    s = s.replace('</head>', '<style>%s</style>\n</head>' % fontface, 1)
+    for js in ['main.js', 'publicaciones.js']:
+        s = re.sub(r'<script src="/assets/js/%s"[^>]*></script>' % re.escape(js), lambda m: '<script>%s</script>' % leer('assets/js/' + js), s)
+    # sin medición en la copia de revisión
+    s = re.sub(r'<!-- Google Tag Manager -->.*?<!-- End Google Tag Manager -->', '', s, flags=re.S)
+    s = re.sub(r'<noscript><iframe[^>]*googletagmanager.*?</noscript>', '', s, flags=re.S)
+    s = re.sub(r'<script[^>]*googletagmanager[^>]*></script>', '', s)
+
+    def recurso(m):
+        attr, ruta = m.group(1), m.group(2)
+        local = os.path.join(ROOT, ruta.lstrip('/').split('#')[0])
+        ext = ruta.rsplit('.', 1)[-1].lower()
+        if ruta.startswith('/assets/') and ext in MIME and os.path.isfile(local):
+            return '%s"%s"' % (attr, data_uri(ruta))
+        return '%s"https://sinsesgo.com%s"' % (attr, ruta)
+    s = re.sub(r'((?:href|src)=)"(/[^"/][^"]*)"', recurso, s)
+    s = s.replace('href="/"', 'href="https://sinsesgo.com/"')
+    s = s.replace('loading="lazy"', '')  # todo está incrustado: nada que diferir
+    s = s.replace('<meta charset="utf-8">', '<!-- Copia de revisión de /publicaciones/%s: estilos, scripts, tipografías, imágenes y descargas incluidos; sin GTM -->\n<meta charset="utf-8">' % slug, 1)
+    with open(salida, 'w', encoding='utf-8') as f:
+        f.write(s)
+    print(salida, len(s))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])
