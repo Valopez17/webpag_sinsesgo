@@ -214,91 +214,106 @@
    "institucion": "INE",
    "titulo": "Segundo Informe de Seguimiento al Plan Integral y Calendarios de Coordinación de los Procesos Electorales Locales Concurrentes con el Federal 2026-2027 (Comisión de Vinculación con los OPL; corte al 16 de noviembre de 2026), tabla 1, p. 5",
    "fecha": "2026-11-23",
-   "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191024/Segundo-Informe-Plan-Integral-PEC-26-27-CVOPL.pdf#page=5"
+   "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/191024/Segundo-Informe-Plan-Integral-PEC-26-27-CVOPL.pdf#page=5",
+   "consultado": "2026-12-12",
+   "corte": "2026-11-16"
   },
   {
    "id": "ine-370",
    "institucion": "INE",
    "titulo": "Destaca INE preparación, innovación e integridad rumbo al Proceso Electoral 2026-2027 (comunicado 370)",
    "fecha": "2026-09-04",
-   "url": "https://centralelectoral.ine.mx/2026/09/04/destaca-ine-preparacion-innovacion-e-integridad-rumbo-al-proceso-electoral-2026-2027/"
+   "url": "https://centralelectoral.ine.mx/2026/09/04/destaca-ine-preparacion-innovacion-e-integridad-rumbo-al-proceso-electoral-2026-2027/",
+   "consultado": "2026-12-12"
   },
   {
    "id": "ine-327",
    "institucion": "INE",
    "titulo": "Perfila INE organizar el Proceso Electoral Federal y 32 concurrentes 2026-2027 (comunicado 327)",
    "fecha": "2026-07-30",
-   "url": "https://centralelectoral.ine.mx/2026/07/30/perfila-ine-organizar-el-proceso-electoral-federal-y-32-concurrentes-2026-2027/"
+   "url": "https://centralelectoral.ine.mx/2026/07/30/perfila-ine-organizar-el-proceso-electoral-federal-y-32-concurrentes-2026-2027/",
+   "consultado": "2026-12-12"
   },
   {
    "id": "ine-330",
    "institucion": "INE",
    "titulo": "Planeará y organizará INE más de 500 actividades del Proceso Electoral Federal 2026-2027 (comunicado 330)",
    "fecha": "2026-07-31",
-   "url": "https://centralelectoral.ine.mx/2026/07/31/planeara-y-organizara-ine-mas-de-500-actividades-del-proceso-electoral-federal-2026%E2%80%912027/"
+   "url": "https://centralelectoral.ine.mx/2026/07/31/planeara-y-organizara-ine-mas-de-500-actividades-del-proceso-electoral-federal-2026%E2%80%912027/",
+   "consultado": "2026-12-12"
   },
   {
    "id": "ine-presupuesto",
    "institucion": "INE",
    "titulo": "Presenta Comisión Temporal cifras del Anteproyecto de Presupuesto 2027",
    "fecha": "2026-07-29",
-   "url": "https://centralelectoral.ine.mx/2026/07/29/presenta-comision-temporal-cifras-del-anteproyecto-de-presupuesto-2027/"
+   "url": "https://centralelectoral.ine.mx/2026/07/29/presenta-comision-temporal-cifras-del-anteproyecto-de-presupuesto-2027/",
+   "consultado": "2026-12-12"
   },
   {
    "id": "ine-536",
    "institucion": "INE",
    "titulo": "Define INE mecanismo para la asignación de diputaciones de representación proporcional en el Proceso Electoral Federal 2026-2027 (comunicado 536)",
    "fecha": "2026-11-30",
-   "url": "https://centralelectoral.ine.mx/2026/11/30/define-ine-mecanismo-para-la-asignacion-de-diputaciones-de-representacion-proporcional-en-el-proceso-electoral-federal-2026-2027/"
+   "url": "https://centralelectoral.ine.mx/2026/11/30/define-ine-mecanismo-para-la-asignacion-de-diputaciones-de-representacion-proporcional-en-el-proceso-electoral-federal-2026-2027/",
+   "consultado": "2026-12-12"
   },
   {
    "id": "ine-cg-2026-12-01",
    "institucion": "INE",
    "titulo": "INE define criterios para asignación de diputaciones federales para 2027",
    "fecha": "2026-12-01",
-   "url": "https://centralelectoral.ine.mx/2026/12/01/ine-define-criterios-para-asignacion-de-diputaciones-federales-para-2027/"
+   "url": "https://centralelectoral.ine.mx/2026/12/01/ine-define-criterios-para-asignacion-de-diputaciones-federales-para-2027/",
+   "consultado": "2026-12-12"
   },
   {
    "id": "ine-cg-2026-12-03",
    "institucion": "INE",
    "titulo": "Versión estenográfica de la sesión extraordinaria del Consejo General, 3 de diciembre de 2026",
    "fecha": "2026-12-03",
-   "url": "https://centralelectoral.ine.mx/2026/12/03/version-estenografica-de-la-sesion-extraordinaria-del-consejo-general-del-ine-3-de-diciembre-de-2026/"
+   "url": "https://centralelectoral.ine.mx/2026/12/03/version-estenografica-de-la-sesion-extraordinaria-del-consejo-general-del-ine-3-de-diciembre-de-2026/",
+   "consultado": "2026-12-12"
   },
   {
    "id": "tepjf-cal",
    "institucion": "TEPJF",
    "titulo": "Calendario Electoral Local, procesos locales 2026-2027 (actualización del 10 de noviembre de 2026)",
    "fecha": "2026-11-10",
-   "url": "https://www.te.gob.mx/media/files/calendarioElectoral/Calendario_Electoral_Local.pdf"
+   "url": "https://www.te.gob.mx/media/files/calendarioElectoral/Calendario_Electoral_Local.pdf",
+   "consultado": "2026-12-12",
+   "corte": "2026-11-10"
   },
   {
    "id": "ine-distritacion",
    "institucion": "INE",
    "titulo": "Acuerdo INE/CG130/2023: circunscripciones plurinominales y distritos federales por entidad",
    "fecha": "2023-02-27",
-   "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/149740/CGex202302-27-ap-1.pdf"
+   "url": "https://repositoriodocumental.ine.mx/xmlui/bitstream/handle/123456789/149740/CGex202302-27-ap-1.pdf",
+   "consultado": "2026-12-12"
   },
   {
    "id": "dip-debates-2026-03-11",
    "institucion": "Cámara de Diputados",
    "titulo": "Diario de los Debates, sesión No. 24 del 11 de marzo de 2026 (votación del dictamen de reforma constitucional en materia electoral)",
    "fecha": "2026-03-11",
-   "url": "https://cronica.diputados.gob.mx/DDebates/66/2do/2Ord/mar/01L66A2P224.html"
+   "url": "https://cronica.diputados.gob.mx/DDebates/66/2do/2Ord/mar/01L66A2P224.html",
+   "consultado": "2026-12-12"
   },
   {
    "id": "dof-2026-06-02",
    "institucion": "DOF",
    "titulo": "Decreto por el que se reforman y adicionan diversas disposiciones de la Constitución, en materia de reforma al Poder Judicial (DOF, edición vespertina del 2 de junio de 2026)",
    "fecha": "2026-06-02",
-   "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/dof/CPEUM_ref_283_02jun26.pdf"
+   "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/dof/CPEUM_ref_283_02jun26.pdf",
+   "consultado": "2026-12-12"
   },
   {
    "id": "dip-gaceta-vot",
    "institucion": "Cámara de Diputados",
    "titulo": "Gaceta Parlamentaria: votaciones de la LXVI Legislatura (dictamen en materia electoral, rechazado el 11 de marzo de 2026)",
    "fecha": "2026-03-11",
-   "url": "https://gaceta.diputados.gob.mx/Gaceta/Votaciones/66/vot66_a2segundo.html"
+   "url": "https://gaceta.diputados.gob.mx/Gaceta/Votaciones/66/vot66_a2segundo.html",
+   "consultado": "2026-12-12"
   }
  ],
  "validacion": {

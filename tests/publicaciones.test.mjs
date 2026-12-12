@@ -82,6 +82,12 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
       assert.ok(!art.datePublished);
     }
     assert.match(html, /<section class="pub-method"[\s\S]*<h2 id="metodo">Metodología y fuentes<\/h2>/);
+    // fuentes con fechas de publicación y consulta; índice lateral y desplegable; resumen inicial
+    assert.match(html, /<span class="pub-src-d">Publicado: [^<]+Consultado: /);
+    assert.match(html, /<nav class="pub-idx-l"/);
+    assert.match(html, /<nav class="pub-idx-m"[\s\S]*?<details><summary>/);
+    assert.equal((html.match(/<li><b class="pub-hall-n">/g) || []).length, 3, 'tres hallazgos iniciales');
+    assert.match(html, /<dialog class="pub-zoom"/);
     assert.match(html, /<div class="pub-hero">[\s\S]*?<h1>[\s\S]*?<figure class="pub-hero-v">[\s\S]*?<svg class="pub-svg"[^>]*role="img"/, 'visualización protagonista junto al encabezado');
     assert.match(html, /<a href="\/encuestas-electorales"/, 'enlace pertinente a servicios');
     assert.match(html, /data-modal data-ev="cotiza"/);
@@ -91,12 +97,20 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     for (const id of figs) {
       const fig = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</figure>', html.indexOf(`id="${id}"`)));
       assert.equal((fig.match(/<svg class="pub-svg"[^>]*role="img"/g) || []).length, 2, id);
-      assert.match(fig, /<details class="pub-data"><summary>Ver los datos<\/summary>/);
+      // datos tabulares ocultos tras el botón «Datos», con su tabla
+      assert.match(fig, new RegExp(`data-accion="datos"[^>]*aria-controls="${id}-datos"`), id);
+      assert.match(fig, new RegExp(`<div class="pub-data" id="${id}-datos">[\\s\\S]*?<table`), id);
       for (const [, href] of fig.matchAll(/<a href="(\/assets\/publicaciones\/[^"]+)" download/g)) assert.ok(exists(href.slice(1)), href);
-      // ancla directa, copiar enlace y citar
-      assert.match(fig, new RegExp(`<a class="pub-anc" href="#${id}">`), id);
+      // barra compacta: ancla, ampliar, descargar, enlace y cita
+      assert.match(fig, new RegExp(`<a class="pub-fig-n" href="#${id}">Gráfica \\d+</a>`), id);
+      assert.match(fig, /data-accion="ampliar"/, id);
+      assert.match(fig, /<details class="pub-t-dl">/, id);
       assert.match(fig, new RegExp(`data-copiar="enlace" data-fig="${id}"`), id);
       assert.match(fig, new RegExp(`data-copiar="cita" data-fig="${id}" data-cita="Gráfica \\d+\\. `), id);
+      // referencias abreviadas enlazadas a la fuente completa
+      const refs = [...fig.matchAll(/href="#fuente-([^"]+)"/g)].map((m) => m[1]);
+      assert.ok(refs.length >= 1, 'sin referencias: ' + id);
+      for (const r of refs) assert.match(html, new RegExp(`<li id="fuente-${r}">`), r);
     }
     for (const [, href] of html.matchAll(/href="(\/assets\/publicaciones\/[^"]+)"/g)) assert.ok(exists(href.slice(1)), href);
   }
@@ -141,9 +155,9 @@ test('Elecciones México 2027: las cifras concilian con sus fuentes', () => {
   // Las cifras del texto coinciden con los datos
   const html = read('publicaciones/elecciones-mexico-2027.html');
   for (const s of ['19,288', '176,741', '14,148', '1,786', '1,802', '1,098', '17,736', '73.4%']) assert.ok(html.includes(s), s);
-  assert.doesNotMatch(html.replace(/había informado 19,609|\(19,609 cargos locales/g, ''), /19,609|14,365|1,890|18,057|73\.3%/, 'cifras de julio fuera del contexto histórico');
+  assert.doesNotMatch(html.replace(/informaba 19,609|había informado 19,609|\(19,609 cargos locales/g, ''), /19,609|14,365|1,890|18,057|73\.3%/, 'cifras de julio fuera del contexto histórico');
   const gubDist = E.filter((e) => e.eleccion_2027.gubernatura).reduce((a, e) => a + e.distritos_federales, 0);
-  assert.match(html, new RegExp(`Juntas suman ${gubDist} de los 300 distritos`));
+  assert.match(html, new RegExp(`entidades suman ${gubDist}`));
 });
 
 test('Ajustes finales: precisión editorial, tabla desplegable y consistencia CSV ↔ datos ↔ texto', () => {
@@ -156,8 +170,10 @@ test('Ajustes finales: precisión editorial, tabla desplegable y consistencia CS
   assert.match(html, /Cuatro entidades concentran un tercio de los distritos federales/);
   // dos universos de 101 distritos, distinguidos
   assert.match(html, /No confundir con la gráfica 1/);
-  // tabla de 32 entidades desplegable
-  assert.match(html, /<details class="pub-tbl-d" open><summary>Tabla de las 32 entidades/);
+  // tabla de 32 entidades plegada, con búsqueda y orden
+  assert.match(html, /<details class="pub-tbl-d" id="tabla-entidades"><summary>Ver la tabla de las 32 entidades/);
+  assert.match(html, /<input[^>]+id="tbl-q"[^>]+data-tbl-q/);
+  assert.equal((html.match(/<button type="button" class="pub-sort"/g) || []).length, 5);
   // CSV coherente con los datos
   const csv = read('assets/publicaciones/elecciones-mexico-2027/elecciones-2027-por-entidad.csv').replace(/^\ufeff/, '').trim().split(/\r?\n/).map((l) => l.split(','));
   const d = JSON.parse(read('tools/publicaciones/elecciones-mexico-2027/datos.json'));

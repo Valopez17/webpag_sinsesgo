@@ -45,5 +45,13 @@
    "imagen_alt": "Cartograma hexagonal de México con las 17 entidades que eligen gubernatura en 2027 resaltadas en azul",
    "hero_pie": "En azul claro, las 17 entidades que eligen gubernatura el 6 de junio de 2027. Fuente: TEPJF e INE."
   }
- ]
+ ],
+ "reutilizacion": {
+  "estado": "propuesta",
+  "texto": [
+   "Medios de comunicación, docentes e investigadores pueden reproducir las gráficas, las piezas para redes y el CSV de esta investigación sin fines comerciales, siempre que citen «Fuente: Sin Sesgo, México, en datos» con enlace a la investigación.",
+   "No deben alterarse los datos, las escalas ni las proporciones de las gráficas, ni recortarlas de forma que cambie su sentido. La reproducción no implica que Sin Sesgo respalde una opinión, candidatura o partido.",
+   "Para usos comerciales, adaptaciones de las gráficas o su inclusión en materiales de campaña, escríbenos a contacto@sinsesgo.com."
+  ]
+ }
 }

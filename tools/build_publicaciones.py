@@ -25,7 +25,7 @@ from datetime import date
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(root, 'tools'))
-from pubkit import esc, num, fecha_corta  # noqa: E402
+from pubkit import esc, num, fecha_corta, referencias  # noqa: E402
 
 VISTA = '--vista-previa' in sys.argv
 IMAGENES = '--imagenes' in sys.argv
@@ -151,15 +151,15 @@ for p in REG['publicaciones']:
     CIFRAS = ('<dl class="pub-stats">'
               '<div><dt>6 jun</dt><dd>Jornada electoral federal y locales, 2027</dd></div>'
               '<div><dt>%d</dt><dd>Diputaciones federales: %d de mayoría y %d plurinominales</dd></div>'
-              '<div><dt>%d</dt><dd>Gubernaturas en juego</dd></div>'
               '<div><dt>%s</dt><dd>Cargos locales en las 32 entidades</dd></div>'
               '<div><dt>%s</dt><dd>Casillas que prevé instalar el INE</dd></div></dl>') % (
-        C['diputaciones_federales']['valor'], C['diputaciones_federales']['mr'], C['diputaciones_federales']['rp'], C['gubernaturas']['valor'],
+        C['diputaciones_federales']['valor'], C['diputaciones_federales']['mr'], C['diputaciones_federales']['rp'],
         num(C['cargos_locales']['valor']), num(C['casillas']['valor']))
     assert C['jornada']['valor'] == '2027-06-06'
 
     # Tabla por entidad (datos de entidades-mx.json + diputaciones locales del TEPJF)
     DL = D['diputaciones_locales']['valores']
+    REFS = referencias(D['fuentes'])
     si = lambda b, t='Sí': '<span class="pub-yes">%s</span>' % t if b else '<span class="pub-no" aria-label="No">—</span>'
     filas, tot = [], [0, 0, 0, 0]
     orden = sorted(ENT['entidades'].items(), key=lambda kv: kv[1]['nombre'].replace('Á', 'A').replace('É', 'E'))
@@ -168,13 +168,19 @@ for p in REG['publicaciones']:
         dl = DL.get(code)
         assert (dl is not None) == el['congreso_local'], 'diputaciones locales sin congreso o al revés: ' + code
         tot[0] += el['gubernatura']; tot[1] += dl or 0; tot[2] += el['ayuntamientos']; tot[3] += e['distritos_federales']
-        filas.append('<tr><th scope="row"><a href="/encuestas-electorales#%s" data-ev="servicio" data-loc="pub-tabla">%s</a></th><td>%s</td><td class="n">%s</td><td>%s</td><td class="n">%d</td></tr>' % (
-            e['slug'], esc(e['nombre']), si(el['gubernatura']), num(dl) if dl else si(False), si(el['ayuntamientos'], 'Alcaldías' if code == 'CDMX' else 'Sí'), e['distritos_federales']))
+        filas.append(('<tr data-nombre="%s"><th scope="row" data-v="%s"><a href="/encuestas-electorales#%s" data-ev="servicio" data-loc="pub-tabla">%s</a></th><td data-v="%d">%s</td>'
+                      '<td class="n" data-v="%d">%s</td><td data-v="%d">%s</td><td class="n" data-v="%d">%d</td></tr>') % (
+            esc(e['nombre']), esc(e['nombre']), e['slug'], esc(e['nombre']), el['gubernatura'], si(el['gubernatura']), dl or 0, num(dl) if dl else si(False),
+            el['ayuntamientos'], si(el['ayuntamientos'], 'Alcaldías' if code == 'CDMX' else 'Sí'), e['distritos_federales'], e['distritos_federales']))
     assert tot[1] == 1098 and tot[3] == 300 and tot[0] == C['gubernaturas']['valor']
-    TABLA = ('<details class="pub-tbl-d" open><summary>Tabla de las 32 entidades: cargos locales, congreso y distritos</summary>'
-             '<div class="pub-tbl" tabindex="0" role="region" aria-label="Tabla: qué se elige en cada entidad"><table class="pub-table">'
-             '<caption>Fuente: TEPJF, Calendario Electoral Local 2026–2027 (10 nov 2026); INE, Acuerdo INE/CG130/2023 (distritos federales). Diputaciones locales: mayoría relativa más representación proporcional.</caption>'
-             '<thead><tr><th scope="col">Entidad</th><th scope="col">Gubernatura</th><th scope="col" class="n">Diputaciones locales</th><th scope="col">Ayuntamientos</th><th scope="col" class="n">Distritos federales</th></tr></thead>'
+    th = lambda i, t, tipo, cls='': '<th scope="col"%s aria-sort="none"><button type="button" class="pub-sort" data-col="%d" data-tipo="%s">%s<span aria-hidden="true"></span></button></th>' % (
+        (' class="%s"' % cls) if cls else '', i, tipo, t)
+    TABLA = ('<details class="pub-tbl-d" id="tabla-entidades"><summary>Ver la tabla de las 32 entidades <small>Buscar y ordenar por cargos y distritos</small></summary>'
+             '<div class="pub-tbl-tools"><label for="tbl-q">Buscar entidad</label><input id="tbl-q" type="search" placeholder="Ej. Jalisco" autocomplete="off" data-tbl-q>'
+             '<p class="pub-tbl-n" aria-live="polite" data-tbl-n>32 entidades</p></div>'
+             '<div class="pub-tbl" tabindex="0" role="region" aria-label="Tabla: qué se elige en cada entidad"><table class="pub-table" data-ordenable>'
+             '<caption>Fuentes: <a href="#fuente-tepjf-cal">%s</a>; <a href="#fuente-ine-distritacion">%s</a>. Diputaciones locales: mayoría relativa más representación proporcional.</caption>' % (REFS['tepjf-cal'], REFS['ine-distritacion']) +
+             '<thead><tr>' + th(0, 'Entidad', 'txt') + th(1, 'Gubernatura', 'num') + th(2, 'Diputaciones locales', 'num', 'n') + th(3, 'Ayuntamientos', 'num') + th(4, 'Distritos federales', 'num', 'n') + '</tr></thead>'
              '<tbody>%s</tbody><tfoot><tr><th scope="row">Total</th><td>%d entidades</td><td class="n">%s</td><td>%d entidades</td><td class="n">%d</td></tr></tfoot></table></div></details>') % (
         ''.join(filas), tot[0], num(tot[1]), tot[2], tot[3])
 
@@ -218,6 +224,12 @@ for p in REG['publicaciones']:
     hoy = D['corte']
     fpub = p.get('fecha_publicacion')
     cita = 'Sin Sesgo (%s). <em>%s</em>. México, en datos. %s. Consultado el [fecha].' % (fpub[:4] if fpub else 's. f.', esc(p['titulo']), url)
+    ru = REG.get('reutilizacion')
+    REUSO = ''
+    # Las condiciones de reutilización solo se publican aprobadas; en vista previa se muestran como propuesta
+    if ru and (ru['estado'] == 'aprobada' or VISTA):
+        REUSO = ('<h3 id="reutilizacion">Reutilización de gráficas y datos%s</h3>' % (' <span class="pub-draft">Propuesta pendiente de aprobación</span>' if ru['estado'] != 'aprobada' else '')
+                 + ''.join('<p>%s</p>' % esc(t) for t in ru['texto']))
     METODO = ('<section class="pub-method" aria-labelledby="metodo"><h2 id="metodo">Metodología y fuentes</h2>'
               '<p>Esta investigación reúne únicamente información pública de autoridades electorales: comunicados y sesiones del INE, el Calendario Electoral Local del TEPJF, '
               'el Diario de los Debates de la Cámara de Diputados y el Diario Oficial de la Federación. No incluye encuestas, pronósticos ni datos de partidos o candidaturas.</p>'
@@ -226,13 +238,15 @@ for p in REG['publicaciones']:
               'del INE, y los distritos por entidad coinciden con el Acuerdo INE/CG130/2023 (300 en total). El umbral de votación de la reforma se calculó como dos terceras partes de los legisladores presentes. '
               'Los porcentajes de la gráfica 2 se refieren solo a los 19,288 cargos locales; no incluyen las 500 diputaciones federales.</p>'
               '<p>Corte de datos: %s. Si una autoridad actualiza una cifra, corregiremos esta página e indicaremos el cambio y su fecha.</p>'
-              '<h3>Fuentes</h3><ol class="pub-src-l">%s</ol>'
+              '<h3 id="fuentes">Fuentes</h3><ol class="pub-src-l">%s</ol>'
               '<h3 id="descargas">Descargas</h3><ul class="pub-files">%s</ul>'
-              '<h3>Cómo citar</h3><p class="pub-cite">%s</p>'
+              '<h3>Cómo citar</h3><p class="pub-cite">%s</p>' + REUSO +
               '<ul class="pub-tags" aria-label="Temas">%s</ul></section>') % (
         fecha_larga(hoy),
-        ''.join('<li><a href="%s" rel="noopener" target="_blank">%s</a> <span>%s · %s</span></li>' % (esc(f['url']), esc(f['titulo']), esc(f['institucion']),
-                                                                                                     fecha_larga(f['fecha']) if len(f['fecha']) == 10 else f['fecha']) for f in fuentes),
+        ''.join(('<li id="fuente-%s"><b class="pub-src-k">%s</b> <a href="%s" rel="noopener" target="_blank">%s</a>'
+                 '<span class="pub-src-d">Publicado: %s%s · Consultado: %s</span></li>') % (
+            f['id'], esc(REFS[f['id']]), esc(f['url']), esc(f['titulo']), fecha_larga(f['fecha']) if len(f['fecha']) == 10 else f['fecha'],
+            (' · Corte: %s' % fecha_larga(f['corte'])) if f.get('corte') else '', fecha_larga(f['consultado'])) for f in fuentes),
         files, cita, ''.join('<li>%s</li>' % esc(t) for t in p['etiquetas']))
 
     body = open(os.path.join(base, 'articulo.html'), encoding='utf-8').read()
@@ -241,7 +255,7 @@ for p in REG['publicaciones']:
         assert '{{%s}}' % k in body, 'falta el marcador {{%s}} en articulo.html' % k
         body = body.replace('{{%s}}' % k, v)
     assert '{{' not in body, 'marcador sin resolver en ' + slug
-    toc = ''.join('<li><a href="#%s">%s</a></li>' % (i, re.sub('<[^>]+>', '', t)) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body) if i != 'svc-t')
+    toc = ''.join('<li><a href="#%s">%s</a></li>' % (i, re.sub('<[^>]+>', '', t)) for i, t in re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body) if i not in ('svc-t', 'hall-t'))
 
     ld = {'@context': 'https://schema.org', '@graph': [
         ORG,

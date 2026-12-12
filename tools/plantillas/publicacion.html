@@ -19,8 +19,12 @@
   {{CIFRAS}}
  </div>
 </div>
-<nav class="pub-idx" aria-label="En esta investigación"><ol class="pub-x"><li>En esta investigación</li>{{TOC}}</ol></nav>
+<!-- Índice: desplegable compacto en laptops estrechas y móvil; lateral fijo desde 1280 px -->
+<nav class="pub-idx-m" aria-label="En esta investigación">
+ <details><summary><span>En esta investigación</span><b data-idx-actual></b></summary><ol>{{TOC}}</ol></details>
+</nav>
 <div class="pub-art">
+ <nav class="pub-idx-l" aria-label="Índice de la investigación"><p>En esta investigación</p><ol>{{TOC}}</ol></nav>
  <div class="pub-body">
 {{BODY}}
  </div>
@@ -33,6 +37,7 @@
 {{FOOTER}}
 
 {{DIALOGS}}
+<dialog class="pub-zoom" aria-labelledby="pub-zoom-t"><div class="pub-zoom-h"><p id="pub-zoom-t"></p><button type="button" class="pub-t" data-zoom-cerrar>Cerrar <span aria-hidden="true">×</span></button></div><div class="pub-zoom-c"></div></dialog>
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/publicaciones.js" defer></script>
 </body>

@@ -87,3 +87,13 @@ Diferencia detectada y no usada: el INE da dos incrementos de casillas frente a 
 - **Casillas:** 176,741, corroboradas en el comunicado 370 (4 sep) y en la versión estenográfica del Consejo General del 3 dic 2026.
 - **Acceso a la fuente:** el PDF del Segundo Informe se leyó completo (31 páginas) en el navegador; la tabla 1 de la página 5 contiene el desglose y la página 4 la fecha de corte.
 
+
+## Plantilla v3: experiencia editorial (propuesta, rama `publicaciones-v3`)
+
+- **Encabezado compacto** con 4 cifras clave y visualización limitada en alto.
+- **Índice**: columna fija a la izquierda desde 1280 px (`nav.pub-idx-l`); barra plegable y fija en pantallas menores (`nav.pub-idx-m`). Ambos marcan la sección activa (`aria-current`).
+- **«En resumen»**: `{{HALLAZGOS}}` en `articulo.html`, generado con `pubkit.hallazgos()`; tres hallazgos enlazados a su gráfica.
+- **Gráficas**: alto limitado por el viewport (`max-height: calc(100vh - 366px)`, 412 px por debajo de 1280 px; mínimo 340 px). Barra única con Ampliar (diálogo `dialog.pub-zoom`), Datos, Descargar, Enlace y Citar. Referencias abreviadas («INE (2026a)») generadas con `pubkit.referencias()` y enlazadas a `#fuente-{id}`.
+- **Fuentes**: cada una muestra Publicado, Corte (si aplica) y Consultado (`fecha`, `corte`, `consultado` en `datos.json`).
+- **Tabla por entidad**: plegada, con búsqueda sin acentos y orden por columna.
+- **Reutilización**: `registro.json → reutilizacion`. Solo se publica con `estado: "aprobada"`; con `--vista-previa` se muestra como propuesta.

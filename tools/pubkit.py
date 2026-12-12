@@ -245,25 +245,66 @@ def calendario(eventos, hoy, w, label, uid):
 
 
 # ---------------------------------------------------------------- envoltura editorial de una figura
-def figura(fid, n, titulo, subtitulo, svg_ancho, svg_movil, fuente, tabla, descargas, nota=None, clase=''):
-    """Bloque <figure> completo: título y subtítulo en HTML (indexables), gráfica en dos tamaños,
-    fuente, firma, tabla de datos accesible y enlaces de descarga."""
+IC = {  # iconos de la barra de herramientas (trazo 1.6, 16×16)
+    'ampliar': '<path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"/>',
+    'datos': '<path d="M2.5 3.5h11v9h-11zM2.5 6.5h11M2.5 9.5h11M6.5 3.5v9"/>',
+    'descargar': '<path d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/>',
+    'enlace': '<path d="M6.8 9.2a2.6 2.6 0 0 0 3.7 0l2.2-2.2a2.6 2.6 0 0 0-3.7-3.7l-.9.9M9.2 6.8a2.6 2.6 0 0 0-3.7 0L3.3 9a2.6 2.6 0 0 0 3.7 3.7l.9-.9"/>',
+    'citar': '<path d="M3 9.5c0-3 1.2-4.6 3.2-5.5M3 9.5h3v3.5H3zM9 9.5c0-3 1.2-4.6 3.2-5.5M9 9.5h3v3.5H9z"/>',
+}
+
+
+def icono(k):
+    return '<svg class="pub-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % IC[k]
+
+
+def referencias(fuentes):
+    """Referencias abreviadas «Institución (año + letra)» en el orden de la lista de fuentes."""
+    grupos = {}
+    for f in fuentes:
+        grupos.setdefault((f['institucion'], f['fecha'][:4]), []).append(f['id'])
+    out = {}
+    for (inst, y), ids in grupos.items():
+        for i, fid in enumerate(ids):
+            out[fid] = '%s (%s%s)' % (inst, y, 'abcdefghijklmnopqrstuvwxyz'[i] if len(ids) > 1 else '')
+    return out
+
+
+def figura(fid, n, titulo, subtitulo, svg_ancho, svg_movil, refs, tabla, descargas, nota=None, clase=''):
+    """Bloque <figure> completo: título y subtítulo en HTML (indexables), gráfica en dos tamaños, nota,
+    referencias abreviadas enlazadas a las fuentes completas y una barra compacta de herramientas:
+    ampliar, datos (tabla accesible), descargar, copiar enlace y citar. Sin JavaScript, la tabla de datos
+    queda visible y los enlaces de descarga funcionan."""
     th = ''.join('<th scope="col">%s</th>' % esc(c) for c in tabla[0])
     tb = ''.join('<tr>' + ''.join(('<th scope="row">%s</th>' if j == 0 else '<td>%s</td>') % esc(c) for j, c in enumerate(fila)) + '</tr>' for fila in tabla[1:])
-    dl = ' · '.join('<a href="%s" download data-ev="descarga" data-loc="pub-%s">%s</a>' % (esc(u), fid, esc(t)) for t, u in descargas)
+    dl = ''.join('<a href="%s" download data-ev="descarga" data-loc="pub-%s">%s</a>' % (esc(u), fid, esc(t)) for t, u in descargas)
+    ref = ', '.join('<a href="%s">%s</a>' % (esc(h), esc(t)) for t, h in refs)
     return ('<figure class="pub-fig%s" id="%s" aria-labelledby="%s-t"><div class="pub-fig-i">'
-            '<div class="pub-fig-h"><p class="pub-fig-n">Gráfica %d</p><h3 id="%s-t">%s</h3><p class="pub-fig-s">%s</p></div>'
+            '<div class="pub-fig-h"><a class="pub-fig-n" href="#%s">Gráfica %d</a><h3 id="%s-t">%s</h3><p class="pub-fig-s">%s</p></div>'
             '<div class="pub-fig-c"><div class="v-w">%s</div><div class="v-m">%s</div></div>'
             '%s'
-            '<figcaption class="pub-fig-f"><span class="pub-src">Fuente: %s</span><span class="pub-sig">Sin Sesgo · México, en datos</span></figcaption>'
-            '<details class="pub-data"><summary>Ver los datos</summary><div class="pub-tw"><table><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div></details>'
-            '<p class="pub-dl"><span>Descargar:</span> %s</p>'
-            '<p class="pub-share"><a class="pub-anc" href="#%s">Enlace directo a la gráfica %d</a>'
-            '<button type="button" class="pub-cp" data-copiar="enlace" data-fig="%s">Copiar enlace</button>'
-            '<button type="button" class="pub-cp" data-copiar="cita" data-fig="%s" data-cita="%s">Citar esta gráfica</button></p>'
-            '</div></figure>') % ((' ' + clase) if clase else '', fid, fid, n, fid, esc(titulo), subtitulo, svg_ancho, svg_movil,
-                            ('<p class="pub-fig-note">%s</p>' % nota) if nota else '', fuente, th, tb, dl,
-                            fid, n, fid, fid, esc('Gráfica %d. %s' % (n, titulo)))
+            '<figcaption class="pub-fig-bar"><p class="pub-fig-ref">%s: %s <span class="pub-sig">· Sin Sesgo</span></p>'
+            '<div class="pub-tools" role="group" aria-label="Herramientas de la gráfica %d">'
+            '<button type="button" class="pub-t" data-accion="ampliar" data-fig="%s">%s<span>Ampliar</span></button>'
+            '<button type="button" class="pub-t" data-accion="datos" aria-expanded="false" aria-controls="%s-datos">%s<span>Datos</span></button>'
+            '<details class="pub-t-dl"><summary class="pub-t">%s<span>Descargar</span></summary><div class="pub-t-menu">%s</div></details>'
+            '<button type="button" class="pub-t pub-cp" data-copiar="enlace" data-fig="%s">%s<span>Enlace</span></button>'
+            '<button type="button" class="pub-t pub-cp" data-copiar="cita" data-fig="%s" data-cita="%s">%s<span>Citar</span></button>'
+            '</div></figcaption>'
+            '<div class="pub-data" id="%s-datos"><div class="pub-tw"><table><caption>Datos de la gráfica %d</caption><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div></div>'
+            '</div></figure>') % (
+        (' ' + clase) if clase else '', fid, fid, fid, n, fid, esc(titulo), subtitulo, svg_ancho, svg_movil,
+        ('<p class="pub-fig-note">%s</p>' % nota) if nota else '',
+        'Fuentes' if len(refs) > 1 else 'Fuente', ref, n,
+        fid, icono('ampliar'), fid, icono('datos'), icono('descargar'), dl,
+        fid, icono('enlace'), fid, esc('Gráfica %d. %s' % (n, titulo)), icono('citar'),
+        fid, n, th, tb)
+
+
+def hallazgos(items):
+    """Resumen inicial: [(cifra, texto, ancla, etiqueta_enlace)]."""
+    li = ''.join('<li><b class="pub-hall-n">%s</b><span>%s <a href="#%s">%s</a></span></li>' % (esc(c), t, a, esc(e)) for c, t, a, e in items)
+    return '<section class="pub-hall" aria-labelledby="hall-t"><h2 id="hall-t">En resumen</h2><ol>%s</ol></section>' % li
 
 
 # =====================================================================================
@@ -299,7 +340,7 @@ def circulos(partes, modo, label, uid):
     vmax = partes[0]['valor']
     pct = lambda v: '%.1f %%' % (v * 100 / tot) if v * 100 / tot >= .1 else 'menos del 0.1 %'
     L = {
-        'ancho': dict(w=1040, h=600, R=280, c0=(300, 300), pos=[(712, 118), (915, 160), (716, 376), (898, 380), (968, 548)], big=128, f=15),
+        'ancho': dict(w=1040, h=600, R=280, c0=(300, 300), pos=[(712, 118), (915, 160), (716, 376), (898, 380), (968, 548)], big=128, f=18),
         'social': dict(w=600, h=572, R=205, c0=(208, 262), pos=[(505, 76), (505, 228), (505, 364), (505, 462), (36, 540)], big=96, f=14),
         'movil': dict(w=380, h=0, R=158, c0=(190, 160), pos=None, big=74, f=14),
     }[modo]
@@ -313,17 +354,21 @@ def circulos(partes, modo, label, uid):
     out.append(text(cx, cy + L['big'] * .2 + L['f'] * 5.6, num(p0['valor']) + ' cargos', size=L['f'] + 1, weight=500, fill='#FFFFFF', anchor='middle', extra=' opacity=".85"'))
     rs = [R * math.sqrt(p['valor'] / vmax) for p in partes]
     if modo == 'movil':
-        y = cy + R + 34
-        x0 = 64
-        for p, r_ in zip(partes[1:], rs[1:]):
-            r_c = max(r_, 4)
-            yc = y + r_c
-            fill = p['color']
-            out.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (r(x0), r(yc), r(r_c), fill))
-            lx = x0 + 64
-            out.append(text(lx, yc - 4, num(p['valor']), size=20, weight=800, fill=CORAL if p['clave'] == 'gubernaturas' else INK))
-            out.append(text(lx, yc + 16, '%s · %s' % (p['corta'].replace('|', ' '), pct(p['valor'])), size=13, weight=600, fill=MUTE))
-            y = yc + r_c + (22 if r_c > 20 else 30)
+        # dos columnas: cada círculo con su cifra y etiqueta debajo (área proporcional, misma escala)
+        y = cy + R + 26
+        resto = list(zip(partes[1:], rs[1:]))
+        for i in range(0, len(resto), 2):
+            fila = resto[i:i + 2]
+            rmax = max(max(r_, 4) for _, r_ in fila)
+            for k, (p, r_) in enumerate(fila):
+                xc = 98 + k * 186 if len(fila) == 2 else 190
+                r_c = max(r_, 4)
+                yc = y + rmax
+                out.append('<circle cx="%s" cy="%s" r="%s" fill="%s"/>' % (r(xc), r(yc), r(r_c), p['color']))
+                gub = p['clave'] == 'gubernaturas'
+                out.append(text(xc, y + 2 * rmax + 26, num(p['valor']) + (' gubernaturas' if gub else ''), size=19, weight=800, fill=INK, anchor='middle'))
+                out.append(text(xc, y + 2 * rmax + 45, (p['corta'].replace('|', ' ') + ' · ' + pct(p['valor'])) if not gub else 'Menos del 0.1 % de los cargos', size=13, weight=600, fill=MUTE, anchor='middle'))
+            y += 2 * rmax + 66
         h = y
     else:
         for p, r_, (x, y) in zip(partes[1:], rs[1:], L['pos']):
@@ -395,7 +440,7 @@ def cartograma2(geo, categoria, estilos, nombres, modo, label, uid, hallazgo=Non
         out.append(serif(ax - 4, fs * .76, hallazgo[0], fs, fill=MINERAL if not oscuro else BLUE))
         out.append('<path d="M%s %sH%s" stroke="%s" stroke-width="1.5"/>' % (r(ax), r(fs * .76 + 18), r(min(W - 4, ax + 300)), T['txt']))
         for i, l in enumerate(hallazgo[1]):
-            out.append(text(ax, fs * .76 + 46 + i * 23, l, size=20 if i == 0 else 16, weight=800 if i == 0 else 500, fill=T['txt'] if i == 0 else T['mute']))
+            out.append(text(ax, fs * .76 + 48 + i * 27, l, size=24 if i == 0 else 19, weight=800 if i == 0 else 500, fill=T['txt'] if i == 0 else T['mute']))
     if nombres:
         # leyenda con conteos
         orden = [c for c in nombres if c in cuenta]
@@ -408,43 +453,58 @@ def cartograma2(geo, categoria, estilos, nombres, modo, label, uid, hallazgo=Non
                 out.append(text(22, ly + i * 24 + 12, '%s  %d' % (nombres[c], cuenta[c]), size=13, weight=600, fill=T['txt']))
             h = ly + len(orden) * 24
         else:
-            fs = 14 if modo == 'ancho' else 13
-            ly = top + 8.9 * k
+            fs = 18 if modo == 'ancho' else 13
+            ly = top + 8.75 * k
             for i, c in enumerate(orden):
                 fill, _ = estilos[c]
                 st = ' stroke="%s" stroke-width="1.5"' % T['txt'] if fill in ('none', T['fondo']) else ''
-                yy = ly + i * (fs + 12)
+                yy = ly + i * (fs + 11)
                 out.append('<rect x="0" y="%s" width="%s" height="%s" rx="2" fill="%s"%s/>' % (r(yy - fs + 2), fs, fs, fill, st))
                 out.append(text(fs + 9, yy, nombres[c], size=fs, weight=600, fill=T['txt']))
-                out.append(text(fs + 9 + len(nombres[c]) * fs * .56 + 6, yy, str(cuenta[c]), size=fs, weight=800, fill=T['txt']))
+                out.append(text(fs + 9 + len(nombres[c]) * fs * .55 + 8, yy, str(cuenta[c]), size=fs, weight=800, fill=T['txt']))
     return svg(W, h + 4, ''.join(out), label, uid)
 
 
 # ---------------------------------------------------------------- unidades: un cuadro = un distrito
-def unidades(grupos, resto, modo, label, uid, fondo_resto='#FFFFFF', anotacion=None):
+def unidades(grupos, resto, modo, label, uid, fondo_resto='#FFFFFF', anotacion=None, comparacion=None):
     """grupos: [(etiqueta, n)] destacados en mineral; resto: (etiqueta, n) en el color de fondo_resto.
-    Cada cuadro es una unidad (fidelidad exacta)."""
+    Cada cuadro es una unidad (fidelidad exacta). comparacion: dict(n, lineas, nota) marca con contorno de tinta
+    los últimos n cuadros del resto (el resto va ordenado de mayor a menor, así que son las entidades más
+    pequeñas) y los anota, para compararlos con la primera fila destacada."""
     W = ANCHOS[modo]
     out = []
+    marca = comparacion['n'] if comparacion else 0
     if modo == 'ancho':
-        labw, per, gap = 200, 40, 3
+        labw, per, gap = 210, 40, 3
         cell = (W - labw - gap * (per - 1)) / per
         y = 0
         if anotacion:
-            out.append(serif(184, 96, anotacion[0], 124, fill=MINERAL, anchor='end'))
-            out += [text(200, 44 + i * 24, l, size=19 if i == 0 else 16, weight=800 if i == 0 else 500, fill=INK if i == 0 else MUTE) for i, l in enumerate(anotacion[1])]
-            y = 134
+            out.append(serif(194, 100, anotacion[0], 132, fill=MINERAL, anchor='end'))
+            out += [text(210, 46 + i * 27, l, size=22 if i == 0 else 19, weight=800 if i == 0 else 500, fill=INK if i == 0 else MUTE) for i, l in enumerate(anotacion[1])]
+            y = 140
         for i, (lab, n) in enumerate(grupos + [resto]):
             dest = i < len(grupos)
             rows = int(math.ceil(n / per))
             if i == len(grupos):
-                y += 18
-            out.append(text(labw - 16, y + 15, lab, size=15, weight=800 if dest else 600, anchor='end', fill=INK))
-            out.append(text(labw - 16, y + 33, num(n) + ' distritos', size=13, weight=600 if dest else 500, anchor='end', fill=MINERAL if dest else MUTE))
+                y += 16
+            out.append(text(labw - 16, y + 17, lab, size=18, weight=800 if dest else 600, anchor='end', fill=INK))
+            out.append(text(labw - 16, y + 38, num(n) + ' distritos', size=16, weight=700 if dest else 500, anchor='end', fill=MINERAL if dest else MUTE))
             for j in range(n):
                 cx, cy = labw + (j % per) * (cell + gap), y + (j // per) * (cell + gap)
-                out.append('<rect x="%s" y="%s" width="%s" height="%s" rx="1.5" fill="%s"/>' % (r(cx), r(cy), r(cell), r(cell), MINERAL if dest else fondo_resto))
-            y += max(rows * (cell + gap), 40) + 8
+                st = ' stroke="%s" stroke-width="1.6"' % INK if (not dest and j >= n - marca) else ''
+                out.append('<rect x="%s" y="%s" width="%s" height="%s" rx="1.5" fill="%s"%s/>' % (r(cx + (.8 if st else 0)), r(cy + (.8 if st else 0)), r(cell - (1.6 if st else 0)), r(cell - (1.6 if st else 0)), MINERAL if dest else fondo_resto, st))
+            y += max(rows * (cell + gap), 46) + 8
+        if comparacion:
+            # llave bajo los cuadros marcados y texto de comparación
+            last = resto[1]
+            j0 = last - marca
+            x0 = labw + (j0 % per) * (cell + gap); x1 = labw + ((last - 1) % per) * (cell + gap) + cell
+            out.append('<path d="M%s %sv6H%sv-6" fill="none" stroke="%s" stroke-width="1.6"/>' % (r(x0), r(y - 4), r(x1), INK))
+            for k, l in enumerate(comparacion['lineas']):
+                out.append(text(x1, y + 22 + k * 22, l, size=18 if k == 0 else 16, weight=800 if k == 0 else 500, fill=INK if k == 0 else MUTE, anchor='end'))
+            y += 22 + len(comparacion['lineas']) * 22
+            out.append(text(0, y + 12, comparacion['nota'], size=14, weight=500, fill=MUTE))
+            y += 22
         h = y
     else:
         per = 20 if modo == 'movil' else 30
@@ -464,8 +524,15 @@ def unidades(grupos, resto, modo, label, uid, fondo_resto='#FFFFFF', anotacion=N
             rows = int(math.ceil(n / per))
             for j in range(n):
                 cx, cy = (j % per) * (cell + gap), y + (j // per) * (cell + gap)
-                out.append('<rect x="%s" y="%s" width="%s" height="%s" rx="1.5" fill="%s"/>' % (r(cx), r(cy), r(cell), r(cell), MINERAL if dest else fondo_resto))
+                st = ' stroke="%s" stroke-width="1.4"' % INK if (not dest and j >= n - marca) else ''
+                out.append('<rect x="%s" y="%s" width="%s" height="%s" rx="1.5" fill="%s"%s/>' % (r(cx), r(cy), r(cell), r(cell), MINERAL if dest else fondo_resto, st))
             y += rows * (cell + gap) + 12
+        if comparacion and modo == 'movil':
+            for k, l in enumerate(comparacion['lineas']):
+                out.append(text(0, y + 4 + k * 18, l, size=13 if k == 0 else 12, weight=800 if k == 0 else 500, fill=INK if k == 0 else MUTE))
+            y += 4 + len(comparacion['lineas']) * 18
+            out.append(text(0, y + 6, comparacion['nota_corta'], size=11, weight=500, fill=MUTE))
+            y += 14
         h = y
     return svg(W, h, ''.join(out), label, uid)
 
