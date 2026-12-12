@@ -102,13 +102,59 @@ node = ("const t=require(process.argv[1]);const g=require(process.argv[2]);const
 TILEMAP_SVG = subprocess.run(['node', '-e', node, os.path.join(root, 'assets/js/tilemap.js'), os.path.join(root, 'assets/data/mx-entidades.json'),
                               os.path.join(root, 'assets/data/mapa-encuestas-electorales.json')], capture_output=True, text=True, check=True).stdout
 con_pagina = sum(1 for v in MAPDATA.get('valores', {}).values() if v.get('estado') == 'pagina' and v.get('url'))
-LEGEND = ('<li class="p"><i></i>Página disponible</li>' if con_pagina else '') + '<li><i></i>Sin página por ahora</li><li class="s"><i></i>Seleccionada</li>'
+# Leyenda solo cuando exista al menos una página estatal publicada
+LEGEND = ('<ul class="tm-legend"><li class="p"><i></i>Página disponible</li><li><i></i>Sin página propia</li><li class="s"><i></i>Seleccionada</li></ul>' if con_pagina else '')
+
+# ---- Directorio territorial: fichas en el HTML inicial (indexables), con ancla por entidad ----
+ENT = json.load(open(os.path.join(root, 'assets/data/entidades-mx.json'), encoding='utf-8'))
+FUENTE_TE = [f['url'] for f in ENT['fuentes'] if f['dato'] == 'eleccion_2027'][0]
+
+
+def esc(s):
+    return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+
+
+def eleccion_local(code, e):
+    el = e['eleccion_2027']
+    partes = []
+    if el['gubernatura']: partes.append('gubernatura')
+    if el['congreso_local']: partes.append('congreso local')
+    if el['ayuntamientos']: partes.append('16 alcaldías' if code == 'CDMX' else 'ayuntamientos')
+    texto = partes[0] if len(partes) == 1 else ', '.join(partes[:-1]) + ' y ' + partes[-1]
+    return texto[0].upper() + texto[1:]
+
+
+def ficha(code, e):
+    filas = []
+    if e['capital']: filas.append(('Capital', e['capital']))
+    filas.append(('Distritos electorales federales', str(e['distritos_federales'])))
+    filas.append(('Elección local, 6 de junio de 2027', eleccion_local(code, e)))
+    dl = '<dl class="dir-fx">' + ''.join('<div><dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd></div>' for a, b in filas) + '</dl>'
+    tag = '<span class="dir-tag">Gubernatura 2027</span>' if e['eleccion_2027']['gubernatura'] else ''
+    return ('<details class="dir-e" id="' + e['slug'] + '" name="entidades" data-ficha="' + code + '">'
+            '<summary><h3>' + esc(e['nombre']) + '</h3>' + tag + '</summary>'
+            '<div class="dir-b">' + dl + '<a class="dir-cta" href="/#contacto" data-modal data-ev="cotiza" data-loc="ee-directorio" data-entidad="' + code + '">'
+            'Cotizar una encuesta en ' + esc(e['nombre']) + ' <i>→</i></a></div></details>')
+
+
+orden = sorted(ENT['entidades'].items(), key=lambda kv: kv[1]['nombre'].replace('Á', 'A').replace('É', 'E'))
+n_gub = sum(1 for _, e in orden if e['eleccion_2027']['gubernatura'])
+DIRECTORIO = ('<div class="tm-dir" id="directorio">'
+              '<div class="dir-h"><span class="kicker">Directorio por entidad</span>'
+              '<p>El 6 de junio de 2027 se eligen 500 diputaciones federales y hay elecciones locales en las 32 entidades; en ' + str(n_gub) + ' se renueva la gubernatura. '
+              'En cualquiera de ellas puedes cotizar encuestas preelectorales, de entrada o de salida, a escala estatal, distrital o municipal.</p></div>'
+              '<div class="dir-g">' + ''.join(ficha(c, e) for c, e in orden) + '</div>'
+              '<p class="dir-src">Fuentes: <a href="' + FUENTE_TE + '" rel="noopener" target="_blank">calendario electoral local 2026–2027 del Tribunal Electoral del Poder Judicial de la Federación</a> '
+              '(actualización del 10 de noviembre de 2026) y distritación federal del INE de 2023 (Acuerdo INE/CG875/2022).</p></div>')
+WA_ENT = 'https://wa.me/971528903027?text=Hola%2C%20quiero%20cotizar%20una%20encuesta%20electoral%20en%20{name}.%20%5BEE-MAPA%5D'
+CTA_MAPA = ('<a class="btn solid tm-alt" href="/#contacto" data-modal data-ev="cotiza" data-loc="ee-mapa" data-entidad=""><span data-lbl="Cotiza en {name}">Cotiza</span> <i>→</i></a>'
+            '<a class="btn wa" href="' + WA.replace('CODE', 'MAPA') + '" data-wa="' + WA_ENT + '" rel="noopener" target="_blank" data-ev="whatsapp" data-loc="ee-mapa" data-entidad="">' + IC + 'WhatsApp</a>')
 TILEMAP_JSON = ('<script type="application/json" data-tm-data>' + json.dumps(MAPDATA, ensure_ascii=False, separators=(',', ':')) + '</script>').replace('</', '<\\/').replace('<\\/script>', '</script>')
 
 page = open(os.path.join(TPL, 'encuestas-electorales.html'), encoding='utf-8').read()
 for k, v in {'{{HEADER}}': header, '{{FOOTER}}': footer, '{{MBAR}}': mbar, '{{DIALOGS}}': dialogs, '{{ROWS}}': ROWS, '{{WAVE}}': WAVE, '{{DOTS}}': DOTS, '{{BARS}}': BARS, '{{HEX}}': HEX, 
              '{{INC}}': ''.join('<li>%s</li>' % x for x in inc), '{{OPT}}': ''.join('<li>%s</li>' % x for x in opt), '{{FAQ}}': faqh,
-             '{{TILEMAP_SVG}}': TILEMAP_SVG, '{{TILEMAP_JSON}}': TILEMAP_JSON, '{{TILEMAP_LEGEND}}': LEGEND, '{{COT_MAPA}}': cot('mapa', 'btn tm-alt'),
+             '{{TILEMAP_SVG}}': TILEMAP_SVG, '{{TILEMAP_JSON}}': TILEMAP_JSON, '{{TILEMAP_LEGEND}}': LEGEND, '{{CTA_MAPA}}': CTA_MAPA, '{{DIRECTORIO}}': DIRECTORIO,
              '{{COT_HERO}}': cot('hero'), '{{WA_HERO}}': wa('HERO'), '{{COT_FAQ}}': cot('faq', 'btn'), '{{COT_END}}': cot('cierre'), '{{COT_MID}}': cot('medio'), '{{WA_MID}}': wa('MEDIO'), '{{WA_END}}': wa('CIERRE')}.items():
     assert k in page, k
     page = page.replace(k, v)

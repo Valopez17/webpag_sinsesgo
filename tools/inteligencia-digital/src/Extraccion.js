@@ -65,7 +65,7 @@ function extraerGa4_(desde, hasta) {
 
   // 5. Conversiones comerciales, con las dimensiones personalizadas que estén registradas en GA4
   var disp = ga4DimensionesDisponibles_();
-  var personalizadas = ['cta_location', 'form_id', 'step', 'link_url'];
+  var personalizadas = ['cta_location', 'form_id', 'step', 'link_url', 'state_code'];
   var c = ga4Informe_({
     dateRanges: [{ startDate: desde, endDate: hasta }],
     dimensions: ['date', 'eventName', 'pagePath'].concat(personalizadas.filter(function (k) { return disp['customEvent:' + k]; }).map(function (k) { return 'customEvent:' + k; })).map(dimension_),
@@ -74,7 +74,7 @@ function extraerGa4_(desde, hasta) {
   });
   var valor = function (f, k) { return disp['customEvent:' + k] ? f['customEvent:' + k] : NO_REGISTRADA; };
   total += reemplazarRango_('ga4_conversiones', c.filas.map(function (f) {
-    return [normalizarFecha_(f.date), f.eventName, f.pagePath, valor(f, 'cta_location'), valor(f, 'form_id'), valor(f, 'step'), valor(f, 'link_url'), f.eventCount, zona, ahora];
+    return [normalizarFecha_(f.date), f.eventName, f.pagePath, valor(f, 'cta_location'), valor(f, 'form_id'), valor(f, 'step'), valor(f, 'link_url'), valor(f, 'state_code'), f.eventCount, zona, ahora];
   }), desde, hasta);
 
   // 6. Interacciones con el mapa por entidad
@@ -89,7 +89,7 @@ function extraerGa4_(desde, hasta) {
     return [normalizarFecha_(f.date), valor(f, 'map_id'), valor(f, 'interaction'), valor(f, 'state_code'), f.eventCount, zona, ahora];
   }), desde, hasta);
 
-  var sinRegistrar = personalizadas.concat(mapaDims).filter(function (k) { return !disp['customEvent:' + k]; });
+  var sinRegistrar = personalizadas.concat(mapaDims.filter(function (k) { return personalizadas.indexOf(k) < 0; })).filter(function (k) { return !disp['customEvent:' + k]; });
   var avisos = [];
   if (sinRegistrar.length) avisos.push('dimensiones sin registrar en GA4: ' + sinRegistrar.join(', '));
   [r, p, a, g, c, m].forEach(function (x) { if (x.meta && x.meta.subjectToThresholding) avisos.push('umbral de privacidad aplicado en algún informe'); });

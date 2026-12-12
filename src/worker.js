@@ -19,6 +19,8 @@ const MAX_TOKEN = 2048; // máximo documentado de un token de Turnstile
 const LIMITS = { name: 100, email: 254, phone: 30, message: 2000 };
 const INTERESTS = ['Encuestas preelectorales', 'Encuestas de entrada', 'Encuestas de salida', 'Conteos rápidos', 'Aún no lo sé'];
 const SCOPES = ['Federal', 'Estatal', 'Municipal o local', 'Aún no lo sé'];
+// Entidad opcional (preseleccionada desde el mapa por entidad de /encuestas-electorales)
+const STATES = ['Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas', 'Chihuahua', 'Ciudad de México', 'Coahuila', 'Colima', 'Durango', 'Estado de México', 'Guanajuato', 'Guerrero', 'Hidalgo', 'Jalisco', 'Michoacán', 'Morelos', 'Nayarit', 'Nuevo León', 'Oaxaca', 'Puebla', 'Querétaro', 'Quintana Roo', 'San Luis Potosí', 'Sinaloa', 'Sonora', 'Tabasco', 'Tamaulipas', 'Tlaxcala', 'Veracruz', 'Yucatán', 'Zacatecas', 'Varias entidades o nacional'];
 
 // Límite de frecuencia "mejor esfuerzo" por IP y por instancia del Worker.
 // La protección fuerte es Turnstile (token de un solo uso) y, opcionalmente, una regla de
@@ -114,13 +116,14 @@ const PHONE_RE = /^[0-9+()\-.\s]{7,30}$/;
 function validate(input) {
   const fields = {};
   const raw = (k) => (input[k] === undefined || input[k] === null ? '' : input[k]);
-  for (const k of ['name', 'email', 'interest', 'scope', 'phone', 'message']) {
+  for (const k of ['name', 'email', 'interest', 'scope', 'state', 'phone', 'message']) {
     if (typeof raw(k) !== 'string') return { bad: true };
   }
   const name = oneLine(raw('name'));
   const email = oneLine(raw('email'));
   const interest = oneLine(raw('interest'));
   const scope = oneLine(raw('scope'));
+  const state = oneLine(raw('state'));
   const phone = oneLine(raw('phone'));
   const message = multiLine(raw('message'));
 
@@ -132,11 +135,12 @@ function validate(input) {
 
   if (!INTERESTS.includes(interest)) fields.interest = 'Elige una opción.';
   if (scope && !SCOPES.includes(scope)) fields.scope = 'Elige una opción.';
+  if (state && !STATES.includes(state)) fields.state = 'Elige una entidad de la lista.';
   if (phone && !PHONE_RE.test(phone)) fields.phone = 'Escribe un número válido.';
   if (message.length > LIMITS.message) fields.message = `Máximo ${LIMITS.message} caracteres.`;
 
   if (Object.keys(fields).length) return { fields };
-  return { value: { name, email, interest, scope, phone, message } };
+  return { value: { name, email, interest, scope, state, phone, message } };
 }
 
 // ---------- Turnstile ----------
@@ -180,6 +184,7 @@ function buildEmail(v, hostname) {
     ...(v.phone ? [['Celular o WhatsApp', v.phone]] : []),
     ['Interés', v.interest],
     ...(v.scope ? [['Ámbito', v.scope]] : []),
+    ...(v.state ? [['Entidad', v.state]] : []),
   ];
   const text = [
     'Nuevo mensaje desde el formulario de sinsesgo.com',

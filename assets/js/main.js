@@ -3,7 +3,8 @@
 
 // 0) Eventos de conversión para Google Tag Manager (dataLayer).
 //    whatsapp_click, email_click, quote_start, quote_step y generate_lead (solo con respuesta correcta del servidor).
-//    Parámetros: page_path, cta_location, form_id y step. Nunca se envían nombre, correo, teléfono,
+//    Parámetros: page_path, cta_location, form_id, step y, cuando el CTA o el formulario la indican,
+//    state_code (clave de la entidad federativa, p. ej. ZAC). Nunca se envían nombre, correo, teléfono,
 //    mensaje ni respuestas del formulario.
 (function(){
  window.dataLayer=window.dataLayer||[];
@@ -12,12 +13,12 @@
   try{window.dataLayer.push(d);document.dispatchEvent(new CustomEvent('ss:track',{detail:d}))}catch(e){}};
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
   var h=a.getAttribute('href')||'',loc=a.dataset.loc||'sin-ubicacion';
-  if(/^https:\/\/wa\.me\//.test(h))window.SSTrack('whatsapp_click',{cta_location:loc});
+  if(/^https:\/\/wa\.me\//.test(h))window.SSTrack('whatsapp_click',{cta_location:loc,state_code:a.dataset.entidad});
   else if(/^mailto:/.test(h))window.SSTrack('email_click',{cta_location:loc});
   else if(a.dataset.ev==='servicio')window.SSTrack('service_link_click',{cta_location:loc,link_url:h})},true);
- // ubicación del último CTA «Cotiza» usado, para atribuir quote_start y generate_lead
- window.SSLoc='';
- document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-modal]');if(a)window.SSLoc=a.dataset.loc||'sin-ubicacion'},true);
+ // ubicación (y entidad, si la hay) del último CTA «Cotiza» usado, para atribuir quote_start y generate_lead
+ window.SSLoc='';window.SSEnt='';
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-modal]');if(a){window.SSLoc=a.dataset.loc||'sin-ubicacion';window.SSEnt=a.dataset.entidad||''}},true);
 })();
 
 // 1) Entradas animadas (titulares por palabra, bloques y grupos en cascada)
@@ -160,24 +161,29 @@
  function valid(){
   if(step<2)return !!f.querySelector('.mdl-pane[data-step="'+(step+1)+'"] input:checked');
   return !!f.n.value.trim()&&/\S+@\S+\.\S+/.test(f.e.value)}
+ // Entidad elegida en el formulario (opcional): clave para medición agregada, nombre para el correo
+ function ent(){var o=f.ent&&f.ent.options[f.ent.selectedIndex];return o&&o.getAttribute('data-c')||''}
  function show(i,focus){step=i;if(i===2&&mw)mw.ensure().catch(function(){});panes.forEach(function(p,k){p.hidden=k!==i});
   n.textContent=(i+1)+' DE 3';q.textContent=Q[i];sub.hidden=i>0;ok.textContent='';
   bk.hidden=i===0;nx.firstChild.nodeValue=i===2?'Enviar ':'Continuar ';nx.disabled=!valid();
   if(focus)q.focus()}
- function open(){last=document.activeElement;f.reset();if(mw)mw.reset();show(0,false);window.SSTrack('quote_start',{form_id:'modal',cta_location:window.SSLoc||'sin-ubicacion'});d.showModal();document.documentElement.classList.add('mdl-open');q.focus()}
+ function open(){last=document.activeElement;f.reset();if(mw)mw.reset();
+  if(f.ent&&window.SSEnt){var op=f.ent.querySelector('option[data-c="'+window.SSEnt+'"]');if(op)f.ent.value=op.value}
+  show(0,false);window.SSTrack('quote_start',{form_id:'modal',cta_location:window.SSLoc||'sin-ubicacion',state_code:window.SSEnt});d.showModal();document.documentElement.classList.add('mdl-open');q.focus()}
  function close(){d.close()}
  d.addEventListener('close',function(){if(!document.querySelector('dialog[open]'))document.documentElement.classList.remove('mdl-open');if(last&&last.focus)last.focus()});
  d.addEventListener('click',function(e){if(e.target===d||!e.target.closest('.mdl-card'))close()});
  document.getElementById('mdl-x').onclick=close;
- document.querySelectorAll('[data-modal]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open()})});
+ // Delegado: también funciona con CTA creados o copiados después de cargar (panel del mapa)
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-modal]');if(a){e.preventDefault();open()}});
  f.addEventListener('input',function(){nx.disabled=busy||!valid()});
  f.addEventListener('change',function(){nx.disabled=busy||!valid()});
  bk.onclick=function(){show(step-1,true)};
  f.onsubmit=function(e){e.preventDefault();if(busy)return;if(!valid()){ok.textContent='Escribe tu nombre y un correo válido para continuar.';return}
-  if(step<2){show(step+1,true);window.SSTrack('quote_step',{form_id:'modal',step:step+1,cta_location:window.SSLoc||'sin-ubicacion'});return}
+  if(step<2){show(step+1,true);window.SSTrack('quote_step',{form_id:'modal',step:step+1,cta_location:window.SSLoc||'sin-ubicacion',state_code:ent()});return}
   var S=window.SSForm;if(!S){ok.textContent='No pudimos enviar tu mensaje. Escríbenos a contacto@sinsesgo.com.';return}
   var sv=f.querySelector('input[name=s]:checked'),av=f.querySelector('input[name=a]:checked');
-  S.submit(mw,{name:f.n.value,email:f.e.value,phone:f.t.value,message:f.m.value,interest:sv?sv.value:'',scope:av?av.value:'',website:f.website.value},
+  S.submit(mw,{name:f.n.value,email:f.e.value,phone:f.t.value,message:f.m.value,interest:sv?sv.value:'',scope:av?av.value:'',state:f.ent?f.ent.value:'',website:f.website.value},
    {status:function(m){ok.textContent=m},busy:function(b,sent){busy=b;nx.disabled=b||!!sent||!valid()},
-    success:function(){window.SSTrack('generate_lead',{form_id:'modal',cta_location:window.SSLoc||'sin-ubicacion'});f.reset();if(window.SSThanks){ok.textContent='';d.close();window.SSThanks.show()}else ok.textContent='Gracias. Recibimos tu mensaje.'}})}
+    success:function(){window.SSTrack('generate_lead',{form_id:'modal',cta_location:window.SSLoc||'sin-ubicacion',state_code:ent()});f.reset();if(window.SSThanks){ok.textContent='';d.close();window.SSThanks.show()}else ok.textContent='Gracias. Recibimos tu mensaje.'}})}
 })();

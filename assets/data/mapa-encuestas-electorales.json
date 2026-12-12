@@ -4,8 +4,15 @@
  "variable": "pagina",
  "actualizado": "2026-12-11",
  "estados": {
-  "pagina": {"etiqueta": "Página disponible", "texto": "Consulta modalidades, muestras y plazos para esta entidad.", "accion": "Ver encuestas en {name}"},
-  "sin-pagina": {"etiqueta": "Sin página por ahora", "texto": "Todavía no tenemos una página para esta entidad. Cuéntanos qué necesitas y te respondemos con una propuesta."}
+  "pagina": {
+   "etiqueta": "Página disponible",
+   "texto": "Consulta modalidades, muestras y plazos para esta entidad.",
+   "accion": "Ver encuestas en {name}"
+  },
+  "sin-pagina": {
+   "etiqueta": "",
+   "texto": ""
+  }
  },
  "porDefecto": "sin-pagina",
  "valores": {}

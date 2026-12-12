@@ -260,6 +260,7 @@ test('Dimensiones personalizadas: se usan si están registradas; si no, se marca
   const conv = s.tabla('ga4_conversiones')[0];
   assert.equal(conv[3], 'ee-hero');
   assert.equal(conv[4], '(no registrada)');
+  assert.equal(conv[7], '(no registrada)', 'entidad sin registrar');
   const pedidas = s.apis.llamadas.filter((l) => l.cuerpo && l.cuerpo.dimensions).flatMap((l) => l.cuerpo.dimensions.map((d) => d.name));
   assert.ok(!pedidas.includes('customEvent:form_id'));
   const filtro = s.apis.llamadas.find((l) => l.cuerpo && l.cuerpo.dimensionFilter && l.cuerpo.dimensionFilter.filter.inListFilter);

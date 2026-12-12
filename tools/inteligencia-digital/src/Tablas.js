@@ -19,7 +19,7 @@ var TABLAS = {
   ga4_paginas: ['fecha', 'ruta', 'vistas', 'usuarios_activos_dia', 'tiempo_interaccion_seg', 'eventos_clave', 'zona_horaria', 'actualizado_en'],
   ga4_adquisicion: ['fecha', 'canal', 'fuente', 'medio', 'campana', 'pagina_entrada', 'sesiones', 'sesiones_con_interaccion', 'usuarios_activos_dia', 'eventos_clave', 'zona_horaria', 'actualizado_en'],
   ga4_geografia: ['fecha', 'pais', 'region', 'ciudad', 'sesiones', 'usuarios_activos_dia', 'zona_horaria', 'actualizado_en'],
-  ga4_conversiones: ['fecha', 'evento', 'ruta', 'cta_location', 'form_id', 'paso', 'link_url', 'eventos', 'zona_horaria', 'actualizado_en'],
+  ga4_conversiones: ['fecha', 'evento', 'ruta', 'cta_location', 'form_id', 'paso', 'link_url', 'entidad', 'eventos', 'zona_horaria', 'actualizado_en'],
   ga4_mapa: ['fecha', 'map_id', 'interaccion', 'entidad', 'eventos', 'zona_horaria', 'actualizado_en'],
   _registro: ['ejecutado_en', 'proceso', 'fuente', 'tabla', 'desde', 'hasta', 'filas', 'resultado', 'detalle']
 };

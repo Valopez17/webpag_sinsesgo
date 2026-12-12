@@ -8,15 +8,15 @@
 
 | Evento | Cuándo | Parámetros |
 | --- | --- | --- |
-| `whatsapp_click` | Clic en cualquier enlace `https://wa.me/` | `page_path`, `cta_location` |
+| `whatsapp_click` | Clic en cualquier enlace `https://wa.me/` | `page_path`, `cta_location` y `state_code` si el enlace es de una entidad (panel del mapa) |
 | `email_click` | Clic en cualquier enlace `mailto:` | `page_path`, `cta_location` |
-| `quote_start` | Apertura del modal «Cotiza» o primer foco en el formulario de contacto | `page_path`, `form_id` (`modal` / `contacto`), `cta_location` |
-| `quote_step` | Avance a los pasos 2 y 3 del modal | `page_path`, `form_id`, `step`, `cta_location` |
-| `generate_lead` | Solo cuando `/api/contact` responde `ok:true` | `page_path`, `form_id`, `cta_location` |
-| `map_interaction` | Mapa por entidad (`assets/js/tilemap.js`): primer uso (`first_use`), selección de una entidad con clic, toque, Enter o selector (`select`), y apertura de una página estatal (`open`). El paso del cursor no se mide. | `page_path`, `map_id`, `interaction`, `state_code` (clave de entidad, p. ej. `ZAC`) |
+| `quote_start` | Apertura del modal «Cotiza» o primer foco en el formulario de contacto | `page_path`, `form_id` (`modal` / `contacto`), `cta_location` y `state_code` si el CTA es de una entidad (mapa o directorio) |
+| `quote_step` | Avance a los pasos 2 y 3 del modal | `page_path`, `form_id`, `step`, `cta_location`, `state_code` (entidad elegida en el campo opcional) |
+| `generate_lead` | Solo cuando `/api/contact` responde `ok:true` | `page_path`, `form_id`, `cta_location`, `state_code` (entidad elegida, si la hay) |
+| `map_interaction` | Mapa y directorio por entidad (`assets/js/tilemap.js`): primer uso (`first_use`), selección en el mapa o el buscador (`select`), apertura de una entidad en el directorio (`directory_open`), llegada con ancla `#entidad` (`anchor`) y apertura de una página estatal (`open`). El paso del cursor no se mide. | `page_path`, `map_id`, `interaction`, `state_code` (clave de entidad, p. ej. `ZAC`) |
 | `service_link_click` | Clic en un enlace editorial a una página de servicio (`data-ev="servicio"`, p. ej. el hero de inicio) | `page_path`, `cta_location`, `link_url` (ruta interna) |
 
-Nunca se envían nombre, correo, teléfono, mensaje ni respuestas del formulario (servicio, ámbito).
+Nunca se envían nombre, correo, teléfono, mensaje ni respuestas del formulario (servicio, ámbito). La entidad (`state_code`) es una clave geográfica agregada para medir interés comercial por territorio; no describe preferencias políticas.
 
 ## Configuración en GTM
 

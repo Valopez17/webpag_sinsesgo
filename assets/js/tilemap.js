@@ -49,8 +49,11 @@
     // Orden de lectura (filas de arriba abajo, de izquierda a derecha) para teclado y lectores de pantalla
     L.tiles.sort(function (a, b) { return (a.y - b.y) || (a.x - b.x); });
     L.tiles.forEach(function (t, i) {
-      var e = t.e, v = value(data, e.code), lab = esc(e.name + ' — ' + v.etiqueta);
-      // Dos etiquetas: abreviatura (pantallas amplias) y clave corta (móvil); el CSS decide cuál se ve
+      var e = t.e, v = value(data, e.code), norm = function (x) { return String(x).toLowerCase().replace(/\./g, ''); },
+        // El nombre accesible incluye la etiqueta visible (abreviatura o clave) para el control por voz (WCAG 2.5.3)
+        vis = norm(e.abbr) === norm(e.code) ? e.abbr : e.abbr + ', ' + e.code,
+        lab = esc(e.name + ', ' + vis + (v.etiqueta ? ' — ' + v.etiqueta : ''));
+      // Dos etiquetas: abreviatura (pantallas amplias) y clave corta (móvil); el CSS decide cuál se ve.
       var X = Math.round(t.x * 100) / 100, Y = Math.round(t.y * 100) / 100;
       var txt = function (c, s) { return '<text class="' + c + '" x="' + X + '" y="' + Y + '">' + esc(s) + '</text>'; };
       var inner = shape(t, layout) + txt('l-a', e.abbr) + txt('l-c', e.code);
@@ -75,26 +78,50 @@
       if (!touched) { touched = true; if (root.SSTrack) root.SSTrack('map_interaction', { map_id: o.mapId, interaction: 'first_use' }); }
       if (root.SSTrack) root.SSTrack('map_interaction', { map_id: o.mapId, interaction: interaction, state_code: code });
     }
-    function show(code, keep) {
+    // Directorio territorial opcional: <details data-ficha="ZAC" id="zacatecas"> con la ficha de cada entidad en el HTML
+    var dir = el.getAttribute('data-tm-dir') ? document.querySelector(el.getAttribute('data-tm-dir')) : null;
+    var fichas = {};
+    if (dir) Array.prototype.forEach.call(dir.querySelectorAll('details[data-ficha]'), function (d) { fichas[d.getAttribute('data-ficha')] = d; });
+
+    function show(code) {
       if (!panel) return;
       if (!code) { panel.classList.remove('has'); return; }
       var v = value(o.data, code), name = names[code];
       panel.classList.add('has');
       panel.querySelector('.tm-name').textContent = name;
-      var st = panel.querySelector('.tm-status'); st.textContent = v.etiqueta; st.className = 'tm-status is-' + v.estado;
-      panel.querySelector('.tm-text').textContent = v.texto;
+      var st = panel.querySelector('.tm-status');
+      if (st) { st.textContent = v.etiqueta; st.className = 'tm-status is-' + v.estado; st.hidden = !v.etiqueta; }
+      var tx = panel.querySelector('.tm-text');
+      if (tx) { tx.textContent = v.texto; tx.hidden = !v.texto; }
+      // Ficha territorial: se copia del directorio (una sola fuente en el HTML, sin duplicar contenido indexable)
+      var det = panel.querySelector('.tm-detail'), f = fichas[code];
+      if (det) det.innerHTML = f && f.querySelector('.dir-fx') ? f.querySelector('.dir-fx').outerHTML : '';
+      // CTA con la entidad, para preseleccionarla en el formulario y medir el interés geográfico
+      Array.prototype.forEach.call(panel.querySelectorAll('[data-entidad]'), function (a) {
+        a.setAttribute('data-entidad', code);
+        if (a.hasAttribute('data-wa')) a.href = a.getAttribute('data-wa').replace('{name}', encodeURIComponent(name));
+        var lbl = a.querySelector('[data-lbl]'); if (lbl) lbl.textContent = lbl.getAttribute('data-lbl').replace('{name}', name);
+      });
       var go = panel.querySelector('.tm-go'), alt = panel.querySelector('.tm-alt');
-      if (v.url) { go.hidden = false; go.href = v.url; go.querySelector('span').textContent = (v.accion || 'Ver {name}').replace('{name}', name); go.setAttribute('data-state', code); if (alt) alt.hidden = true; }
-      else { go.hidden = true; if (alt) alt.hidden = false; }
+      if (go && v.url) { go.hidden = false; go.href = v.url; go.querySelector('span').textContent = (v.accion || 'Ver {name}').replace('{name}', name); go.setAttribute('data-state', code); if (alt) alt.hidden = true; }
+      else { if (go) go.hidden = true; if (alt) alt.hidden = false; }
     }
     function setActive(t) { tiles.forEach(function (x) { x.setAttribute('tabindex', x === t ? 0 : -1); }); }
-    function select(code, how) {
+    function select(code, origen) {
       if (selected && byCode[selected]) byCode[selected].classList.remove('sel');
       selected = code; var t = byCode[code];
       if (t) { t.classList.add('sel'); setActive(t); }
-      show(code); track('select', code);
+      show(code);
+      track(origen || 'select', code);
       var pk = panel && panel.parentNode.querySelector('.tm-pick'); if (pk && pk.value !== code) pk.value = code;
+      var f = fichas[code];
+      if (f) {
+        if (!f.open) { sincronizando = true; f.open = true; sincronizando = false; }
+        // Ancla compartible (#zacatecas) sin desplazar la página ni crear otra URL canónica
+        if (root.history && root.history.replaceState && location.hash !== '#' + f.id) root.history.replaceState(null, '', '#' + f.id);
+      }
     }
+    var sincronizando = false;
     function nearest(t, dx, dy) {
       var x = +t.getAttribute('data-x'), y = +t.getAttribute('data-y'), best = null, bs = 1e9;
       tiles.forEach(function (u) {
@@ -138,6 +165,15 @@
       var go = panel.querySelector('.tm-go');
       if (go) go.addEventListener('click', function () { track('open', go.getAttribute('data-state')); });
     }
+    // Abrir una entidad en el directorio la selecciona en el mapa (y al revés, en select)
+    Object.keys(fichas).forEach(function (c) {
+      fichas[c].addEventListener('toggle', function () {
+        if (fichas[c].open && !sincronizando && selected !== c) select(c, 'directory_open');
+      });
+    });
+    // Llegada con ancla (#zacatecas): abre la ficha y selecciona la entidad
+    var h = decodeURIComponent((location.hash || '').slice(1));
+    Object.keys(fichas).forEach(function (c) { if (fichas[c].id === h) select(c, 'anchor'); });
     return { select: select, tiles: tiles };
   }
 

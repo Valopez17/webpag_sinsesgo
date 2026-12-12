@@ -67,3 +67,5 @@ Componentes del inicio que se reutilizan tal cual: cabecera, menú, botones (`bt
 - Colores: mosaico `--blue-l`; con página `--mineral`; seleccionado o con foco `--ink`; anillo de foco de teclado `--coral`. Sin degradados ni colores partidistas.
 - Una entidad solo se marca como «Página disponible» y se enlaza cuando su página existe en el repositorio: el script de construcción y las pruebas lo verifican.
 - Para otra variable (calendario electoral, indicadores, resultados de una investigación), se crea un nuevo `assets/data/mapa-<tema>.json` y se reutiliza el mismo marcado.
+- Directorio territorial (`#directorio`): una ficha `<details name="entidades">` por entidad, con `id` = slug (`#zacatecas`), `<h3>` con el nombre y datos verificados de `assets/data/entidades-mx.json` (capital, distritos federales, elección local 2027, con fuentes). Está en el HTML inicial; el mapa y el directorio se sincronizan y el ancla se actualiza con `history.replaceState`, sin crear URLs nuevas ni entradas en el sitemap.
+- No se afirma experiencia, oficinas ni cobertura por entidad: solo datos públicos verificables y la invitación a cotizar.

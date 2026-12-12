@@ -41,12 +41,12 @@ Reglas comunes:
 | `ga4_paginas` | fecha, ruta, vistas, usuarios_activos_dia, tiempo_interaccion_seg, eventos_clave, zona_horaria, actualizado_en | fecha + ruta |
 | `ga4_adquisicion` | fecha, canal, fuente, medio, campana, pagina_entrada, sesiones, sesiones_con_interaccion, usuarios_activos_dia, eventos_clave, zona_horaria, actualizado_en | fecha + canal + fuente + medio + campana + pagina_entrada |
 | `ga4_geografia` | fecha, pais, region, ciudad, sesiones, usuarios_activos_dia, zona_horaria, actualizado_en | fecha + pais + region + ciudad |
-| `ga4_conversiones` | fecha, evento, ruta, cta_location, form_id, paso, link_url, eventos, zona_horaria, actualizado_en | fecha + evento + ruta + cta_location + form_id + paso + link_url |
+| `ga4_conversiones` | fecha, evento, ruta, cta_location, form_id, paso, link_url, entidad, eventos, zona_horaria, actualizado_en | fecha + evento + ruta + cta_location + form_id + paso + link_url + entidad |
 | `ga4_mapa` | fecha, map_id, interaccion, entidad, eventos, zona_horaria, actualizado_en | fecha + map_id + interaccion + entidad |
 
 - **Usuarios únicos:** `usuarios_activos_dia` cuenta personas de un solo día y **no se suma** entre días. Para un mes, usar `ga4_usuarios_mensuales`, que calcula GA4 sin duplicar personas. Las sesiones, vistas y eventos sí se pueden sumar.
-- `ga4_conversiones` incluye `whatsapp_click`, `email_click`, `quote_start`, `quote_step`, `generate_lead` y `service_link_click`. Las columnas personalizadas (`cta_location`, `form_id`, `paso`, `link_url`) se llenan cuando la dimensión está registrada en GA4. Si no lo está, dicen `(no registrada)`. `(not set)` significa que el evento no trae ese parámetro.
-- `ga4_mapa` contiene solo `map_interaction`. `interaccion` vale `first_use`, `select` u `open`; `entidad` es la clave del estado, por ejemplo `ZAC`.
+- `ga4_conversiones` incluye `whatsapp_click`, `email_click`, `quote_start`, `quote_step`, `generate_lead` y `service_link_click`. `entidad` es la clave de la entidad (p. ej. `ZAC`) cuando el CTA del mapa o del directorio la indica o cuando se elige en el formulario; sirve para medir el interés comercial por entidad. Las columnas personalizadas (`cta_location`, `form_id`, `paso`, `link_url`, `entidad`) se llenan cuando la dimensión está registrada en GA4. Si no lo está, dicen `(no registrada)`. `(not set)` significa que el evento no trae ese parámetro.
+- `ga4_mapa` contiene solo `map_interaction`. `interaccion` vale `first_use`, `select` (mapa o buscador), `directory_open` (acordeón del directorio), `anchor` (llegada con `#entidad`) u `open` (página estatal, cuando exista); `entidad` es la clave del estado, por ejemplo `ZAC`.
 - `ga4_adquisicion` usa la atribución de sesión (canal, fuente y medio de la sesión).
 
 ## Control

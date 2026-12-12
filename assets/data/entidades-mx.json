@@ -1,0 +1,403 @@
+{
+ "id": "entidades-mx",
+ "descripcion": "Datos territoriales y electorales por entidad, verificados con fuentes oficiales. Separados de la presentación: los usan el mapa, el panel y el directorio de /encuestas-electorales.",
+ "actualizado": "2026-12-12",
+ "fuentes": [
+  {
+   "dato": "distritos_federales",
+   "fuente": "INE, distritación federal 2023 (Acuerdo INE/CG875/2022); vigente para 2024, 2027 y 2030. Totales por circunscripción verificados con el Acuerdo INE/CG130/2023.",
+   "url": "https://ayuda.ine.mx/2024/assets/docs/elecciones/geografia-electoral.pdf"
+  },
+  {
+   "dato": "eleccion_2027",
+   "fuente": "TEPJF, Calendario Electoral Local, procesos locales 2026–2027 (actualización del 10 de noviembre de 2026). Jornada: 6 de junio de 2027.",
+   "url": "https://www.te.gob.mx/media/files/calendarioElectoral/Calendario_Electoral_Local.pdf"
+  }
+ ],
+ "entidades": {
+  "AGS": {
+   "nombre": "Aguascalientes",
+   "slug": "aguascalientes",
+   "clave_inegi": "01",
+   "capital": "Aguascalientes",
+   "distritos_federales": 3,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "BC": {
+   "nombre": "Baja California",
+   "slug": "baja-california",
+   "clave_inegi": "02",
+   "capital": "Mexicali",
+   "distritos_federales": 9,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "BCS": {
+   "nombre": "Baja California Sur",
+   "slug": "baja-california-sur",
+   "clave_inegi": "03",
+   "capital": "La Paz",
+   "distritos_federales": 2,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "CAMP": {
+   "nombre": "Campeche",
+   "slug": "campeche",
+   "clave_inegi": "04",
+   "capital": "San Francisco de Campeche",
+   "distritos_federales": 2,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "COAH": {
+   "nombre": "Coahuila",
+   "slug": "coahuila",
+   "clave_inegi": "05",
+   "capital": "Saltillo",
+   "distritos_federales": 8,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": false,
+    "ayuntamientos": true
+   }
+  },
+  "COL": {
+   "nombre": "Colima",
+   "slug": "colima",
+   "clave_inegi": "06",
+   "capital": "Colima",
+   "distritos_federales": 2,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "CHIS": {
+   "nombre": "Chiapas",
+   "slug": "chiapas",
+   "clave_inegi": "07",
+   "capital": "Tuxtla Gutiérrez",
+   "distritos_federales": 13,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "CHIH": {
+   "nombre": "Chihuahua",
+   "slug": "chihuahua",
+   "clave_inegi": "08",
+   "capital": "Chihuahua",
+   "distritos_federales": 9,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "CDMX": {
+   "nombre": "Ciudad de México",
+   "slug": "ciudad-de-mexico",
+   "clave_inegi": "09",
+   "capital": null,
+   "distritos_federales": 22,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "DGO": {
+   "nombre": "Durango",
+   "slug": "durango",
+   "clave_inegi": "10",
+   "capital": "Victoria de Durango",
+   "distritos_federales": 4,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": false
+   }
+  },
+  "GTO": {
+   "nombre": "Guanajuato",
+   "slug": "guanajuato",
+   "clave_inegi": "11",
+   "capital": "Guanajuato",
+   "distritos_federales": 15,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "GRO": {
+   "nombre": "Guerrero",
+   "slug": "guerrero",
+   "clave_inegi": "12",
+   "capital": "Chilpancingo de los Bravo",
+   "distritos_federales": 8,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "HGO": {
+   "nombre": "Hidalgo",
+   "slug": "hidalgo",
+   "clave_inegi": "13",
+   "capital": "Pachuca de Soto",
+   "distritos_federales": 7,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "JAL": {
+   "nombre": "Jalisco",
+   "slug": "jalisco",
+   "clave_inegi": "14",
+   "capital": "Guadalajara",
+   "distritos_federales": 20,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "MEX": {
+   "nombre": "Estado de México",
+   "slug": "estado-de-mexico",
+   "clave_inegi": "15",
+   "capital": "Toluca de Lerdo",
+   "distritos_federales": 40,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "MICH": {
+   "nombre": "Michoacán",
+   "slug": "michoacan",
+   "clave_inegi": "16",
+   "capital": "Morelia",
+   "distritos_federales": 11,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "MOR": {
+   "nombre": "Morelos",
+   "slug": "morelos",
+   "clave_inegi": "17",
+   "capital": "Cuernavaca",
+   "distritos_federales": 5,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "NAY": {
+   "nombre": "Nayarit",
+   "slug": "nayarit",
+   "clave_inegi": "18",
+   "capital": "Tepic",
+   "distritos_federales": 3,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "NL": {
+   "nombre": "Nuevo León",
+   "slug": "nuevo-leon",
+   "clave_inegi": "19",
+   "capital": "Monterrey",
+   "distritos_federales": 14,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "OAX": {
+   "nombre": "Oaxaca",
+   "slug": "oaxaca",
+   "clave_inegi": "20",
+   "capital": "Oaxaca de Juárez",
+   "distritos_federales": 10,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "PUE": {
+   "nombre": "Puebla",
+   "slug": "puebla",
+   "clave_inegi": "21",
+   "capital": "Puebla de Zaragoza",
+   "distritos_federales": 16,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "QRO": {
+   "nombre": "Querétaro",
+   "slug": "queretaro",
+   "clave_inegi": "22",
+   "capital": "Santiago de Querétaro",
+   "distritos_federales": 6,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "QROO": {
+   "nombre": "Quintana Roo",
+   "slug": "quintana-roo",
+   "clave_inegi": "23",
+   "capital": "Chetumal",
+   "distritos_federales": 4,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "SLP": {
+   "nombre": "San Luis Potosí",
+   "slug": "san-luis-potosi",
+   "clave_inegi": "24",
+   "capital": "San Luis Potosí",
+   "distritos_federales": 7,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "SIN": {
+   "nombre": "Sinaloa",
+   "slug": "sinaloa",
+   "clave_inegi": "25",
+   "capital": "Culiacán Rosales",
+   "distritos_federales": 7,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "SON": {
+   "nombre": "Sonora",
+   "slug": "sonora",
+   "clave_inegi": "26",
+   "capital": "Hermosillo",
+   "distritos_federales": 7,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "TAB": {
+   "nombre": "Tabasco",
+   "slug": "tabasco",
+   "clave_inegi": "27",
+   "capital": "Villahermosa",
+   "distritos_federales": 6,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "TAMS": {
+   "nombre": "Tamaulipas",
+   "slug": "tamaulipas",
+   "clave_inegi": "28",
+   "capital": "Ciudad Victoria",
+   "distritos_federales": 8,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "TLAX": {
+   "nombre": "Tlaxcala",
+   "slug": "tlaxcala",
+   "clave_inegi": "29",
+   "capital": "Tlaxcala de Xicohténcatl",
+   "distritos_federales": 3,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "VER": {
+   "nombre": "Veracruz",
+   "slug": "veracruz",
+   "clave_inegi": "30",
+   "capital": "Xalapa-Enríquez",
+   "distritos_federales": 19,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": false
+   }
+  },
+  "YUC": {
+   "nombre": "Yucatán",
+   "slug": "yucatan",
+   "clave_inegi": "31",
+   "capital": "Mérida",
+   "distritos_federales": 6,
+   "eleccion_2027": {
+    "gubernatura": false,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  },
+  "ZAC": {
+   "nombre": "Zacatecas",
+   "slug": "zacatecas",
+   "clave_inegi": "32",
+   "capital": "Zacatecas",
+   "distritos_federales": 4,
+   "eleccion_2027": {
+    "gubernatura": true,
+    "congreso_local": true,
+    "ayuntamientos": true
+   }
+  }
+ }
+}

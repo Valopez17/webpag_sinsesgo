@@ -102,7 +102,7 @@ test('Validación: campos obligatorios, formatos y límites -> 422 con detalle p
     [{ ...good(), email: 'a b@c.mx' }, 'email'], [{ ...good(), email: 'a..b@c.mx' }, 'email'], [{ ...good(), email: 'a@b.mx,c@d.mx' }, 'email'],
     [{ ...good(), email: 'a@b.mx\r\nBcc: x@y.com' }, 'email'], [{ ...good(), email: 'x'.repeat(250) + '@a.mx' }, 'email'],
     [{ ...good(), interest: 'Hackear' }, 'interest'], [{ ...good(), interest: '' }, 'interest'],
-    [{ ...good(), scope: 'Marte' }, 'scope'], [{ ...good(), phone: 'abc' }, 'phone'], [{ ...good(), phone: '1'.repeat(31) }, 'phone'],
+    [{ ...good(), scope: 'Marte' }, 'scope'], [{ ...good(), state: 'Atlántida' }, 'state'], [{ ...good(), state: 'ZAC' }, 'state'], [{ ...good(), phone: 'abc' }, 'phone'], [{ ...good(), phone: '1'.repeat(31) }, 'phone'],
     [{ ...good(), message: 'm'.repeat(2001) }, 'message'],
   ];
   for (const [body, field] of bad) {
@@ -116,7 +116,7 @@ test('Validación: campos opcionales vacíos son válidos; tipos no string -> 40
   const { env, sent } = mkEnv();
   const { res } = await call(req({ name: 'Ana', email: 'ana@correo.mx', interest: 'Conteos rápidos', turnstileToken: 't' }), env);
   assert.equal(res.status, 200); assert.ok(sent[0].text.includes('(sin mensaje)'));
-  for (const body of [{ ...good(), name: { a: 1 } }, { ...good(), email: ['a@b.mx'] }, { ...good(), message: 5 }, [], 'texto', null]) {
+  for (const body of [{ ...good(), name: { a: 1 } }, { ...good(), email: ['a@b.mx'] }, { ...good(), message: 5 }, { ...good(), state: ['Zacatecas'] }, [], 'texto', null]) {
     const { res: r } = await call(req(body), mkEnv().env); assert.equal(r.status, 400);
   }
 });
@@ -209,4 +209,16 @@ test('Las respuestas nunca incluyen el secreto ni datos del visitante', async ()
   const { env } = mkEnv({ EMAIL: { send: async () => { throw Object.assign(new Error('x'), { code: 'E_DELIVERY_FAILED' }); } } });
   const res = await worker.fetch(req(good()), env); const t = await res.text();
   assert.ok(!t.includes(SECRET) && !t.includes('ana@correo.mx'));
+});
+
+test('Entidad opcional: se acepta una de las 32 (o «Varias entidades o nacional») y llega en el correo', async () => {
+  for (const state of ['Zacatecas', 'Estado de México', 'Ciudad de México', 'Varias entidades o nacional']) {
+    const { env, sent } = mkEnv();
+    const { res } = await call(req({ ...good(), state }), env);
+    assert.equal(res.status, 200, state);
+    assert.ok(sent[0].text.includes('Entidad: ' + state) || sent[0].text.includes(state), state);
+  }
+  const { env, sent } = mkEnv();
+  await call(req(good()), env);
+  assert.ok(!/Entidad/.test(sent[0].text), 'sin entidad no aparece la fila');
 });

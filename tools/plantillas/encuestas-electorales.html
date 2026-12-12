@@ -163,8 +163,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
  <div class="wrap">
   <span class="kicker" data-r>Por entidad</span>
   <h2 data-split id="mp-t">Encuestas electorales por entidad.</h2>
-  <p class="lede" data-r>Explora las 32 entidades. Cuando una tenga página propia aparecerá resaltada en azul mineral; mientras tanto, cuéntanos qué necesitas y cotiza tu estudio.</p>
-  <div class="tm" data-tilemap data-layout="hex" data-map-id="encuestas-entidades">
+  <p class="lede" data-r>Explora las 32 entidades: qué se elige en 2027, cuántos distritos federales tiene cada una y cómo cotizar tu estudio.</p>
+  <div class="tm" data-tilemap data-layout="hex" data-map-id="encuestas-entidades" data-tm-dir="#directorio">
    <div class="tm-map">{{TILEMAP_SVG}}</div>
    <aside class="tm-side">
     <label class="tm-pickw">Buscar por nombre<select class="tm-pick"></select></label>
@@ -173,16 +173,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      <p class="tm-empty">Pasa el cursor, toca o recorre con las flechas una entidad para ver su información.</p>
      <div class="tm-body">
       <p class="tm-name"></p>
-      <span class="tm-status"></span>
-      <p class="tm-text"></p>
-      <a class="btn primary tm-go" href="#mp-t" hidden><span>Ver encuestas</span> <i>↗</i></a>
-      {{COT_MAPA}}
+      <span class="tm-status" hidden></span>
+      <p class="tm-text" hidden></p>
+      <div class="tm-detail"></div>
+      <p class="tm-svc">Encuestas preelectorales, de entrada y de salida, con levantamiento presencial o telefónico.</p>
+      <div class="tm-ctas">
+       <a class="btn primary tm-go" href="#mp-t" hidden><span>Ver encuestas</span> <i>↗</i></a>
+       {{CTA_MAPA}}
+      </div>
      </div>
     </div>
-    <ul class="tm-legend">{{TILEMAP_LEGEND}}</ul>
+    {{TILEMAP_LEGEND}}
    </aside>
    {{TILEMAP_JSON}}
   </div>
+  {{DIRECTORIO}}
  </div>
 </section>
 
@@ -210,6 +215,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 {{DIALOGS}}
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/servicios.js" defer></script>
-<script>/* El mapa se activa al acercarse a la pantalla: su JS no compite con la carga inicial */(function(){var m=document.querySelector('[data-tilemap]');if(!m)return;var go=function(){var s=document.createElement('script');s.src='/assets/js/tilemap.js';document.body.appendChild(s)};if(!('IntersectionObserver' in window))return go();var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();go()}},{rootMargin:'600px 0px'});io.observe(m)})();</script>
+<script>/* El mapa se activa al acercarse a la pantalla: su JS no compite con la carga inicial */(function(){var m=document.querySelector('[data-tilemap]');if(!m)return;var go=function(){var s=document.createElement('script');s.src='/assets/js/tilemap.js';document.body.appendChild(s)};var h=location.hash.slice(1),t=null;try{t=h&&document.getElementById(decodeURIComponent(h))}catch(e){}if(t&&t.matches('details[data-ficha]')){t.open=true;return go()}if(!('IntersectionObserver' in window))return go();var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();go()}},{rootMargin:'600px 0px'});io.observe(m)})();</script>
 </body>
 </html>

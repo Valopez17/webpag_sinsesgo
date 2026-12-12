@@ -73,8 +73,8 @@ function escribirLeeme_() {
     ['ga4_paginas', 'Vistas y usuarios por ruta', 'fecha + ruta', 'zona de la propiedad GA4', 'usuarios_activos_dia no se suma entre días.'],
     ['ga4_adquisicion', 'Sesiones por canal, fuente, medio, campaña y página de entrada', 'fecha + canal + fuente + medio + campana + pagina_entrada', 'zona de la propiedad GA4', ''],
     ['ga4_geografia', 'Sesiones por país, región y ciudad', 'fecha + pais + region + ciudad', 'zona de la propiedad GA4', ''],
-    ['ga4_conversiones', 'Eventos comerciales (WhatsApp, correo, cotización, solicitud, enlaces de servicio)', 'fecha + evento + ruta + cta_location + form_id + paso + link_url', 'zona de la propiedad GA4', '(no registrada) = falta registrar la dimensión en GA4.'],
-    ['ga4_mapa', 'Interacciones con el mapa por entidad', 'fecha + map_id + interaccion + entidad', 'zona de la propiedad GA4', 'interaccion: first_use, select, open.'],
+    ['ga4_conversiones', 'Eventos comerciales (WhatsApp, correo, cotización, solicitud, enlaces de servicio), con la entidad cuando el CTA o el formulario la indican', 'fecha + evento + ruta + cta_location + form_id + paso + link_url + entidad', 'zona de la propiedad GA4', '(no registrada) = falta registrar la dimensión en GA4.'],
+    ['ga4_mapa', 'Interacciones con el mapa y el directorio por entidad', 'fecha + map_id + interaccion + entidad', 'zona de la propiedad GA4', 'interaccion: first_use, select (mapa o buscador), directory_open (acordeón), anchor (llegada con #entidad), open (página estatal).'],
     ['_registro', 'Bitácora de cada ejecución', '-', 'America/Mexico_City', 'resultado: ok, error, omitido, continúa, completo.']
   ];
   sh.clear();

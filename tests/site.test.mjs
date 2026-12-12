@@ -144,8 +144,10 @@ test('Sin rastreadores ni secretos; configuración del Worker intacta', () => {
   assert.ok(!/TURNSTILE_SECRET_KEY\s*["']?\s*[:=]/.test(w), 'sin secreto en wrangler.jsonc');
   assert.ok(!/(1x0000|0x4AAAAAAA[\w-]{30,}\b.*secret)/i.test(w));
   // El Worker no cambia; en wrangler.jsonc solo se admite la configuración de assets aprobada
-  const diff = execSync('git diff --stat HEAD -- src/worker.js', { cwd: root }).toString().trim();
-  assert.equal(diff, '', 'src/worker.js no debe modificarse');
+  // El Worker solo cambia con pruebas propias (tests/worker.test.mjs); aquí se verifica la lista de entidades
+  const wk = read('src/worker.js');
+  const ent = JSON.parse(read('assets/data/entidades-mx.json')).entidades;
+  for (const e of Object.values(ent)) assert.ok(wk.includes(`'${e.nombre}'`), `Worker acepta ${e.nombre}`);
   assert.match(w, /"run_worker_first":\s*\["\/api\/\*"\]/, 'solo /api/* pasa primero por el Worker');
   assert.match(w, /"not_found_handling":\s*"404-page"/, '404.html con estado 404');
   assert.match(w, /"destination_address":\s*"contacto@sinsesgo.com"/);
@@ -281,4 +283,26 @@ test('GTM: el archivo importable cubre exactamente los eventos del sitio y no du
   assert.equal(tag.parameter.find((p) => p.key === 'measurementIdOverride').value, 'G-SPRL9KR22Z');
   assert.deepEqual([...tag.firingTriggerId].sort(), c.trigger.map((t) => t.triggerId).sort());
   for (const v of c.variable) assert.ok(!/nombre|correo|email|tel|phone|mensaje/i.test(v.parameter.find((p) => p.key === 'name').value), v.name);
+});
+
+test('SEO geográfico: directorio de 32 entidades en el HTML inicial, con anclas, una sola canónica y sin URLs nuevas en el sitemap', () => {
+  const p = read('encuestas-electorales.html');
+  const ent = JSON.parse(read('assets/data/entidades-mx.json')).entidades;
+  const fichas = [...p.matchAll(/<details class="dir-e" id="([a-z-]+)" name="entidades" data-ficha="([A-Z]+)"><summary><h3>([^<]+)<\/h3>/g)];
+  assert.equal(fichas.length, 32);
+  for (const [, id, code, nombre] of fichas) {
+    assert.equal(ent[code].slug, id); assert.equal(ent[code].nombre, nombre);
+    assert.equal((p.match(new RegExp(`id="${id}"`, 'g')) || []).length, 1, `id único ${id}`);
+  }
+  assert.equal((p.match(/<link rel="canonical"/g) || []).length, 1);
+  assert.match(p, /<link rel="canonical" href="https:\/\/sinsesgo\.com\/encuestas-electorales">/);
+  assert.ok(!read('sitemap.xml').includes('#'), 'el sitemap no lleva anclas');
+  assert.equal((p.match(/class="dir-tag">Gubernatura 2027</g) || []).length, 17);
+  assert.match(p, /href="https:\/\/www\.te\.gob\.mx\/media\/files\/calendarioElectoral\/Calendario_Electoral_Local\.pdf"/);
+  // Sin afirmaciones de cobertura, oficinas o experiencia por entidad, y sin textos retirados
+  const dir = p.slice(p.indexOf('id="directorio"'), p.indexOf('</section>', p.indexOf('id="directorio"')));
+  assert.ok(!/oficina|sucursal|presencia en|cobertura en|hemos realizado|experiencia en/i.test(dir));
+  assert.ok(!/Cuando una tenga página propia|Todavía no tenemos una página/.test(p + read('assets/data/mapa-encuestas-electorales.json')));
+  // El formulario permite preseleccionar la entidad; el Worker la valida
+  assert.equal((read('index.html').match(/<option value="[^"]+" data-c="[A-Z]+">/g) || []).length, 32);
 });
