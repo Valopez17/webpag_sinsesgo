@@ -1,0 +1,72 @@
+# Publicaciones · «México, en datos»
+
+Biblioteca de investigaciones originales en `/publicaciones`, enlazada desde el menú principal y el pie. Cada investigación tiene URL propia (`/publicaciones/<slug>`), metadatos SEO, datos estructurados `Article` + `BreadcrumbList`, autor, fechas, fuentes, metodología, gráficas SVG originales, piezas descargables y enlaces a los servicios.
+
+Categorías: **Electoral**, **Mercados** y **Economía y sociedad**. Una categoría sin investigaciones muestra un aviso en la biblioteca; no se crean páginas de categoría vacías ni publicaciones de relleno. Cuando una categoría tenga varias investigaciones se puede crear `/publicaciones/<categoria>` como página propia.
+
+El Observatorio Electoral será un recurso independiente; no forma parte de esta sección.
+
+## Archivos
+
+| Archivo | Qué es |
+| --- | --- |
+| `tools/publicaciones/registro.json` | Biblioteca: categorías y ficha de cada publicación (título, SEO, autor, fechas, estado) |
+| `tools/publicaciones/<slug>/datos.json` | Cifras con la clave de su fuente y lista de fuentes con URL y fecha |
+| `tools/publicaciones/<slug>/figuras.py` | Gráficas calculadas desde los datos (ninguna cifra a mano) |
+| `tools/publicaciones/<slug>/articulo.html` | Texto editorial con marcadores `{{fig-*}}`, `{{CIFRAS}}`, `{{TABLA}}`, `{{SERVICIOS}}`, `{{METODO}}` |
+| `tools/pubkit.py` | Componentes reutilizables: cartograma con hallazgo, círculos proporcionales, unidades (un cuadro por unidad), hemiciclo, votación con umbral, línea de tiempo y envoltura editorial de figura (columna, `is-wide` o banda `is-band` marfil/azul/tinta) |
+| `tools/plantillas/publicacion.html`, `publicaciones.html` | Plantillas de artículo y biblioteca |
+| `tools/render_imagenes.py` + `tools/fonts/` | PNG 1080×1350 para redes y portada 1200×630, con Chrome y las tipografías de la marca (OFL) |
+| `assets/css/publicaciones.css`, `assets/js/publicaciones.js` | Estilos `pub-` y filtro/índice |
+| `assets/publicaciones/<slug>/` | Descargables publicados: SVG, PNG, CSV y portada |
+
+## Flujo de una publicación
+
+1. Crear la carpeta `tools/publicaciones/<slug>/` con `datos.json`, `figuras.py` y `articulo.html`, y su ficha en `registro.json` con `"estado": "borrador"`.
+2. `python3 tools/build_publicaciones.py --vista-previa --imagenes` y revisar en local. **No subir a `main` una construcción con `--vista-previa`**: incluye borradores en la biblioteca y en el inicio.
+3. Validar cada cifra (ver registro de abajo). Las pruebas comprueban que cada fuente citada existe y que los totales concilian.
+4. Para publicar: `"estado": "publicada"`, `"fecha_publicacion": "AAAA-MM-DD"` y `fecha_actualizacion`; añadir las dos líneas de `_redirects` del nuevo slug; `python3 tools/build_publicaciones.py --imagenes`, `python3 tools/build_paginas.py` y `node --test tests/*.mjs`.
+
+Un borrador se genera siempre con `noindex, nofollow`, una marca visible «Borrador · no publicado», sin `datePublished` y fuera del sitemap, la biblioteca y el inicio.
+
+## Sistema visual de las gráficas
+
+- Figura: tarjeta blanca, «Gráfica N» en mineral, título Instrument Serif, subtítulo, gráfica, fuente enlazada y firma «Sin Sesgo · México, en datos».
+- Cada gráfica se dibuja en dos tamaños (escritorio 960 y móvil 400) para conservar el tamaño del texto; el CSS muestra uno.
+- Datos en tinta, grises y mineral. El coral solo marca un umbral o la fecha de corte, una vez por gráfica.
+- Accesibilidad: `role="img"` con título, tabla «Ver los datos» y, en el cartograma, leyenda en HTML.
+
+## Registro de validación · Elecciones México 2027 (corte: 12 de diciembre de 2026)
+
+| Dato | Valor | Fuente principal | Comprobación |
+| --- | --- | --- | --- |
+| Jornada electoral | 6 jun 2027 | INE, comunicado 330; TEPJF, Calendario Electoral Local | Coinciden |
+| Diputaciones federales | 500 = 300 MR + 200 RP | INE, comunicado 327 | INE, comunicado 536 |
+| Gubernaturas | 17 (lista) | INE, Anteproyecto de presupuesto 2027 | TEPJF; `entidades-mx.json` |
+| Congresos locales / entidades con ayuntamientos | 31 / 30 | INE, comunicado 330 | TEPJF por entidad |
+| Cargos locales | 19,609 | INE, comunicado 330 | 17 + 1,098 + 18,057 + 437 = 19,609 |
+| Regidurías / sindicaturas | 14,365 / 1,890 | INE, Yucatán 30 nov 2026 | + 1,802 presidencias = 18,057 (INE) |
+| Presidencias municipales y alcaldías | 1,802 | TEPJF (encabezado) | Cierra la suma de 18,057 |
+| Otras figuras | 437 | INE, comunicado 330 | TEPJF: 138 juntas municipales (Campeche) + 299 presidencias de comunidad (Tlaxcala) |
+| Diputaciones locales por congreso | 31 valores, total 1,098 | TEPJF | Suma = 1,098 del INE (extraído dos veces del PDF) |
+| Distritos federales por entidad | total 300 | INE, distritación 2023 | Ya verificados en `entidades-mx.json` |
+| Casillas previstas | 176,741 | INE, comunicado 370 | Sesión del CG del 3 dic 2026 |
+| Reforma electoral constitucional | 259–234–1, 11 mar 2026 | Diario de los Debates | Varias fuentes; umbral 330 = ⌈2/3 × 494⌉ (calculado) |
+| Elección judicial | 4 jun 2028 | DOF, 2 jun 2026 | Varias fuentes |
+| Plurinominales: mecanismo | 30 nov 2026; límite 23 ago 2027 | INE, comunicado 536 | INE, nota del 1 dic 2026 |
+
+### Cotejo final (12 de diciembre de 2026)
+
+Cada cifra se cotejó contra el documento oficial citado, leído completo mediante lector web (el entorno de construcción no tiene acceso directo a los dominios oficiales):
+
+- **TEPJF, Calendario Electoral Local (actualización del 10 nov 2026):** las 31 cifras de diputaciones locales (MR + RP) se extrajeron tres veces con resultados idénticos y suman 1,098, igual que el INE. Encabezado: 17 gubernaturas, 31 congresos, 1,802 presidencias municipales (incluye las 16 alcaldías de la CDMX). Campeche 138 cargos de juntas municipales + Tlaxcala 299 presidencias de comunidad = 437. Coahuila solo ayuntamientos; Durango y Veracruz solo diputaciones.
+- **INE, comunicados 327, 330, 370, 536, anteproyecto de presupuesto, Yucatán (30 nov) y versión estenográfica del 3 dic:** confirmados en sus páginas.
+- **Distritos por entidad:** coinciden en las 32 entidades con el Acuerdo INE/CG130/2023 y con los totales de las cinco circunscripciones (61, 59, 60, 61, 59).
+- **Votación de la reforma:** Diario de los Debates, sesión No. 24 (259–234–1, «no hay mayoría calificada») y Gaceta Parlamentaria. Un boletín con 269–225 corresponde a la reforma de 2022 y no aplica.
+- **Elección judicial:** decreto publicado en el DOF el 2 jun 2026, transitorio tercero: primer domingo de junio de 2028 (4 de junio), federal y local el mismo día.
+
+Enlaces corregidos en el cotejo: el Diario de los Debates (antes apuntaba a un anexo sin la votación), la distritación (antes, una guía con totales por circunscripción) y el DOF (antes, un .doc ilegible).
+
+Coherencia automatizada (`tests/publicaciones.test.mjs`): cada fuente citada existe en `datos.json`; los totales concilian; el CSV coincide fila por fila con los datos; el texto contiene las cifras de los datos.
+
+Diferencia detectada y no usada: el INE da dos incrementos de casillas frente a 2024 (6,738 en el comunicado 370 y 6,560 según la cifra de 170,181 del anteproyecto). Por eso el texto no da ese incremento.
