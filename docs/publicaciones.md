@@ -136,3 +136,11 @@ Aprobado el 13 de diciembre de 2026 (PR #3). Todas las publicaciones nacen con e
 - Cada figura tiene una caja interna centrada (`.pub-fig-i`) con etiqueta, título, subtítulo, gráfica, notas y pie (fuentes y acciones), todos con el mismo ancho (800–880 px, según la proporción del dibujo y el alto aprobado). La diferencia entre el margen de los párrafos y el margen interno de las figuras es intencional.
 - Altura máxima del dibujo: `--pub-fig-h` (viewport − 366 px; − 412 px por debajo de 1280 px; mínimo 340 px). Cada figura completa debe caber en 1024 × 768, 1280 × 720, 1440 × 900 y 1920 × 1080.
 - Rótulos SVG: 12 px efectivos como mínimo en anotaciones y 14 px en etiquetas principales, en escritorio.
+
+## Fechas de publicación y actualización (datos estructurados)
+
+- `fecha_publicacion` y `fecha_actualizacion` en `tools/publicaciones/registro.json` van en ISO 8601 con hora y zona horaria: `AAAA-MM-DDThh:mm:ss±hh:mm`, en hora del centro de México (`-06:00`). El generador rechaza una publicación «publicada» cuyas fechas no cumplan ese formato, o cuya actualización sea anterior a su publicación.
+- **Hora de publicación:** es la hora real en que la investigación quedó en producción, tomada del historial de despliegue (el check «Workers Builds: sinsesgo» del commit fusionado en `main`). No se inventa ni se redondea. Su origen se anota en `fecha_publicacion_fuente`, que el generador exige.
+- **Coherencia:** la misma cadena se usa en JSON-LD (`datePublished`, `dateModified`), en Open Graph (`article:published_time`, `article:modified_time`) y en el `<time datetime>` de la fecha visible, que muestra solo el día («12 de diciembre de 2026»). El `lastmod` del sitemap usa el día de `fecha_actualizacion`.
+- **Cuándo cambia `fecha_actualizacion`:** solo cuando cambian el contenido o los datos de la investigación (cifras, texto, fuentes). Las correcciones técnicas, de presentación o de diseño no la mueven. Al actualizar, se usa la hora del despliegue que publica el cambio.
+- **Elecciones México 2027:** se publicó el 2026-12-12T16:12:51-06:00. Es la hora en que terminó el despliegue a producción del PR #2 (merge `0dbd1a5`): 22:12:51 UTC. No ha tenido actualizaciones de contenido.

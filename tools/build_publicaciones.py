@@ -21,6 +21,7 @@ Salidas
 Un borrador siempre se genera con noindex, una marca visible de «Borrador» y fuera del sitemap.
 Después de este script, ejecutar tools/build_paginas.py si cambió la cabecera o el pie de index.html.
 """
+import datetime
 import csv, importlib.util, io, json, os, re, sys
 from datetime import date
 
@@ -40,7 +41,7 @@ MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto
 
 
 def fecha_larga(iso):
-    y, m, d = map(int, iso.split('-'))
+    y, m, d = map(int, iso[:10].split('-'))  # acepta fecha (AAAA-MM-DD) o fecha y hora ISO 8601
     return '%d de %s de %d' % (d, MESES[m - 1], y)
 
 
@@ -48,7 +49,25 @@ def publicada(p):
     return p['estado'] == 'publicada' and p.get('fecha_publicacion')
 
 
+ISO_FECHA_HORA = re.compile(r'\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})')
+
+
+def fecha_hora(p, campo):
+    """Fechas de publicación y actualización: ISO 8601 con hora y zona horaria (AAAA-MM-DDThh:mm:ss±hh:mm),
+    como piden los resultados enriquecidos de Google para datePublished y dateModified. La hora de publicación
+    es la real del despliegue a producción (fecha_publicacion_fuente); nunca se inventa ni se redondea."""
+    v = p.get(campo)
+    assert v and ISO_FECHA_HORA.fullmatch(v), '%s debe ser ISO 8601 con hora y zona horaria (p. ej., 2026-12-12T16:12:51-06:00): %s' % (campo, p['slug'])
+    return datetime.datetime.fromisoformat(v.replace('Z', '+00:00'))
+
+
 for p in REG['publicaciones']:
+    if p['estado'] == 'publicada':
+        pub, act = fecha_hora(p, 'fecha_publicacion'), fecha_hora(p, 'fecha_actualizacion')
+        assert act >= pub, 'fecha_actualizacion anterior a la publicación: ' + p['slug']
+        assert p.get('fecha_publicacion_fuente'), 'indicar de dónde sale la hora de publicación (fecha_publicacion_fuente): ' + p['slug']
+    elif p.get('fecha_actualizacion') and 'T' in p['fecha_actualizacion']:
+        fecha_hora(p, 'fecha_actualizacion')
     assert p['categoria'] in CATS, 'categoría desconocida: ' + p['categoria']
     assert re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', p['slug']), 'slug no válido: ' + p['slug']
     assert p['estado'] in ('borrador', 'publicada'), p['estado']
@@ -312,7 +331,7 @@ for p in REG['publicaciones']:
     open(os.path.join(root, 'publicaciones', slug + '.html'), 'w', encoding='utf-8').write(page)
     print('publicaciones/%s.html' % slug, len(page), 'publicada' if publicada(p) else 'BORRADOR (noindex)')
     if publicada(p):
-        sitemap_pubs.append(('/publicaciones/' + slug, p['fecha_actualizacion']))
+        sitemap_pubs.append(('/publicaciones/' + slug, p['fecha_actualizacion'][:10]))
     p['_sociales'] = sociales
     p['_hero'] = figs.get('HERO_BIBLIOTECA', figs['HERO'])
     p['_cifras'] = C

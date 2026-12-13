@@ -189,7 +189,7 @@ MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', '
 
 
 def fecha_corta(iso):
-    y, m, d = map(int, iso.split('-'))
+    y, m, d = map(int, iso[:10].split('-'))  # fecha o fecha y hora ISO 8601
     return '%d %s %d' % (d, MESES[m - 1], y)
 
 

@@ -75,6 +75,16 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     assert.ok(exists(art.image.url.replace('https://sinsesgo.com/', '')), 'falta la imagen social');
     if (publicada(p)) {
       assert.equal(art.datePublished, p.fecha_publicacion);
+      // fechas ISO 8601 con hora y zona horaria, iguales en JSON-LD, Open Graph y la fecha visible
+      const isoFH = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(Z|[+-]\d{2}:\d{2})$/;
+      assert.match(art.datePublished, isoFH);
+      assert.match(art.dateModified, isoFH);
+      assert.equal(art.dateModified, p.fecha_actualizacion);
+      assert.ok(new Date(art.dateModified) >= new Date(art.datePublished));
+      assert.match(html, new RegExp(`<meta property="article:published_time" content="${p.fecha_publicacion}">`));
+      assert.match(html, new RegExp(`<meta property="article:modified_time" content="${p.fecha_actualizacion}">`));
+      assert.match(html, new RegExp(`Publicado el <time datetime="${p.fecha_publicacion}">`));
+      assert.ok(p.fecha_publicacion_fuente, 'origen de la hora de publicación');
       if (reg.reutilizacion && reg.reutilizacion.estado !== 'aprobada') assert.doesNotMatch(html, /id="reutilizacion"/, 'condiciones de reutilización sin aprobar');
       assert.doesNotMatch(html, /<meta name="robots"/);
       assert.doesNotMatch(html, /pub-draft/);
@@ -189,8 +199,10 @@ test('Ajustes finales: precisión editorial, tabla desplegable y consistencia CS
   const html = read('publicaciones/elecciones-mexico-2027.html');
   // la fecha original de publicación no cambia con los ajustes de presentación
   const pe = reg.publicaciones.find((q) => q.slug === 'elecciones-mexico-2027');
-  assert.equal(pe.fecha_publicacion, '2026-12-12');
-  assert.match(html, /Publicado el <time datetime="2026-12-12">12 de diciembre de 2026<\/time>/);
+  // hora real del despliegue a producción del PR #2 (22:12:51 UTC), en hora del centro de México
+  assert.equal(pe.fecha_publicacion, '2026-12-12T16:12:51-06:00');
+  assert.equal(pe.fecha_actualizacion, pe.fecha_publicacion, 'sin actualizaciones de contenido: no se mueve dateModified');
+  assert.match(html, /Publicado el <time datetime="2026-12-12T16:12:51-06:00">12 de diciembre de 2026<\/time>/);
   // 73.3 % se refiere solo a cargos locales
   assert.match(html, /de los cargos locales/);
   assert.match(html, /no incluye las 500 diputaciones federales/);
