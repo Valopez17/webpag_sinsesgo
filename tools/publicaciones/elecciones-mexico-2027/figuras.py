@@ -9,22 +9,25 @@ def construir(ctx):
     D, ENT, GEO, base = ctx['datos'], ctx['entidades'], ctx['geo'], ctx['assets_url']
     C = D['cifras']
     fuente = {f['id']: f for f in D['fuentes']}
-    fs = lambda *ids: '; '.join('<a href="%s" rel="noopener" target="_blank">%s</a>' % (esc(fuente[i]['url']), esc(corta(fuente[i]))) for i in ids)
+    REF = referencias(D['fuentes'])
+    fs = lambda *ids: [(REF[i], '#fuente-' + i) for i in ids]
     inst = lambda *ids: ' y '.join(dict.fromkeys(fuente[i]['institucion'] for i in ids))
     figs, sociales, n = {}, [], [0]
     E = ENT['entidades']
 
-    def add(fid, titulo, subtitulo, svgs, ids, tabla, clase='', nota=None, social=None):
-        """svgs: función (modo, uid) -> svg. social: dict(titulo, sub, fondo) para la pieza de 1080×1350."""
+    def add(fid, titulo, subtitulo, svgs, ids, tabla, clase='', nota=None, social=None, descarga=False):
+        """svgs: función (modo, uid) -> svg. social: dict(titulo, sub, fondo) para la pieza de 1080×1350.
+        descarga: la gráfica tiene una variante propia para el SVG descargable (p. ej., con la leyenda que en la página va en HTML)."""
         n[0] += 1
         dls = [('Gráfica (SVG)', base + fid + '.svg')]
         if social:
             dls.insert(0, ('Imagen para redes (PNG)', base + fid + '-redes.png'))
         sw, sm = svgs('ancho', fid + '-a'), svgs('movil', fid + '-m')
         figs[fid] = figura(fid, n[0], titulo, subtitulo, sw, sm, fs(*ids), tabla, dls, nota, clase)
+        refs_txt = ', '.join(REF[i] for i in ids)
         sociales.append({'id': fid, 'n': n[0], 'titulo': titulo, 'subtitulo': subtitulo, 'svg': sm, 'svg_ancho': sw,
-                         'svg_social': svgs('social', fid + '-s') if social else None, 'fuente': inst(*ids),
-                         'fuente_larga': plano(fs(*ids)), 'social': social})
+                         'svg_social': svgs('social', fid + '-s') if social else None, 'svg_descarga': svgs('descarga', fid + '-d') if descarga else sw, 'fuente': inst(*ids),
+                         'fuente_larga': refs_txt, 'social': social})
 
     # ------------------------------------------------ categorías por entidad
     cat, cuenta = {}, {}
@@ -45,19 +48,27 @@ def construir(ctx):
     est_osc = {'gub': (BLUE, INK), 'cong-ayto': (INK_2, '#8D99A5'), 'solo-congreso': (INK_2, '#8D99A5'), 'solo-ayuntamientos': (INK_2, '#8D99A5')}
     lab_h = 'Cartograma de México con las %d entidades que eligen gubernatura en 2027 resaltadas; suman %d de los 300 distritos federales.' % (cuenta['gub'], gub_dist)
     figs['HERO'] = ('<div class="v-w">%s</div><div class="v-m">%s</div>' % (
+        cartograma2(GEO, cat, est_osc, None, 'ancho', lab_h, 'hero-a', hallazgo=hall, oscuro=True, variante='encabezado'),
+        cartograma2(GEO, cat, est_osc, None, 'movil', lab_h, 'hero-m', oscuro=True, variante='miniatura')))
+    # biblioteca e inicio: la visualización destacada se conserva como estaba aprobada
+    figs['HERO_BIBLIOTECA'] = ('<div class="v-w">%s</div><div class="v-m">%s</div>' % (
         cartograma2(GEO, cat, est_osc, None, 'ancho', lab_h, 'hero-a', hallazgo=hall, oscuro=True),
-        cartograma2(GEO, cat, est_osc, None, 'movil', lab_h, 'hero-m', hallazgo=hall, oscuro=True)))
+        cartograma2(GEO, cat, est_osc, None, 'movil', lab_h, 'hero-m', hallazgo=hall, oscuro=True, variante='aprobada')))
+    # portada 1200×630: la composición aprobada (rótulos y anotación a su escala original)
+    figs['HERO_PORTADA'] = cartograma2(GEO, cat, est_osc, None, 'ancho', lab_h, 'hero-p', hallazgo=hall, oscuro=True)
     figs['HERO_SOCIAL'] = cartograma2(GEO, cat, est_osc, None, 'social', lab_h, 'hero-s', hallazgo=hall, oscuro=True)
 
     # 1 · Cartograma
     lab = 'Cartograma de las 32 entidades según lo que eligen el 6 de junio de 2027: %d gubernatura, congreso y ayuntamientos; %d congreso y ayuntamientos; %d solo congreso; %d solo ayuntamientos.' % (
         cuenta['gub'], cuenta['cong-ayto'], cuenta['solo-congreso'], cuenta['solo-ayuntamientos'])
     orden = sorted(E.items(), key=lambda kv: llave(kv[1]['nombre']))
+    # leyenda en HTML (escala con el texto de la página); en móvil y redes va dentro del SVG
+    ley = '<ul class="pub-key">' + ''.join('<li><i class="k-%s"></i>%s <b>%d</b></li>' % (k, nombres[k], cuenta[k]) for k in ['gub', 'cong-ayto', 'solo-congreso', 'solo-ayuntamientos']) + '</ul>'
     add('fig-cartograma', '17 entidades eligen gubernatura; las 32 votan',
         'Cargos locales en juego el 6 de junio de 2027, por entidad. Todas eligen además diputaciones federales.',
-        lambda m, u: cartograma2(GEO, cat, est, nombres, m, lab, u, hallazgo=hall),
+        lambda m, u: cartograma2(GEO, cat, est, None if m == 'ancho' else nombres, 'ancho' if m == 'descarga' else m, lab, u, hallazgo=hall),
         ['tepjf-cal', 'ine-330'], [['Entidad', 'Qué elige']] + [[e['nombre'], nombres[cat[c]]] for c, e in orden],
-        clase='is-band is-marfil',
+        clase='is-marco', nota=ley, descarga=True,
         social={'titulo': 'En 2027, 17 entidades eligen gubernatura', 'sub': 'Las 32 votan el 6 de junio. Estas 17 entidades suman %d de los 300 distritos federales.' % gub_dist, 'fondo': MARFIL})
 
     # 2 · Círculos proporcionales
@@ -74,8 +85,8 @@ def construir(ctx):
         'Los %s cargos locales de 2027 (INE, corte al 16 de noviembre de 2026); no incluye las 500 diputaciones federales. El área de cada círculo es proporcional al número de cargos.' % num(tot),
         lambda m, u: circulos(partes, m, lab, u), ['ine-informe2'],
         [['Cargo', 'Número', '% del total']] + [[p['etiqueta'], num(p['valor']), '%.2f %%' % (p['valor'] * 100 / tot)] for p in partes] + [['Total', num(tot), '100 %']],
-        clase='is-wide',
-        nota='Auxiliares: 138 integrantes de juntas municipales en Campeche y 299 presidencias de comunidad en Tlaxcala. En julio de 2026 el INE había informado 19,609 cargos locales; la cifra vigente del INE, con corte al 16 de noviembre, es %s.' % num(tot),
+        clase='is-marco',
+        nota='Auxiliares: juntas municipales de Campeche (138) y presidencias de comunidad de Tlaxcala (299). En julio, el INE informaba 19,609 cargos.',
         social={'titulo': 'Tres de cada cuatro cargos locales que se votan en 2027 son regidurías', 'sub': 'Los %s cargos locales (sin contar las 500 diputaciones federales). El área de cada círculo es proporcional al número de cargos.' % num(tot), 'fondo': MARFIL})
 
     # 3 · Unidades: un cuadro por distrito
@@ -87,27 +98,45 @@ def construir(ctx):
     lab = 'Trescientos cuadros, uno por distrito federal: Estado de México %d, Ciudad de México %d, Jalisco %d y Veracruz %d suman %d; las otras 28 entidades, %d.' % (
         top[0][1], top[1][1], top[2][1], top[3][1], stop, 300 - stop)
     anot = ('%d' % stop, ['de los 300 distritos', 'están en cuatro entidades', '(%s %%)' % r(stop * 100 / 300)])
+    # 40 frente a 38: el Estado de México contra las 11 entidades con menos distritos. La 11.ª está empatada
+    # (Querétaro, Tabasco y Yucatán tienen 6 cada una): la suma es 38 con cualquiera de ellas.
+    asc = sorted(((e['distritos_federales'], e['abbr'] if 'abbr' in e else e['nombre'], c) for c, e in E.items()), key=lambda t: (t[0], llave(t[1])))
+    ab = {g['code']: g['abbr'] for g in GEO['entidades']}
+    peq = [(ab[c], v) for v, _, c in asc[:10]]
+    sexta = [c for v, _, c in asc if v == asc[10][0]]
+    suma11 = sum(v for _, v in peq) + asc[10][0]
+    mex = E['MEX']['distritos_federales']
+    assert mex > suma11 and suma11 + asc[11][0] > mex
+    nombres_empate = ', '.join(E[c]['nombre'] for c in sexta[:-1]) + ' o ' + E[sexta[-1]]['nombre']
+    comp = {'n': suma11,
+            'lineas': ['%d: las 11 entidades con menos distritos juntas*' % suma11, 'menos que los %d del Estado de México' % mex],
+            'nota': ['* Contorno: las 11 entidades con menos distritos. La undécima puede ser %s' % nombres_empate,
+                     '(%d distritos cada una); la suma es %d con cualquiera.' % (asc[10][0], suma11)],
+            'lineas_m': ['%d: las 11 entidades con menos' % suma11, 'distritos juntas*', 'menos que los %d del Estado de México' % mex],
+            'nota_corta': ['* Contorno. La 11.ª puede ser %s' % ', '.join(E[c]['nombre'] for c in sexta[:-1]),
+                           'o %s: %d distritos cada una.' % (E[sexta[-1]]['nombre'], asc[10][0])]}
     # Dos universos distintos suman 101 distritos: se comprueba que no se traslapan y se aclara en la nota
     top_codes = [c for c, e in E.items() if e['nombre'] in [t[0] for t in top]]
     assert not any(cat[c] == 'gub' for c in top_codes)
-    nota_101 = ('No confundir con la gráfica 1: las %d entidades que eligen gubernatura también suman %d distritos, '
-                'pero son otro grupo. Ninguna de estas cuatro entidades elige gubernatura en 2027.') % (cuenta['gub'], gub_dist) if gub_dist == stop else None
+    nota_101 = ('No confundir con la gráfica 1: las %d entidades con gubernatura también suman %d distritos, pero ninguna de estas cuatro elige gubernatura.') % (cuenta['gub'], gub_dist) if gub_dist == stop else None
     add('fig-distritos', 'Cuatro entidades concentran un tercio de los distritos federales',
-        'Distritos electorales federales (300). Cada cuadro es un distrito, donde se elige una diputación de mayoría relativa.',
-        lambda m, u: unidades(top, resto, m, lab, u, fondo_resto='#FFFFFF', anotacion=anot), ['ine-distritacion'],
+        'Cada cuadro es uno de los 300 distritos federales, donde se elige una diputación de mayoría relativa.',
+        # sobre marfil, el resto va en azul claro para conservar el contraste que tenía sobre la banda azul;
+        # la pieza para redes conserva su fondo azul y sus cuadros blancos
+        lambda m, u: unidades(top, resto, m, lab, u, fondo_resto='#FFFFFF' if m == 'social' else BLUE, anotacion=anot, comparacion=None if m == 'social' else comp), ['ine-distritacion'],
         [['Entidad', 'Distritos federales']] + [[a, str(b)] for a, b in filas] + [['Total', '300']],
-        clase='is-band is-azul', nota=nota_101,
+        clase='is-marco', nota=nota_101,
         social={'titulo': '101 de los 300 distritos federales están en cuatro entidades', 'sub': 'Estado de México, Ciudad de México, Jalisco y Veracruz. Ninguna elige gubernatura en 2027. Cada cuadro es un distrito federal.', 'fondo': BLUE})
 
     # 4 · Hemiciclo
     df = C['diputaciones_federales']
     grupos = [('Mayoría relativa|Una por distrito', df['mr'], INK), ('Representación proporcional|Por listas de partido', df['rp'], MINERAL)]
     lab = 'Hemiciclo de 500 escaños: %d de mayoría relativa y %d de representación proporcional.' % (df['mr'], df['rp'])
-    add('fig-camara', 'La Cámara que se elige: 500 escaños, como en 2024',
-        'Integración de la Cámara de Diputados que se renovará completa el 6 de junio de 2027.',
+    add('fig-camara', '300 diputaciones de mayoría y 200 de representación proporcional',
+        'La Cámara de Diputados se renueva completa el 6 de junio de 2027. Cada punto es un escaño.',
         lambda m, u: hemiciclo(grupos, m, lab, u, centro=(str(df['valor']), 'diputaciones')), ['ine-327', 'ine-536'],
         [['Principio', 'Diputaciones'], ['Mayoría relativa', str(df['mr'])], ['Representación proporcional', str(df['rp'])], ['Total', str(df['valor'])]],
-        clase='is-wide is-center',
+        clase='is-marco is-center',
         social={'titulo': 'En 2027 se renuevan los 500 escaños de la Cámara de Diputados', 'sub': '300 se ganan en distritos y 200 se asignan por listas de partido, con las mismas reglas que en 2024.', 'fondo': MARFIL})
 
     # 5 · Votación de la reforma (sobre tinta)
@@ -133,10 +162,15 @@ def construir(ctx):
           (C['eleccion_judicial']['fecha_nueva'], 'Elección judicial', 'Federal y locales, el mismo día', True)]
     lab = 'Línea de tiempo del proceso electoral 2026-2027, del 11 de marzo de 2026 al 4 de junio de 2028.'
     add('fig-calendario', 'De la reforma rechazada a la elección judicial',
-        'Decisiones ya tomadas y fechas previstas, con corte al %s.' % fecha_larga(D['corte']),
+        'Decisiones ya tomadas y fechas previstas, según fuentes consultadas al %s.' % fecha_larga(D['corte']),
         lambda m, u: calendario(ev, D['corte'], ANCHO if m == 'ancho' else (MOVIL if m == 'movil' else 540), lab, u),
         ['dip-debates-2026-03-11', 'dof-2026-06-02', 'ine-327', 'ine-536', 'ine-cg-2026-12-01'],
-        [['Fecha', 'Hecho']] + [[fecha_corta(a), b + '. ' + c] for a, b, c, _ in ev], clase='is-wide')
+        [['Fecha', 'Hecho']] + [[fecha_corta(a), b + '. ' + c] for a, b, c, _ in ev], clase='is-marco')
+    reg = C['cargos_locales']['desglose'][0]['valor']
+    figs['HALLAZGOS'] = hallazgos([
+        ('%d de 32' % cuenta['gub'], 'entidades eligen gubernatura el 6 de junio; las 32 eligen diputaciones federales y casi todas, cargos municipales.', 'fig-cartograma', 'Gráfica 1'),
+        ('%s %%' % ('%.1f' % (reg * 100 / tot)), 'de los %s cargos locales son regidurías de ayuntamiento; las gubernaturas son menos del 0.1 %%.' % num(tot), 'fig-cargos', 'Gráfica 2'),
+        ('%d de 300' % stop, 'distritos federales están en cuatro entidades: Estado de México, Ciudad de México, Jalisco y Veracruz.', 'fig-distritos', 'Gráfica 3')])
     return figs, sociales
 
 

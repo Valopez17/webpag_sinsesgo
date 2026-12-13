@@ -2,7 +2,7 @@
 {{GTM_NS}}
 {{HEADER}}
 
-<main id="inicio">
+<main id="inicio" class="pub-lectura">
 <article>
 <div class="pub-hero">
  <div class="pub-x">
@@ -19,13 +19,20 @@
   {{CIFRAS}}
  </div>
 </div>
-<nav class="pub-idx" aria-label="En esta investigación"><ol class="pub-x"><li>En esta investigación</li>{{TOC}}</ol></nav>
+<!-- Índice: desplegable compacto en laptops estrechas y móvil; lateral fijo desde 1280 px -->
+<nav class="pub-idx-m" aria-label="En esta investigación">
+ <details><summary><span>En esta investigación</span><b data-idx-actual></b></summary><ol>{{TOC}}</ol></details>
+</nav>
 <div class="pub-art">
+ <nav class="pub-idx-l" aria-label="Índice de la investigación"><p>En esta investigación</p><ol>{{TOC}}</ol></nav>
  <div class="pub-body">
 {{BODY}}
  </div>
 </div>
 </article>
+<!-- Fuera del artículo: el índice lateral termina con el contenido editorial -->
+{{SERVICIOS}}
+{{CONTINUIDAD}}
 </main>
 
 {{MBAR}}
@@ -33,6 +40,7 @@
 {{FOOTER}}
 
 {{DIALOGS}}
+<dialog class="pub-zoom" aria-labelledby="pub-zoom-t"><div class="pub-zoom-h"><p id="pub-zoom-t"></p><div class="pub-zoom-b"><button type="button" class="pub-t" data-zoom-escala aria-pressed="false">Acercar</button><button type="button" class="pub-t" data-zoom-cerrar>Cerrar <span aria-hidden="true">×</span></button></div></div><div class="pub-zoom-c"><p class="pub-zoom-s"></p><div class="pub-zoom-v"></div><div class="pub-zoom-x"></div></div></dialog>
 <script src="/assets/js/main.js"></script>
 <script src="/assets/js/publicaciones.js" defer></script>
 </body>

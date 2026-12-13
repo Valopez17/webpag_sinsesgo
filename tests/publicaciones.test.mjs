@@ -75,6 +75,7 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     assert.ok(exists(art.image.url.replace('https://sinsesgo.com/', '')), 'falta la imagen social');
     if (publicada(p)) {
       assert.equal(art.datePublished, p.fecha_publicacion);
+      if (reg.reutilizacion && reg.reutilizacion.estado !== 'aprobada') assert.doesNotMatch(html, /id="reutilizacion"/, 'condiciones de reutilización sin aprobar');
       assert.doesNotMatch(html, /<meta name="robots"/);
       assert.doesNotMatch(html, /pub-draft/);
     } else {
@@ -82,6 +83,36 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
       assert.ok(!art.datePublished);
     }
     assert.match(html, /<section class="pub-method"[\s\S]*<h2 id="metodo">Metodología y fuentes<\/h2>/);
+    // fuentes con fechas de publicación y consulta; índice lateral y desplegable; resumen inicial
+    // estándar editorial: lectura sobre marfil, gráficas claras con marco y la oscura con banda; negritas selectivas
+    assert.match(html, /<main id="inicio" class="pub-lectura">/);
+    const clases = [...html.matchAll(/<figure class="pub-fig ([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(clases.length > 0 && clases.every((c) => /\bis-marco\b/.test(c) || /\bis-band is-tinta\b/.test(c)), 'figuras: is-marco o is-band is-tinta');
+    assert.doesNotMatch(html, /\bis-(azul|marfil|wide)\b/);
+    const cuerpo = html.slice(html.indexOf('<div class="pub-body">'), html.indexOf('</article>'));
+    const negritas = (cuerpo.match(/<strong>/g) || []).length;
+    assert.ok(negritas >= 1 && negritas <= 8, 'negritas selectivas: ' + negritas);
+    // fechas distinguidas: publicación de la fuente, corte de la fuente (si lo tiene) y consulta de Sin Sesgo
+    assert.match(html, /<span class="pub-src-d"><span>Publicación: [^<]+<\/span>(<span class="is-corte">Corte de la fuente: [^<]+<\/span>)?<span>Consulta de Sin Sesgo: [^<]+<\/span><\/span>/);
+    assert.match(html, /<span class="is-corte">Corte de la fuente: /);
+    assert.doesNotMatch(html, /Corte de datos|corte de datos/, '«corte» se reserva para las fuentes');
+    // bloque comercial después de todo el contenido editorial, fuera del artículo y del índice lateral
+    const iArt = html.indexOf('</article>'), iSvc = html.indexOf('<section class="pub-svc"'), iMet = html.indexOf('<section class="pub-method"');
+    assert.ok(iMet > 0 && iMet < iArt && iArt < iSvc, 'servicios tras metodología y fuera del artículo');
+    assert.equal((html.match(/data-loc="pub-servicios"/g) || []).length, 4, 'cuatro enlaces de servicios');
+    assert.match(html.slice(iSvc), /^<section class="pub-svc"[^>]*><div class="wrap pub-svc-g">[\s\S]*?data-modal data-ev="cotiza"[\s\S]*?data-ev="whatsapp"/);
+    // continuidad editorial: sin contenido ficticio
+    const otras = reg.publicaciones.filter((q) => q.slug !== p.slug && publicada(q));
+    const next = html.slice(html.indexOf('<section class="pub-next"'), html.indexOf('</section>', html.indexOf('<section class="pub-next"')));
+    assert.match(next, /href="\/publicaciones"/);
+    assert.equal((next.match(/class="pub-card"/g) || []).length, Math.min(otras.length, 3));
+    // pie institucional idéntico al de la página principal (salvo rutas absolutas y la etiqueta de WhatsApp)
+    const pie = (h) => h.slice(h.indexOf('<footer'), h.indexOf('</footer>')).replace(/href="\/(#)/g, 'href="$1').replace(/href="\/"/g, 'href="#inicio"').replace(/src="\//g, 'src="').replace(/%5B[A-Z-]+%5D/g, '');
+    assert.equal(pie(html), pie(read('index.html')), 'pie distinto al de la página principal');
+    assert.match(html, /<nav class="pub-idx-l"/);
+    assert.match(html, /<nav class="pub-idx-m"[\s\S]*?<details><summary>/);
+    assert.equal((html.match(/<li><b class="pub-hall-n">/g) || []).length, 3, 'tres hallazgos iniciales');
+    assert.match(html, /<dialog class="pub-zoom"/);
     assert.match(html, /<div class="pub-hero">[\s\S]*?<h1>[\s\S]*?<figure class="pub-hero-v">[\s\S]*?<svg class="pub-svg"[^>]*role="img"/, 'visualización protagonista junto al encabezado');
     assert.match(html, /<a href="\/encuestas-electorales"/, 'enlace pertinente a servicios');
     assert.match(html, /data-modal data-ev="cotiza"/);
@@ -91,12 +122,20 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     for (const id of figs) {
       const fig = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</figure>', html.indexOf(`id="${id}"`)));
       assert.equal((fig.match(/<svg class="pub-svg"[^>]*role="img"/g) || []).length, 2, id);
-      assert.match(fig, /<details class="pub-data"><summary>Ver los datos<\/summary>/);
+      // datos tabulares ocultos tras el botón «Datos», con su tabla
+      assert.match(fig, new RegExp(`data-accion="datos"[^>]*aria-controls="${id}-datos"`), id);
+      assert.match(fig, new RegExp(`<div class="pub-data" id="${id}-datos">[\\s\\S]*?<table`), id);
       for (const [, href] of fig.matchAll(/<a href="(\/assets\/publicaciones\/[^"]+)" download/g)) assert.ok(exists(href.slice(1)), href);
-      // ancla directa, copiar enlace y citar
-      assert.match(fig, new RegExp(`<a class="pub-anc" href="#${id}">`), id);
+      // barra compacta: ancla, ampliar, descargar, enlace y cita
+      assert.match(fig, new RegExp(`<a class="pub-fig-n" href="#${id}">Gráfica \\d+</a>`), id);
+      assert.match(fig, /data-accion="ampliar"/, id);
+      assert.match(fig, /<details class="pub-t-dl">/, id);
       assert.match(fig, new RegExp(`data-copiar="enlace" data-fig="${id}"`), id);
       assert.match(fig, new RegExp(`data-copiar="cita" data-fig="${id}" data-cita="Gráfica \\d+\\. `), id);
+      // referencias abreviadas enlazadas a la fuente completa
+      const refs = [...fig.matchAll(/href="#fuente-([^"]+)"/g)].map((m) => m[1]);
+      assert.ok(refs.length >= 1, 'sin referencias: ' + id);
+      for (const r of refs) assert.match(html, new RegExp(`<li id="fuente-${r}">`), r);
     }
     for (const [, href] of html.matchAll(/href="(\/assets\/publicaciones\/[^"]+)"/g)) assert.ok(exists(href.slice(1)), href);
   }
@@ -141,13 +180,17 @@ test('Elecciones México 2027: las cifras concilian con sus fuentes', () => {
   // Las cifras del texto coinciden con los datos
   const html = read('publicaciones/elecciones-mexico-2027.html');
   for (const s of ['19,288', '176,741', '14,148', '1,786', '1,802', '1,098', '17,736', '73.4%']) assert.ok(html.includes(s), s);
-  assert.doesNotMatch(html.replace(/había informado 19,609|\(19,609 cargos locales/g, ''), /19,609|14,365|1,890|18,057|73\.3%/, 'cifras de julio fuera del contexto histórico');
+  assert.doesNotMatch(html.replace(/informaba 19,609|había informado 19,609|\(19,609 cargos locales/g, ''), /19,609|14,365|1,890|18,057|73\.3%/, 'cifras de julio fuera del contexto histórico');
   const gubDist = E.filter((e) => e.eleccion_2027.gubernatura).reduce((a, e) => a + e.distritos_federales, 0);
-  assert.match(html, new RegExp(`Juntas suman ${gubDist} de los 300 distritos`));
+  assert.match(html, new RegExp(`entidades suman ${gubDist}`));
 });
 
 test('Ajustes finales: precisión editorial, tabla desplegable y consistencia CSV ↔ datos ↔ texto', () => {
   const html = read('publicaciones/elecciones-mexico-2027.html');
+  // la fecha original de publicación no cambia con los ajustes de presentación
+  const pe = reg.publicaciones.find((q) => q.slug === 'elecciones-mexico-2027');
+  assert.equal(pe.fecha_publicacion, '2026-12-12');
+  assert.match(html, /Publicado el <time datetime="2026-12-12">12 de diciembre de 2026<\/time>/);
   // 73.3 % se refiere solo a cargos locales
   assert.match(html, /de los cargos locales/);
   assert.match(html, /no incluye las 500 diputaciones federales/);
@@ -156,8 +199,10 @@ test('Ajustes finales: precisión editorial, tabla desplegable y consistencia CS
   assert.match(html, /Cuatro entidades concentran un tercio de los distritos federales/);
   // dos universos de 101 distritos, distinguidos
   assert.match(html, /No confundir con la gráfica 1/);
-  // tabla de 32 entidades desplegable
-  assert.match(html, /<details class="pub-tbl-d" open><summary>Tabla de las 32 entidades/);
+  // tabla de 32 entidades plegada, con búsqueda y orden
+  assert.match(html, /<details class="pub-tbl-d" id="tabla-entidades"><summary>Ver la tabla de las 32 entidades/);
+  assert.match(html, /<input[^>]+id="tbl-q"[^>]+data-tbl-q/);
+  assert.equal((html.match(/<button type="button" class="pub-sort"/g) || []).length, 5);
   // CSV coherente con los datos
   const csv = read('assets/publicaciones/elecciones-mexico-2027/elecciones-2027-por-entidad.csv').replace(/^\ufeff/, '').trim().split(/\r?\n/).map((l) => l.split(','));
   const d = JSON.parse(read('tools/publicaciones/elecciones-mexico-2027/datos.json'));
@@ -179,3 +224,18 @@ test('Ajustes finales: precisión editorial, tabla desplegable y consistencia CS
   assert.doesNotMatch(JSON.stringify(d.fuentes), /260311-4\.pdf|_02jun26\.doc"/);
 });
 
+
+test('Estándar editorial: tipografías y estilos de la plantilla, sin selectores experimentales', () => {
+  const css = read('assets/css/publicaciones.css');
+  for (const w of ['400-normal', '400-italic', '600-normal', '600-italic']) {
+    assert.ok(exists(`assets/fonts/source-serif-4/source-serif-4-latin-${w}.woff2`), w);
+    assert.match(css, new RegExp(`url\\(/assets/fonts/source-serif-4/source-serif-4-latin-${w}\\.woff2\\)`));
+  }
+  assert.ok(exists('assets/fonts/source-serif-4/OFL.txt'));
+  assert.match(css, /\.pub-lectura\{--lectura:'Source Serif 4'/);
+  assert.match(css, /\.pub-body>p,\.pub-body>ul,\.pub-body>ol\{font-family:var\(--lectura/);
+  assert.match(css, /\.pub-body>h2\{color:var\(--mineral\)/);
+  assert.match(css, /\.pub-body>\.pub-fig\.is-marco\{border:1px solid var\(--ink\)/);
+  assert.doesNotMatch(css, /text-align:\s*justify/);
+  assert.doesNotMatch(css, /\.alt\b|\.serif\b|\.cmp\b|\bis-azul\b|\bis-wide\b|pub-dest/, 'selectores experimentales');
+});
