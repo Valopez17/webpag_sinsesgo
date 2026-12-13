@@ -136,3 +136,77 @@ Aprobado el 13 de diciembre de 2026 (PR #3). Todas las publicaciones nacen con e
 - Cada figura tiene una caja interna centrada (`.pub-fig-i`) con etiqueta, título, subtítulo, gráfica, notas y pie (fuentes y acciones), todos con el mismo ancho (800–880 px, según la proporción del dibujo y el alto aprobado). La diferencia entre el margen de los párrafos y el margen interno de las figuras es intencional.
 - Altura máxima del dibujo: `--pub-fig-h` (viewport − 366 px; − 412 px por debajo de 1280 px; mínimo 340 px). Cada figura completa debe caber en 1024 × 768, 1280 × 720, 1440 × 900 y 1920 × 1080.
 - Rótulos SVG: 12 px efectivos como mínimo en anotaciones y 14 px en etiquetas principales, en escritorio.
+
+## Plantilla para varias investigaciones (desde la Investigación 002)
+
+El generador ya no contiene nada propio de una investigación. Lo específico vive en el módulo de cada una (`tools/publicaciones/<slug>/figuras.py`):
+
+- `construir(ctx)` devuelve las figuras y los marcadores del cuerpo (`{{fig-*}}`, `{{EXPLORADOR}}`, …) y, si se quieren, `HERO` (visualización junto al encabezado), `HERO_PORTADA` (gráfica de la portada 1200×630) y `HERO_BIBLIOTECA` (ficha destacada; no se usa si la investigación tiene color de portada propio). `bloques()` devuelve `cifras` (indicadores del encabezado).
+- `bloques(ctx)` devuelve `cifras` (franja del encabezado), `marcadores` extra (p. ej. `{{TABLA}}`), `metodo` (párrafos iniciales de «Metodología y fuentes»), `archivos` y `descargas` (archivos que se copian a `assets/publicaciones/<slug>/` y su lista en «Descargas») y `destacada` (cifras de la ficha en la biblioteca).
+- `registro.json → numero` (`"001"`, `"002"`, …) numera la ficha destacada.
+- El encabezado sin `HERO` ni `cifras` (`.pub-hero-g.is-solo`) existe solo como respaldo técnico: la regla editorial exige resumen gráfico e indicadores (ver «Regla permanente» más abajo).
+- Las redirecciones `/publicaciones/<slug>.html` y `/publicaciones/<slug>/` → URL limpia se añaden a `_redirects` al crear cada investigación.
+
+## Matriz interactiva (`data-pub-matriz`)
+
+Componente para comparar un indicador entre entidades. Lo estrena «¿Qué preocupa a México?».
+
+- **Estructura:** es una tabla real, indexable y legible sin JavaScript. Las filas van en un orden fijo y las columnas son Nacional (fija, sin escala de color, con borde tinta) y las 32 entidades, en orden alfabético al inicio.
+- **Datos por celda:** cada celda lleva el valor sin redondear (`data-v`), un decimal visible, el IC 95 % (`data-ic`), el CV (`data-cv`) y la precisión (`data-p`).
+- **Interacción** (`publicaciones.js`, sección 7):
+  - **Ordenar:** con el selector o con el nombre de la fila, las entidades van de mayor a menor por el valor sin redondear, con empate alfabético.
+  - **Destacar:** marca una entidad con contorno coral, sin cambiar el orden.
+  - **Restablecer** y **Compartir enlace:** el estado queda en la URL (`?orden=<tema>&entidad=<slug>`).
+  - **Detalle:** el IC y la precisión se consultan con ratón, toque o teclado (flechas, Inicio y Fin). El detalle enlaza a `/encuestas-electorales#<entidad>`.
+  - **Medición:** eventos `matrix_sort`, `matrix_highlight`, `matrix_reset` y `matrix_share`.
+- **Escala uniforme** de seis tramos: 0–<10, 10–<20, 20–<30, 30–<45, 45–<60 y 60–100, en `#E4EDF1 #C4D7E4 #93ADC5 #5578AA #3458A4 #17212B`. Lleva texto tinta en los tres tramos claros y blanco en los oscuros, todos con contraste ≥ 4.5:1. La precisión moderada se marca con «†».
+- **Encabezado y columnas fijas:** la fila de encabezado y las dos primeras columnas quedan fijas dentro del área desplazable, cuyo alto cabe en la pantalla. En escritorio ancho, la matriz se extiende a la derecha de la columna de lectura (`--mx-extra`). En móvil ocupa el ancho completo, y desde 320 px quedan visibles al menos dos columnas de entidades junto a las fijas.
+- **Prueba en navegador:** `python3 tests/matriz_navegador.py`, después de `--vista-previa`. Cubre 320, 375, 768, 1440 y 1920 px, los 13 ordenamientos, el destacado, la URL, el teclado, la precisión, las descargas y el desbordamiento.
+
+## Investigación 002 · «¿Qué preocupa a México?»
+
+- **Fuente:** paquete de investigación del 13 dic 2026, con `explorador.json`, la base validada (528 filas) y la matriz redondeada, en `tools/publicaciones/que-preocupa-a-mexico/`. Los scripts de procesamiento están en `procesamiento/` y requieren los microdatos `TPer_Vic1.csv`, que no se publican.
+- **Cotejo en cada compilación:** `figuras.py` verifica 429 celdas contra la base validada y la matriz redondeada, el orden nacional de las filas, la única precisión moderada (Sonora · Desastres naturales) y cada cifra del texto editorial. No recalcula nada.
+- **Cotejo y aprobación:** las 13 cifras nacionales coinciden con la presentación del INEGI (p. 33). El resto de las estimaciones por entidad, los IC y los CV se publican como cálculo propio de Sin Sesgo, con aprobación expresa del 13 dic 2026, y la advertencia metodológica lo dice («no cifras oficiales del INEGI»).
+- **Estado:** `publicada` el 13 de diciembre de 2026 (`fecha_publicacion` y `fecha_actualizacion` = 2026-12-13); indexable, en el sitemap, en la biblioteca, en el inicio y en «Sigue explorando» de la 001 (y viceversa).
+
+## Encabezado compartido de las investigaciones (estándar permanente)
+
+> **Estándar definitivo (aprobado el 13 dic 2026 y en producción):** encabezado compacto común, con resumen gráfico de datos reales y de 2 a 4 indicadores (secciones siguientes), y portada 1200 × 630 con color por investigación dentro de la paleta institucional («Color de portada por investigación»). Las dos investigaciones publicadas usan este estándar. Cualquier investigación nueva lo sigue sin excepciones; un cambio al estándar se aplica a todas a la vez.
+
+Todas las investigaciones de «México, en datos» usan el mismo componente de encabezado (`tools/plantillas/publicacion.html` → `.pub-hero`, estilos en `assets/css/publicaciones.css`). Se aplica también a la Investigación 001.
+
+- **Estructura:** migas; columna izquierda `.pub-hero-t` (serie y categoría, titular, entradilla y metadatos); columna derecha `.pub-hero-d` con el resumen gráfico (`HERO`, con su pie `hero_pie`) y los indicadores (`cifras`). En escritorio la proporción es 2 : 1.
+- **Altura común y compacta en escritorio (≥ 901 px):** `--pub-hero-h = clamp(472px, 255px + 16.5vw, 510px)` como altura mínima, pensada para titulares de hasta dos líneas. Es alrededor de un 25 % menos que la versión anterior. En una misma resolución todas las investigaciones miden lo mismo: 472 px de 1024 a 1316 px de ancho, 493 px en 1440 px y 510 px desde 1546 px. Si el contenido de una investigación no cabe, se ajusta su distribución (o se acortan textos); no se sube la altura de una sola.
+- **Titular:** Instrument Serif, `clamp(36px, 3.7vw, 56px)`, sin límite de caracteres por línea y con `text-wrap: balance`; debe caber en dos líneas en escritorio. Si un titular nuevo necesita tres, se acorta el titular, no se cambia el componente.
+- **Posiciones fijas:** migas, serie y titular empiezan a la misma altura en todas las investigaciones; los metadatos (autor, fechas, lectura y descargables) quedan anclados al pie de la columna izquierda, a la misma altura.
+- **Columna derecha:** centrada en vertical. Una gráfica ilustrativa en SVG lleva el pie al lado (52 % gráfica); una matriz lleva el pie debajo. Hasta tres indicadores van en una fila y cuatro, en 2 × 2. Los indicadores usan Instrument Serif con etiqueta en Manrope, como en la 001.
+- **Se conservan:** fondo tinta, tipografías, márgenes laterales (`--pad`, ancho `--max`) y colores actuales.
+- **Móvil y tableta (≤ 900 px):** una sola columna y altura natural; el encabezado crece lo necesario y no recorta contenido.
+- **Verificación:** medir el alto de `.pub-hero`, el número de líneas del `h1` y la posición de `.pub-meta` en 1024 × 768, 1280 × 720, 1440 × 900 y 1920 × 1080 para todas las investigaciones; deben coincidir.
+
+### Regla permanente: resumen gráfico con datos reales e indicadores
+
+- Todas las publicaciones de «México, en datos» comparten el mismo sistema de encabezado: migas, serie y categoría, titular, entradilla y metadatos, con la misma estructura, altura, márgenes, espaciados y alineaciones descritos arriba.
+- **Todo encabezado contiene un resumen gráfico basado en datos reales de la investigación** y **entre dos y cuatro indicadores relevantes**, con la atribución de la fuente (en el pie del gráfico o en una línea «Fuente: …» bajo los indicadores).
+- El resumen gráfico es el recurso visual distintivo de cada investigación: sale de sus propios datos y dialoga con su visualización principal. No se usan adornos genéricos ni fondos decorativos sin datos.
+- Los indicadores salen de los mismos datos validados de la investigación; no se redondean de otra forma ni se recalculan.
+- Las pruebas (`tests/publicaciones.test.mjs`) verifican en cada investigación que haya resumen gráfico y de dos a cuatro indicadores.
+- Encabezados actuales:
+  - **001:** cartograma de las 17 entidades que eligen gubernatura (fuente: TEPJF e INE, en el pie) y cuatro indicadores: 6 jun, 500, 19,288 y 176,741.
+  - **002:** la matriz en miniatura, en formato horizontal: 13 filas (preocupaciones, en el orden de la matriz interactiva) × 32 columnas (entidades, en orden alfabético). Cada celda es una estimación real: toma el tramo de color de la matriz interactiva y lo expresa como opacidad de azul claro `#C4D7E4` sobre tinta (9 % a 72 %). Generado por `matriz_encabezado()`, con estilos en `.pub-hero-mx`; no es un treemap. Lleva tres indicadores, 60.7% Inseguridad, 36.7% Salud y 33.8% Aumento de precios (`cifras_encabezado()`, que verifica las cifras), y la línea «Fuente: ENVIPE 2026, INEGI.».
+
+## Color de portada por investigación
+
+Cada investigación puede tener una portada 1200 × 630 de color propio, dentro de la paleta editorial institucional. La composición no cambia: serie y categoría, titular en Instrument Serif, logotipo institucional y la gráfica de `HERO_PORTADA`.
+
+- Se declara en `registro.json → portada`: `{"fondo", "texto", "grafico"}`. Sin ese campo se usa la portada original de la serie (fondo tinta, texto marfil, acento azul).
+- El logotipo sigue al texto: marfil sobre fondos oscuros y tinta sobre fondos claros.
+- `HERO_PORTADA` debe dibujarse con los colores declarados (texto y gráfica). Solo cambia la portada; las visualizaciones del artículo conservan su paleta.
+- La misma `portada.jpg` se usa en las tarjetas del listado, en la ficha destacada de la biblioteca, en «Sigue explorando», en `og:image`, `twitter:image` y en la imagen del JSON-LD.
+- Contraste mínimo de 4.5 : 1 entre texto y fondo.
+
+| Investigación | Fondo | Texto | Elementos gráficos |
+|---|---|---|---|
+| 001 · Elecciones México 2027 | Tinta `#17212B` | Marfil `#F3F0E9` | Azul claro `#C4D7E4` (portada original) |
+| 002 · ¿Qué preocupa a México? | Coral editorial `#F26D6D` | Tinta `#17212B` | Marfil `#F3F0E9`; inseguridad, en tinta |

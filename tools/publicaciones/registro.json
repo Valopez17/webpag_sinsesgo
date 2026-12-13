@@ -43,7 +43,36 @@
     "Ayuntamientos"
    ],
    "imagen_alt": "Cartograma hexagonal de México con las 17 entidades que eligen gubernatura en 2027 resaltadas en azul",
-   "hero_pie": "En azul claro, las 17 entidades que eligen gubernatura el 6 de junio de 2027. Fuente: TEPJF e INE."
+   "hero_pie": "En azul claro, las 17 entidades que eligen gubernatura el 6 de junio de 2027. Fuente: TEPJF e INE.",
+   "numero": "001"
+  },
+  {
+   "slug": "que-preocupa-a-mexico",
+   "numero": "002",
+   "portada": {"fondo": "#F26D6D", "texto": "#17212B", "grafico": "#F3F0E9"},
+   "hero_pie": "Principales preocupaciones por entidad federativa: 13 temas × 32 entidades. A mayor intensidad, mayor porcentaje.",
+   "estado": "publicada",
+   "categoria": "economia-y-sociedad",
+   "titulo": "¿Qué preocupa a México?",
+   "titulo_seo": "Principales problemas de México por estado 2026 | Sin Sesgo",
+   "descripcion": "Explora los principales problemas que preocupan a los mexicanos en 2026. Compara las 32 entidades federativas con datos de la ENVIPE del INEGI.",
+   "entradilla": "Los principales problemas de cada estado en 2026",
+   "resumen_tarjeta": "Inseguridad, salud y precios encabezan las preocupaciones del país, pero el orden cambia de un estado a otro: 13 temas en las 32 entidades.",
+   "autor": {
+    "tipo": "Organization",
+    "nombre": "Equipo de investigación de Sin Sesgo"
+   },
+   "fecha_publicacion": "2026-12-13",
+   "fecha_actualizacion": "2026-12-13",
+   "lectura_min": 3,
+   "etiquetas": [
+    "ENVIPE 2026",
+    "INEGI",
+    "Inseguridad",
+    "Percepción ciudadana",
+    "Entidades federativas"
+   ],
+   "imagen_alt": "Barras con las 13 preocupaciones de la población adulta en México en 2026: inseguridad 60.7%, salud 36.7% y aumento de precios 33.8% encabezan la lista"
   }
  ],
  "reutilizacion": {

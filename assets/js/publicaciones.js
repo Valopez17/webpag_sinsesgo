@@ -4,6 +4,9 @@
    3) Barra de cada gráfica: ampliar, datos, descargar, copiar enlace y citar.
    4) Tabla de entidades: plegada, con búsqueda y ordenamiento.
    5) Móvil: la barra de contacto se oculta al bajar y reaparece al subir.
+   7) Matriz interactiva (data-pub-matriz): ordena las entidades por la preocupación elegida (de mayor a menor, valor sin
+      redondear, empate alfabético) con la columna nacional fija; destaca una entidad; muestra IC 95 % y precisión con
+      ratón, teclado o toque; comparte el estado en la URL (?orden=…&entidad=…).
    Sin JavaScript: el índice es una lista de enlaces, la tabla de datos de cada gráfica está visible y las descargas funcionan. */
 (function(){
  var track=function(n,p){if(window.SSTrack)window.SSTrack(n,p||{})};
@@ -130,4 +133,73 @@
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(situar);
   window.addEventListener('load',function(){situar();setTimeout(situar,250)});
  }
+ // 7) Matriz interactiva
+ [].slice.call(document.querySelectorAll('[data-pub-matriz]')).forEach(function(mx){
+  var tabla=mx.querySelector('table'),hr=tabla.tHead.rows[0],filas=[].slice.call(tabla.tBodies[0].rows);
+  var selO=mx.querySelector('[data-mx-orden]'),selD=mx.querySelector('[data-mx-destacar]'),est=mx.querySelector('[data-mx-estado]'),det=mx.querySelector('[data-mx-detalle]');
+  var scroll=mx.querySelector('.pub-mx-s'),nombres={};
+  [].slice.call(hr.cells).forEach(function(th){var e=th.getAttribute('data-ent');if(e)nombres[e]=th.textContent});
+  var alfa=[].slice.call(hr.cells).filter(function(th){return th.hasAttribute('data-i')}).map(function(th){return th.getAttribute('data-ent')});
+  var col=function(fila,ent){return fila.querySelector('td[data-ent="'+ent+'"]')};
+  var estado={orden:'',destacar:''};
+  var temaTxt=function(t){var o=selO.querySelector('option[value="'+t+'"]');return o?o.textContent:''};
+  function ordenar(tema){
+   var ents=alfa.slice();
+   if(tema){var f=tabla.querySelector('tr[data-tema="'+tema+'"]');if(!f)return;
+    ents.sort(function(a,b){var d=parseFloat(col(f,b).getAttribute('data-v'))-parseFloat(col(f,a).getAttribute('data-v'));
+     return d!==0?d:nombres[a].localeCompare(nombres[b],'es')})}
+   // reordena las columnas: Nacional queda fija en segundo lugar
+   ents.forEach(function(e){hr.appendChild(hr.querySelector('th[data-ent="'+e+'"]'))});
+   filas.forEach(function(r){ents.forEach(function(e){r.appendChild(col(r,e))})});
+   filas.forEach(function(r){var b=r.querySelector('[data-mx-tema]'),on=r.getAttribute('data-tema')===tema;b.setAttribute('aria-pressed',on?'true':'false');r.classList.toggle('is-orden',on)});
+   estado.orden=tema||'';selO.value=estado.orden;
+   est.textContent=tema?'Entidades ordenadas de mayor a menor por «'+temaTxt(tema)+'». Nacional permanece fija.':'Entidades en orden alfabético. Elige una preocupación, o toca su nombre en la tabla, para ordenarlas de mayor a menor.';
+  }
+  function destacar(ent){
+   [].slice.call(tabla.querySelectorAll('.is-dest')).forEach(function(c){c.classList.remove('is-dest')});
+   estado.destacar=ent||'';selD.value=estado.destacar;
+   if(ent){[].slice.call(tabla.querySelectorAll('[data-ent="'+ent+'"]')).forEach(function(c){c.classList.add('is-dest')});
+    var th=hr.querySelector('th[data-ent="'+ent+'"]'),fijo=hr.cells[0].offsetWidth+hr.cells[1].offsetWidth;
+    if(th)scroll.scrollLeft=Math.max(0,th.offsetLeft-fijo-24)}
+  }
+  function url(){var q=[];if(estado.orden)q.push('orden='+estado.orden);if(estado.destacar)q.push('entidad='+estado.destacar);
+   return location.origin+location.pathname+(q.length?'?'+q.join('&'):'')+'#explorador'}
+  function guardar(){try{history.replaceState(null,'',url().replace(location.origin,'').replace(/#explorador$/,location.hash))}catch(e){}}
+  selO.addEventListener('change',function(){ordenar(selO.value);scroll.scrollLeft=0;guardar();track('matrix_sort',{topic:selO.value||'alfabetico',source:'selector'})});
+  selD.addEventListener('change',function(){destacar(selD.value);guardar();track('matrix_highlight',{state:selD.value||'ninguna'})});
+  tabla.addEventListener('click',function(e){var b=e.target.closest('[data-mx-tema]');if(b){var t=b.getAttribute('data-mx-tema');ordenar(estado.orden===t?'':t);scroll.scrollLeft=0;guardar();track('matrix_sort',{topic:estado.orden||'alfabetico',source:'fila'});return}
+   var c=e.target.closest('td');if(c)enfocar(c)});
+  mx.querySelector('[data-mx-restablecer]').addEventListener('click',function(){ordenar('');destacar('');scroll.scrollLeft=0;guardar();detalle(null);track('matrix_reset',{})});
+  mx.querySelector('[data-mx-compartir]').addEventListener('click',function(){copiar(url(),this,'Enlace copiado');track('matrix_share',{topic:estado.orden||'alfabetico',state:estado.destacar||'ninguna'})});
+  // Detalle de la celda: IC 95 %, CV y precisión (teclado, ratón y toque)
+  function detalle(c){
+   if(!c){det.innerHTML='<p>Selecciona una celda, con el ratón, el teclado o un toque, para ver su intervalo de confianza al 95\u00a0% y su precisión.</p>';return}
+   var ent=c.getAttribute('data-ent'),tema=c.parentNode.querySelector('[data-mx-tema]').textContent,p=c.getAttribute('data-p');
+   det.innerHTML='<p><b>'+nombres[ent]+' · '+tema+'</b> <span class="v">'+c.firstChild.textContent+'\u00a0%</span>'+
+    '<span>IC 95\u00a0%: '+c.getAttribute('data-ic')+'\u00a0%</span><span>CV: '+c.getAttribute('data-cv')+'\u00a0%</span>'+
+    '<span class="p'+(p!=='alta'?' is-mod':'')+'">Precisión '+p+'</span></p>'+
+    (ent!=='nacional'?'<a href="/encuestas-electorales#'+ent+'" data-ev="servicio" data-loc="pub-explorador">Encuestas en '+nombres[ent]+' →</a>':'');
+  }
+  // Recorrido con teclado (índice móvil): flechas, Inicio/Fin; Intro o espacio sobre una celda muestra su detalle
+  var activa=null;
+  function enfocar(c){if(activa)activa.tabIndex=-1;activa=c;c.tabIndex=0;c.focus({preventScroll:false});detalle(c)}
+  var primera=filas[0].querySelector('td');primera.tabIndex=0;activa=primera;
+  tabla.addEventListener('focusin',function(e){var c=e.target.closest('td');if(c&&c!==activa)enfocar(c);else if(c)detalle(c)});
+  tabla.addEventListener('keydown',function(e){
+   var c=e.target.closest('td,th');if(!c)return;var r=c.parentNode,i=[].indexOf.call(r.cells,c),fs=[].slice.call(tabla.rows),j=fs.indexOf(r),dst=null;
+   if(e.key==='ArrowRight')dst=r.cells[i+1];else if(e.key==='ArrowLeft')dst=i>1?r.cells[i-1]:(r.cells[0].querySelector('button')||null);
+   else if(e.key==='ArrowDown')dst=fs[j+1]&&fs[j+1].cells[i];else if(e.key==='ArrowUp')dst=j>1?fs[j-1].cells[i]:null;
+   else if(e.key==='Home')dst=r.cells[1];else if(e.key==='End')dst=r.cells[r.cells.length-1];
+   if(c.tagName==='TH'&&e.key==='ArrowRight')dst=r.cells[1];
+   if(dst){e.preventDefault();if(dst.tagName==='TD')enfocar(dst);else if(dst.focus)dst.focus()}
+  });
+  // Estado inicial desde la URL (?orden=…&entidad=…)
+  var q=new URLSearchParams(location.search),o=q.get('orden'),d=q.get('entidad');
+  if(o&&selO.querySelector('option[value="'+o+'"]'))ordenar(o);
+  if(d&&selD.querySelector('option[value="'+d+'"]'))destacar(d);
+  // En pantallas anchas la matriz aprovecha el espacio a la derecha de la columna de lectura
+  function ancho(){mx.style.removeProperty('--mx-extra');var r=mx.getBoundingClientRect(),pad=parseFloat(getComputedStyle(document.querySelector('.pub-art')).paddingRight)||24;
+   var extra=Math.max(0,document.documentElement.clientWidth-pad-r.right);mx.style.setProperty('--mx-extra',extra+'px')}
+  ancho();window.addEventListener('resize',ancho);
+ });
 })();

@@ -1,0 +1,28 @@
+{
+ "id": "que-preocupa-a-mexico",
+ "descripcion": "Investigación 002. Las cifras del explorador están en explorador.json (porcentajes sin redondear, IC 95 %, CV y precisión), procedentes del paquete de investigación; figuras.py las coteja contra envipe2026_base_validada.csv y envipe2026_matriz.csv. Los scripts de procesamiento están en procesamiento/ (requieren los microdatos TPer_Vic1.csv del INEGI, que no se publican).",
+ "corte": "2026-12-13",
+ "fuentes": [
+  {
+   "id": "inegi-envipe-2026",
+   "institucion": "INEGI",
+   "titulo": "Encuesta Nacional de Victimización y Percepción sobre Seguridad Pública (ENVIPE) 2026: microdatos, tabla de personas (TPer_Vic1), pregunta 4.2",
+   "fecha": "2026-09-10",
+   "url": "https://www.inegi.org.mx/programas/envipe/2026/",
+   "consultado": "2026-12-13"
+  },
+  {
+   "id": "inegi-envipe-2026-pres",
+   "institucion": "INEGI",
+   "titulo": "ENVIPE 2026. Presentación de resultados nacionales, «Temas que generan preocupación en la población 2026», p. 33",
+   "fecha": "2026-09-10",
+   "url": "https://www.inegi.org.mx/contenidos/programas/envipe/2026/doc/envipe2026_presentacion_nacional.pdf#page=33",
+   "consultado": "2026-12-13"
+  }
+ ],
+ "validacion": [
+  "Paquete de investigación 002 (13 dic 2026): procesamiento y precisión reproducidos sobre microdatos; 13 porcentajes nacionales cotejados con la presentación oficial, p. 33; 528 filas completas; sumas estatales de numeradores coinciden con el nacional.",
+  "13 dic 2026, Sin Sesgo (web): los 13 porcentajes nacionales de la presentación del INEGI (p. 33) coinciden con la base a un decimal. Fecha de publicación de la ENVIPE 2026: 10 de septiembre de 2026 (Reporte de Resultados 35/26).",
+  "Pendiente: cotejo externo exhaustivo de las 32 entidades y de errores estándar oficiales. Los intervalos de confianza son cálculo propio."
+ ]
+}

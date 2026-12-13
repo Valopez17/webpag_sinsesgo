@@ -1,0 +1,4014 @@
+{
+  "data": {
+    "Aguascalientes": {
+      "Inseguridad": 62.409236131280856,
+      "Salud": 30.145040662213187,
+      "Aumento de precios": 32.206197356956146,
+      "Desempleo": 22.454708829509148,
+      "Escasez de agua": 34.59056418820796,
+      "Corrupción": 19.90923613128086,
+      "Narcotráfico": 26.35773671216962,
+      "Pobreza": 13.256698373511473,
+      "Falta de castigo a delincuentes": 20.818962387452803,
+      "Educación": 11.706905315132152,
+      "Difusión de información falsa o engañosa a través de internet": 9.15526067383096,
+      "Violencia o delitos cometidos a través de internet": 9.391700551844322,
+      "Desastres naturales": 3.886418094684868
+    },
+    "Baja California": {
+      "Inseguridad": 64.70486721685691,
+      "Salud": 33.00066790280929,
+      "Aumento de precios": 32.19446546591129,
+      "Desempleo": 25.648501248830136,
+      "Escasez de agua": 18.52915332037944,
+      "Corrupción": 29.01588189521814,
+      "Narcotráfico": 24.587813718840817,
+      "Pobreza": 15.54026241450138,
+      "Falta de castigo a delincuentes": 15.89050665198819,
+      "Educación": 13.316204617313046,
+      "Difusión de información falsa o engañosa a través de internet": 8.279101393433335,
+      "Violencia o delitos cometidos a través de internet": 8.951757714208556,
+      "Desastres naturales": 6.094001722975684
+    },
+    "Baja California Sur": {
+      "Inseguridad": 50.865898941884886,
+      "Salud": 36.01595294479734,
+      "Aumento de precios": 35.235546740304414,
+      "Desempleo": 18.113916222816872,
+      "Escasez de agua": 46.72634059736625,
+      "Corrupción": 20.763621130384973,
+      "Narcotráfico": 25.659220249239823,
+      "Pobreza": 14.181820254369391,
+      "Falta de castigo a delincuentes": 11.647673030176088,
+      "Educación": 12.967680895507929,
+      "Difusión de información falsa o engañosa a través de internet": 7.056855520123565,
+      "Violencia o delitos cometidos a través de internet": 6.746374395495103,
+      "Desastres naturales": 10.963873618936072
+    },
+    "Campeche": {
+      "Inseguridad": 51.66606798301348,
+      "Salud": 44.27443090741038,
+      "Aumento de precios": 37.5567743776648,
+      "Desempleo": 41.74121816268956,
+      "Escasez de agua": 16.52878011934865,
+      "Corrupción": 19.71623814641862,
+      "Narcotráfico": 19.67265019032461,
+      "Pobreza": 17.80844868050596,
+      "Falta de castigo a delincuentes": 15.238605015028616,
+      "Educación": 10.72093343536985,
+      "Difusión de información falsa o engañosa a través de internet": 8.38848085324489,
+      "Violencia o delitos cometidos a través de internet": 6.6661176761230285,
+      "Desastres naturales": 5.81451975869026
+    },
+    "Chiapas": {
+      "Inseguridad": 47.73195466963534,
+      "Salud": 46.88377922037596,
+      "Aumento de precios": 34.70652493164966,
+      "Desempleo": 29.218212573001622,
+      "Escasez de agua": 22.77337719157592,
+      "Corrupción": 19.47174131374169,
+      "Narcotráfico": 17.29768883961454,
+      "Pobreza": 29.23928651964789,
+      "Falta de castigo a delincuentes": 9.014202516555011,
+      "Educación": 13.93680157555748,
+      "Difusión de información falsa o engañosa a través de internet": 5.291851254587019,
+      "Violencia o delitos cometidos a través de internet": 7.490668161186168,
+      "Desastres naturales": 6.762039001054206
+    },
+    "Chihuahua": {
+      "Inseguridad": 56.28856784379504,
+      "Salud": 39.49207426857963,
+      "Aumento de precios": 30.880599846244472,
+      "Desempleo": 36.55923747907494,
+      "Escasez de agua": 20.131790453179445,
+      "Corrupción": 22.274783094879144,
+      "Narcotráfico": 22.298378910865058,
+      "Pobreza": 16.811236800154422,
+      "Falta de castigo a delincuentes": 15.891266220043464,
+      "Educación": 13.101535225657871,
+      "Difusión de información falsa o engañosa a través de internet": 7.685047441235103,
+      "Violencia o delitos cometidos a través de internet": 9.433500733833204,
+      "Desastres naturales": 4.198990272133973
+    },
+    "Ciudad de México": {
+      "Inseguridad": 66.57734810147802,
+      "Salud": 30.74282204908917,
+      "Aumento de precios": 30.36377259787855,
+      "Desempleo": 20.39611960648198,
+      "Escasez de agua": 24.19836154578469,
+      "Corrupción": 25.31085849522215,
+      "Narcotráfico": 22.683749123816064,
+      "Pobreza": 10.278504989147924,
+      "Falta de castigo a delincuentes": 22.77965179274316,
+      "Educación": 13.76295563189073,
+      "Difusión de información falsa o engañosa a través de internet": 12.819964700540668,
+      "Violencia o delitos cometidos a través de internet": 11.751975426045655,
+      "Desastres naturales": 5.081152110729377
+    },
+    "Coahuila": {
+      "Inseguridad": 49.03530666900389,
+      "Salud": 35.84829960782121,
+      "Aumento de precios": 35.426351347011924,
+      "Desempleo": 41.0561060095421,
+      "Escasez de agua": 30.583712094452338,
+      "Corrupción": 24.897780776552537,
+      "Narcotráfico": 14.055421840592034,
+      "Pobreza": 13.94080181880894,
+      "Falta de castigo a delincuentes": 16.19942825991771,
+      "Educación": 12.960109285695127,
+      "Difusión de información falsa o engañosa a través de internet": 9.194875570786175,
+      "Violencia o delitos cometidos a través de internet": 8.501677555065022,
+      "Desastres naturales": 4.049857064979427
+    },
+    "Colima": {
+      "Inseguridad": 69.23207379013766,
+      "Salud": 38.346124892922965,
+      "Aumento de precios": 31.608448486211937,
+      "Desempleo": 20.20160766974414,
+      "Escasez de agua": 13.7480855924064,
+      "Corrupción": 28.941516470394824,
+      "Narcotráfico": 26.261778473838596,
+      "Pobreza": 13.834612489292295,
+      "Falta de castigo a delincuentes": 15.42843792993052,
+      "Educación": 12.691246073842054,
+      "Difusión de información falsa o engañosa a través de internet": 8.80341954296493,
+      "Violencia o delitos cometidos a través de internet": 9.25405162194668,
+      "Desastres naturales": 5.7426170925232105
+    },
+    "Durango": {
+      "Inseguridad": 47.74883396945879,
+      "Salud": 42.832511696210894,
+      "Aumento de precios": 35.55202883928347,
+      "Desempleo": 38.66129999389607,
+      "Escasez de agua": 27.83515074916789,
+      "Corrupción": 22.193537731276187,
+      "Narcotráfico": 20.08602953584983,
+      "Pobreza": 19.07514658413193,
+      "Falta de castigo a delincuentes": 10.848769698645286,
+      "Educación": 12.98033456728508,
+      "Difusión de información falsa o engañosa a través de internet": 7.028067315598419,
+      "Violencia o delitos cometidos a través de internet": 6.184432100937492,
+      "Desastres naturales": 3.9045057789873936
+    },
+    "Estado de México": {
+      "Inseguridad": 68.10027596084998,
+      "Salud": 31.642492262304515,
+      "Aumento de precios": 30.91023942513752,
+      "Desempleo": 25.69295952931287,
+      "Escasez de agua": 33.17982203713792,
+      "Corrupción": 24.92548453118757,
+      "Narcotráfico": 16.619381448813517,
+      "Pobreza": 14.856957692497666,
+      "Falta de castigo a delincuentes": 17.201600390312446,
+      "Educación": 12.890203702575992,
+      "Difusión de información falsa o engañosa a través de internet": 9.106283859270391,
+      "Violencia o delitos cometidos a través de internet": 7.922548919727911,
+      "Desastres naturales": 4.551653669313014
+    },
+    "Guanajuato": {
+      "Inseguridad": 67.08960521978719,
+      "Salud": 37.15958552726105,
+      "Aumento de precios": 34.25453646498026,
+      "Desempleo": 25.012107100296657,
+      "Escasez de agua": 20.40910589169956,
+      "Corrupción": 22.58709505658432,
+      "Narcotráfico": 24.383108376507572,
+      "Pobreza": 17.959457060996122,
+      "Falta de castigo a delincuentes": 14.407026766622437,
+      "Educación": 12.447662674633827,
+      "Difusión de información falsa o engañosa a través de internet": 9.162856345979936,
+      "Violencia o delitos cometidos a través de internet": 8.627037922903337,
+      "Desastres naturales": 3.3403764399631504
+    },
+    "Guerrero": {
+      "Inseguridad": 49.75382973118538,
+      "Salud": 44.45336927725445,
+      "Aumento de precios": 38.47013888073964,
+      "Desempleo": 30.41743533756303,
+      "Escasez de agua": 29.98101775735992,
+      "Corrupción": 15.442100922728798,
+      "Narcotráfico": 10.788517746231978,
+      "Pobreza": 28.607668081466237,
+      "Falta de castigo a delincuentes": 7.496792118343014,
+      "Educación": 14.29240261130267,
+      "Difusión de información falsa o engañosa a través de internet": 4.387807500393524,
+      "Violencia o delitos cometidos a través de internet": 4.988392546788941,
+      "Desastres naturales": 14.653554850830972
+    },
+    "Hidalgo": {
+      "Inseguridad": 56.532756011895415,
+      "Salud": 38.67455373501544,
+      "Aumento de precios": 34.88311899817946,
+      "Desempleo": 30.17480841121107,
+      "Escasez de agua": 31.057533554523555,
+      "Corrupción": 19.98452000807652,
+      "Narcotráfico": 15.018666560309237,
+      "Pobreza": 15.064907115893872,
+      "Falta de castigo a delincuentes": 16.352912240992648,
+      "Educación": 12.069242012182912,
+      "Difusión de información falsa o engañosa a través de internet": 9.865441229624864,
+      "Violencia o delitos cometidos a través de internet": 7.961186184501894,
+      "Desastres naturales": 6.91979735585452
+    },
+    "Jalisco": {
+      "Inseguridad": 61.250515461848416,
+      "Salud": 31.79362505501991,
+      "Aumento de precios": 37.95755296153385,
+      "Desempleo": 19.799910486026292,
+      "Escasez de agua": 22.71731261697761,
+      "Corrupción": 26.76020089541764,
+      "Narcotráfico": 24.4817321556024,
+      "Pobreza": 18.35715766733192,
+      "Falta de castigo a delincuentes": 17.104579586151488,
+      "Educación": 12.298167063211409,
+      "Difusión de información falsa o engañosa a través de internet": 9.13396079572025,
+      "Violencia o delitos cometidos a través de internet": 9.39706827069285,
+      "Desastres naturales": 5.07899940113021
+    },
+    "Michoacán": {
+      "Inseguridad": 59.41720098966407,
+      "Salud": 36.89247076871951,
+      "Aumento de precios": 34.46818644287695,
+      "Desempleo": 32.004268893638425,
+      "Escasez de agua": 22.538842266030255,
+      "Corrupción": 21.190060795600683,
+      "Narcotráfico": 19.41322344147257,
+      "Pobreza": 22.95102209900738,
+      "Falta de castigo a delincuentes": 12.129843333538185,
+      "Educación": 13.242532565820172,
+      "Difusión de información falsa o engañosa a través de internet": 7.225680052624272,
+      "Violencia o delitos cometidos a través de internet": 7.269808645220911,
+      "Desastres naturales": 5.050831814012351
+    },
+    "Morelos": {
+      "Inseguridad": 75.5235396672697,
+      "Salud": 33.55795528792958,
+      "Aumento de precios": 27.80665263600277,
+      "Desempleo": 26.700178283552933,
+      "Escasez de agua": 21.853820619822635,
+      "Corrupción": 25.98927672037062,
+      "Narcotráfico": 21.94246990028597,
+      "Pobreza": 14.917506919568837,
+      "Falta de castigo a delincuentes": 16.540708077919433,
+      "Educación": 11.613318405232278,
+      "Difusión de información falsa o engañosa a través de internet": 6.58112558319735,
+      "Violencia o delitos cometidos a través de internet": 7.50189610960991,
+      "Desastres naturales": 4.813590263025699
+    },
+    "Nacional": {
+      "Inseguridad": 60.696568337912126,
+      "Salud": 36.66436971500308,
+      "Aumento de precios": 33.76780294620477,
+      "Desempleo": 27.503340225546864,
+      "Escasez de agua": 25.363405229652543,
+      "Corrupción": 22.976008759323108,
+      "Narcotráfico": 19.488269193089337,
+      "Pobreza": 17.229907879773684,
+      "Falta de castigo a delincuentes": 15.703141803973464,
+      "Educación": 12.946370848636864,
+      "Difusión de información falsa o engañosa a través de internet": 8.77837459576215,
+      "Violencia o delitos cometidos a través de internet": 8.501694999529775,
+      "Desastres naturales": 5.807811884040044
+    },
+    "Nayarit": {
+      "Inseguridad": 52.5744192124706,
+      "Salud": 39.60553408228877,
+      "Aumento de precios": 37.45832545350618,
+      "Desempleo": 29.03927022530285,
+      "Escasez de agua": 16.27851877665418,
+      "Corrupción": 25.292863957706047,
+      "Narcotráfico": 22.90012345652779,
+      "Pobreza": 21.81589465609601,
+      "Falta de castigo a delincuentes": 13.861448202443206,
+      "Educación": 12.340659270607784,
+      "Difusión de información falsa o engañosa a través de internet": 8.493532875347155,
+      "Violencia o delitos cometidos a través de internet": 6.891997849604025,
+      "Desastres naturales": 6.702669508362533
+    },
+    "Nuevo León": {
+      "Inseguridad": 65.96843208664521,
+      "Salud": 32.08046778528053,
+      "Aumento de precios": 33.31481536693779,
+      "Desempleo": 15.300230216216203,
+      "Escasez de agua": 21.75121762778845,
+      "Corrupción": 27.358579398855333,
+      "Narcotráfico": 22.30918039981219,
+      "Pobreza": 12.704983699542206,
+      "Falta de castigo a delincuentes": 19.40495553650374,
+      "Educación": 12.72924295049976,
+      "Difusión de información falsa o engañosa a través de internet": 10.65551670595836,
+      "Violencia o delitos cometidos a través de internet": 11.004798441230516,
+      "Desastres naturales": 6.063289833271809
+    },
+    "Oaxaca": {
+      "Inseguridad": 44.18698830790217,
+      "Salud": 49.60729180375789,
+      "Aumento de precios": 38.65388798876227,
+      "Desempleo": 28.211791429403704,
+      "Escasez de agua": 32.18999396770438,
+      "Corrupción": 16.561104312702295,
+      "Narcotráfico": 12.61937297281204,
+      "Pobreza": 26.576102162660867,
+      "Falta de castigo a delincuentes": 10.124039290104024,
+      "Educación": 15.578851712099471,
+      "Difusión de información falsa o engañosa a través de internet": 6.291078732114988,
+      "Violencia o delitos cometidos a través de internet": 6.630856325469245,
+      "Desastres naturales": 8.469133288020632
+    },
+    "Puebla": {
+      "Inseguridad": 63.6748852711175,
+      "Salud": 35.72633392869324,
+      "Aumento de precios": 35.06978941075444,
+      "Desempleo": 25.60618415930504,
+      "Escasez de agua": 27.60299942689654,
+      "Corrupción": 19.82286754921714,
+      "Narcotráfico": 16.56924320050151,
+      "Pobreza": 18.33512724401121,
+      "Falta de castigo a delincuentes": 18.5030191485797,
+      "Educación": 12.410420385090076,
+      "Difusión de información falsa o engañosa a través de internet": 8.144436908851821,
+      "Violencia o delitos cometidos a través de internet": 9.545335863149242,
+      "Desastres naturales": 6.38854765774616
+    },
+    "Querétaro": {
+      "Inseguridad": 65.47526001737207,
+      "Salud": 33.42318158205258,
+      "Aumento de precios": 33.547941694043125,
+      "Desempleo": 17.836659658083907,
+      "Escasez de agua": 26.05510098492342,
+      "Corrupción": 21.887955983793766,
+      "Narcotráfico": 21.857657099453206,
+      "Pobreza": 12.396646993359932,
+      "Falta de castigo a delincuentes": 19.847499110166847,
+      "Educación": 15.930398535169507,
+      "Difusión de información falsa o engañosa a través de internet": 11.802883216672145,
+      "Violencia o delitos cometidos a través de internet": 10.342613284016394,
+      "Desastres naturales": 4.448746396765463
+    },
+    "Quintana Roo": {
+      "Inseguridad": 66.24051837873044,
+      "Salud": 33.437098147931664,
+      "Aumento de precios": 33.080779572137146,
+      "Desempleo": 22.153075368660133,
+      "Escasez de agua": 14.989295078408125,
+      "Corrupción": 28.880041416857328,
+      "Narcotráfico": 29.320997344645036,
+      "Pobreza": 13.70370246664106,
+      "Falta de castigo a delincuentes": 16.95659580153309,
+      "Educación": 12.865345112643832,
+      "Difusión de información falsa o engañosa a través de internet": 9.110906995774812,
+      "Violencia o delitos cometidos a través de internet": 7.633794819552765,
+      "Desastres naturales": 8.689791078675329
+    },
+    "San Luis Potosí": {
+      "Inseguridad": 57.86124074250444,
+      "Salud": 47.50277781557119,
+      "Aumento de precios": 34.25157711896307,
+      "Desempleo": 29.07717565318349,
+      "Escasez de agua": 34.03166482990698,
+      "Corrupción": 17.85960806722994,
+      "Narcotráfico": 13.605173766536506,
+      "Pobreza": 13.34716572107557,
+      "Falta de castigo a delincuentes": 13.493426214415615,
+      "Educación": 12.463344172483072,
+      "Difusión de información falsa o engañosa a través de internet": 8.37099824487408,
+      "Violencia o delitos cometidos a través de internet": 7.182773461770455,
+      "Desastres naturales": 5.864796346435552
+    },
+    "Sinaloa": {
+      "Inseguridad": 62.055361469470455,
+      "Salud": 37.36912267180252,
+      "Aumento de precios": 32.9391065685183,
+      "Desempleo": 33.340337288388284,
+      "Escasez de agua": 18.26353935714155,
+      "Corrupción": 23.96250646267429,
+      "Narcotráfico": 27.016071025335428,
+      "Pobreza": 18.133719161164493,
+      "Falta de castigo a delincuentes": 12.516227524497133,
+      "Educación": 10.418005337536869,
+      "Difusión de información falsa o engañosa a través de internet": 7.724170881391073,
+      "Violencia o delitos cometidos a través de internet": 7.923304076563401,
+      "Desastres naturales": 4.927325974239976
+    },
+    "Sonora": {
+      "Inseguridad": 55.47059370997842,
+      "Salud": 36.24900540022345,
+      "Aumento de precios": 31.276552700788997,
+      "Desempleo": 30.81906957457565,
+      "Escasez de agua": 24.196924856976445,
+      "Corrupción": 24.235245076813037,
+      "Narcotráfico": 27.110485015133648,
+      "Pobreza": 16.138012216154003,
+      "Falta de castigo a delincuentes": 15.60214086372989,
+      "Educación": 10.07319293072779,
+      "Difusión de información falsa o engañosa a través de internet": 8.701442666702787,
+      "Violencia o delitos cometidos a través de internet": 7.507485988213801,
+      "Desastres naturales": 4.109264623183777
+    },
+    "Tabasco": {
+      "Inseguridad": 63.39441870759664,
+      "Salud": 38.95287359304104,
+      "Aumento de precios": 31.14925188993301,
+      "Desempleo": 44.03283138096295,
+      "Escasez de agua": 15.56954270425229,
+      "Corrupción": 21.51629893479632,
+      "Narcotráfico": 19.46505245533764,
+      "Pobreza": 17.72118318781674,
+      "Falta de castigo a delincuentes": 12.865470445985537,
+      "Educación": 12.243408863583293,
+      "Difusión de información falsa o engañosa a través de internet": 6.623039047231249,
+      "Violencia o delitos cometidos a través de internet": 7.299057111797937,
+      "Desastres naturales": 6.391327991341547
+    },
+    "Tamaulipas": {
+      "Inseguridad": 58.64729126055579,
+      "Salud": 38.371412073077295,
+      "Aumento de precios": 34.89025995307631,
+      "Desempleo": 40.755460991432,
+      "Escasez de agua": 26.201574180526148,
+      "Corrupción": 21.118372697755408,
+      "Narcotráfico": 15.59428621964062,
+      "Pobreza": 15.3491519327224,
+      "Falta de castigo a delincuentes": 10.062693734862576,
+      "Educación": 13.810271932960212,
+      "Difusión de información falsa o engañosa a través de internet": 8.410852050663316,
+      "Violencia o delitos cometidos a través de internet": 6.281858725063894,
+      "Desastres naturales": 4.953592813258729
+    },
+    "Tlaxcala": {
+      "Inseguridad": 69.11832642610445,
+      "Salud": 36.10767051513931,
+      "Aumento de precios": 31.22829435603043,
+      "Desempleo": 26.696495438168267,
+      "Escasez de agua": 19.48995861401423,
+      "Corrupción": 24.90858642038482,
+      "Narcotráfico": 18.679455162631527,
+      "Pobreza": 14.73511343126837,
+      "Falta de castigo a delincuentes": 18.126143566425608,
+      "Educación": 12.43559443455572,
+      "Difusión de información falsa o engañosa a través de internet": 9.79213274122138,
+      "Violencia o delitos cometidos a través de internet": 9.348144421500052,
+      "Desastres naturales": 5.73301591643608
+    },
+    "Veracruz": {
+      "Inseguridad": 57.11417095553062,
+      "Salud": 40.12721410201671,
+      "Aumento de precios": 36.267195693276335,
+      "Desempleo": 32.549662830504786,
+      "Escasez de agua": 25.62909737857641,
+      "Corrupción": 19.196267140136985,
+      "Narcotráfico": 12.50647271638726,
+      "Pobreza": 20.70480017791085,
+      "Falta de castigo a delincuentes": 13.347023057004511,
+      "Educación": 13.57849670886167,
+      "Difusión de información falsa o engañosa a través de internet": 8.396124197068621,
+      "Violencia o delitos cometidos a través de internet": 7.403218898812223,
+      "Desastres naturales": 8.846914477136053
+    },
+    "Yucatán": {
+      "Inseguridad": 43.98515215210738,
+      "Salud": 43.45183713367536,
+      "Aumento de precios": 36.6564763407679,
+      "Desempleo": 28.16294086203555,
+      "Escasez de agua": 16.92414010473568,
+      "Corrupción": 21.5788935669974,
+      "Narcotráfico": 20.695252820175355,
+      "Pobreza": 16.99777239688817,
+      "Falta de castigo a delincuentes": 21.083965303910237,
+      "Educación": 13.212817023487796,
+      "Difusión de información falsa o engañosa a través de internet": 12.779009419396331,
+      "Violencia o delitos cometidos a través de internet": 11.673513458257997,
+      "Desastres naturales": 6.722260910676523
+    },
+    "Zacatecas": {
+      "Inseguridad": 64.62235121850887,
+      "Salud": 45.15355219534013,
+      "Aumento de precios": 34.159139918347094,
+      "Desempleo": 32.48225167443964,
+      "Escasez de agua": 19.035966783818942,
+      "Corrupción": 23.29621788038714,
+      "Narcotráfico": 19.90057019913711,
+      "Pobreza": 19.373303318843018,
+      "Falta de castigo a delincuentes": 9.501006377807125,
+      "Educación": 11.166875886600076,
+      "Difusión de información falsa o engañosa a través de internet": 5.568950347130966,
+      "Violencia o delitos cometidos a través de internet": 8.03012767041086,
+      "Desastres naturales": 3.759021079248375
+    }
+  },
+  "precision": {
+    "Aguascalientes": {
+      "Inseguridad": {
+        "ic": [
+          59.68006774531401,
+          65.13840451724772
+        ],
+        "cv": 2.231132659682034,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          27.5457723577914,
+          32.74430896663497
+        ],
+        "cv": 4.399255297196255,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          29.46283506652277,
+          34.94955964738952
+        ],
+        "cv": 4.3459791991677,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          19.97446057057636,
+          24.934957088441934
+        ],
+        "cv": 5.635489619472611,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          31.500294230683306,
+          37.68083414573261
+        ],
+        "cv": 4.558087971902281,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          18.01495118938909,
+          21.80352107317263
+        ],
+        "cv": 4.854389705137704,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          24.028901294506475,
+          28.68657212983277
+        ],
+        "cv": 4.507903499141587,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          11.153566293496125,
+          15.359830453526822
+        ],
+        "cv": 8.094221813030329,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          18.53491921671948,
+          23.10300555818613
+        ],
+        "cv": 5.597436253766667,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          10.13845962231395,
+          13.275351007950354
+        ],
+        "cv": 6.8355160715329255,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.458873545943685,
+          10.851647801718237
+        ],
+        "cv": 9.453620901817716,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          7.932078832967337,
+          10.851322270721306
+        ],
+        "cv": 7.929394197565881,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          2.747675474570876,
+          5.02516071479886
+        ],
+        "cv": 14.949269959034869,
+        "precision": "alta"
+      }
+    },
+    "Baja California": {
+      "Inseguridad": {
+        "ic": [
+          62.59988198387188,
+          66.80985244984197
+        ],
+        "cv": 1.6598010379127095,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          31.02341272339971,
+          34.97792308221887
+        ],
+        "cv": 3.0569189264141947,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          30.09122233037345,
+          34.29770860144913
+        ],
+        "cv": 3.333129520518008,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          23.761160504127457,
+          27.535841993532816
+        ],
+        "cv": 3.75432834081422,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          16.316486144965783,
+          20.741820495793096
+        ],
+        "cv": 6.092624982216533,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          27.002712194467204,
+          31.02905159596907
+        ],
+        "cv": 3.5398799941751347,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          22.696283259862017,
+          26.479344177819616
+        ],
+        "cv": 3.924979145111916,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          13.95734208180023,
+          17.123182747202527
+        ],
+        "cv": 5.196903328284992,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          14.250770853358512,
+          17.530242450617866
+        ],
+        "cv": 5.2647779934402905,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.906936676942347,
+          14.725472557683744
+        ],
+        "cv": 5.399543458173865,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.075716529988737,
+          9.482486256877932
+        ],
+        "cv": 7.415924022761276,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          7.695668908235585,
+          10.207846520181528
+        ],
+        "cv": 7.159059216753562,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          5.032974153810394,
+          7.155029292140974
+        ],
+        "cv": 8.883171044601676,
+        "precision": "alta"
+      }
+    },
+    "Baja California Sur": {
+      "Inseguridad": {
+        "ic": [
+          48.66635930427529,
+          53.0654385794945
+        ],
+        "cv": 2.2062209145332763,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          33.67189749248842,
+          38.36000839710626
+        ],
+        "cv": 3.320602570684016,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          33.10386292279547,
+          37.36723055781336
+        ],
+        "cv": 3.086638026250032,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          16.343689262439298,
+          19.88414318319445
+        ],
+        "cv": 4.986094721268131,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          44.269619124638304,
+          49.1830620700942
+        ],
+        "cv": 2.682489805099424,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          18.95201707462226,
+          22.575225186147687
+        ],
+        "cv": 4.451476829346617,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          23.840034208820324,
+          27.47840628965933
+        ],
+        "cv": 3.617242200096362,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          12.505245979790558,
+          15.85839452894822
+        ],
+        "cv": 6.031630797089523,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          10.210495729868958,
+          13.084850330483215
+        ],
+        "cv": 6.295280806276285,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.571179160214593,
+          14.36418263080126
+        ],
+        "cv": 5.494435675083243,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          5.800909491200413,
+          8.31280154904672
+        ],
+        "cv": 9.080372815337087,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          5.69979889279625,
+          7.792949898193956
+        ],
+        "cv": 7.914874892953723,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          9.535930735218807,
+          12.391816502653333
+        ],
+        "cv": 6.644935110822138,
+        "precision": "alta"
+      }
+    },
+    "Campeche": {
+      "Inseguridad": {
+        "ic": [
+          48.59703382199553,
+          54.73510214403142
+        ],
+        "cv": 3.0306810964136264,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          41.51527589608355,
+          47.0335859187372
+        ],
+        "cv": 3.1795601203323858,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          35.33033608626153,
+          39.78321266906806
+        ],
+        "cv": 3.0245885665109844,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          39.06132232150421,
+          44.42111400387492
+        ],
+        "cv": 3.275644211421929,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          14.276537262608178,
+          18.78102297608913
+        ],
+        "cv": 6.952137363070321,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          17.591193387187754,
+          21.84128290564948
+        ],
+        "cv": 5.4990536316310825,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          17.67092621511434,
+          21.67437416553488
+        ],
+        "cv": 5.1914090505025605,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          16.117656227849135,
+          19.499241133162787
+        ],
+        "cv": 4.844044677981955,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          13.476231083263729,
+          17.000978946793506
+        ],
+        "cv": 5.900608175503294,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          9.368916471529545,
+          12.072950399210162
+        ],
+        "cv": 6.434183903354455,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.106538204573281,
+          9.6704235019165
+        ],
+        "cv": 7.797030036949111,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          5.565078329780594,
+          7.767157022465465
+        ],
+        "cv": 8.427015480902405,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          4.730401920537957,
+          6.898637596842563
+        ],
+        "cv": 9.51276062256714,
+        "precision": "alta"
+      }
+    },
+    "Chiapas": {
+      "Inseguridad": {
+        "ic": [
+          45.07237026915142,
+          50.39153907011927
+        ],
+        "cv": 2.8428142655482778,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          44.68400451486397,
+          49.08355392588794
+        ],
+        "cv": 2.393864257719032,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          32.80886434946927,
+          36.60418551383005
+        ],
+        "cv": 2.78966037795076,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          27.30588027057961,
+          31.13054487542365
+        ],
+        "cv": 3.339286219839592,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          20.73212600505872,
+          24.81462837809312
+        ],
+        "cv": 4.573123600586633,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          17.912051550260138,
+          21.03143107722324
+        ],
+        "cv": 4.086743299364634,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          15.796579361832483,
+          18.7987983173966
+        ],
+        "cv": 4.42759833202626,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          26.749277742943026,
+          31.729295296352767
+        ],
+        "cv": 4.3448824933613786,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          7.800600832385443,
+          10.227804200724576
+        ],
+        "cv": 6.868988483478297,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          12.546179102124151,
+          15.327424048990812
+        ],
+        "cv": 5.09084712234199,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          4.483340923718822,
+          6.100361585455216
+        ],
+        "cv": 7.795103282496043,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          6.544446387921561,
+          8.436889934450775
+        ],
+        "cv": 6.444901849354408,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          5.782602389746936,
+          7.741475612361478
+        ],
+        "cv": 7.389968568822488,
+        "precision": "alta"
+      }
+    },
+    "Chihuahua": {
+      "Inseguridad": {
+        "ic": [
+          54.23976719828582,
+          58.337368489304254
+        ],
+        "cv": 1.8570492940790757,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          37.5851378743336,
+          41.399010662825646
+        ],
+        "cv": 2.463599974874577,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          29.07354222398961,
+          32.68765746849933
+        ],
+        "cv": 2.98559023856511,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          34.64878861343615,
+          38.46968634471372
+        ],
+        "cv": 2.6661355001106624,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          18.282039254290176,
+          21.981541652068717
+        ],
+        "cv": 4.6878622836507375,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          20.659550726806632,
+          23.89001546295165
+        ],
+        "cv": 3.699691006936117,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          20.65603487407257,
+          23.94072294765754
+        ],
+        "cv": 3.757809634350978,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          15.285163865085185,
+          18.33730973522366
+        ],
+        "cv": 4.631477443315153,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          14.390258160743828,
+          17.392274279343106
+        ],
+        "cv": 4.81912786441311,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.816824277151422,
+          14.38624617416432
+        ],
+        "cv": 5.002961548830506,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          6.688415993047367,
+          8.681678889422837
+        ],
+        "cv": 6.616555546820716,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          8.308293199412276,
+          10.558708268254136
+        ],
+        "cv": 6.08560377470919,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          3.4107823271323987,
+          4.987198217135548
+        ],
+        "cv": 9.577228920578412,
+        "precision": "alta"
+      }
+    },
+    "Ciudad de México": {
+      "Inseguridad": {
+        "ic": [
+          65.0840757782605,
+          68.07062042469555
+        ],
+        "cv": 1.1443436183931477,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          29.329424427368075,
+          32.156219670810266
+        ],
+        "cv": 2.34565725430321,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          28.96536950004065,
+          31.762175695716447
+        ],
+        "cv": 2.3497441432376207,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          19.133991253440044,
+          21.65824795952392
+        ],
+        "cv": 3.1571840609409216,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          22.790915607882607,
+          25.60580748368677
+        ],
+        "cv": 2.967492905816297,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          23.92690120413991,
+          26.69481578630439
+        ],
+        "cv": 2.789714378312045,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          21.340367008268405,
+          24.02713123936372
+        ],
+        "cv": 3.0215421392802795,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          9.374350291460688,
+          11.18265968683516
+        ],
+        "cv": 4.488040018216768,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          21.46400365343038,
+          24.095299932055937
+        ],
+        "cv": 2.9467046150530845,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          12.66909873765436,
+          14.8568125261271
+        ],
+        "cv": 4.055017447475005,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          11.834927208481677,
+          13.80500219259966
+        ],
+        "cv": 3.920214764620178,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          10.746349066264727,
+          12.757601785826589
+        ],
+        "cv": 4.36585897057358,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          4.326326796991066,
+          5.83597742446769
+        ],
+        "cv": 7.579284138644951,
+        "precision": "alta"
+      }
+    },
+    "Coahuila": {
+      "Inseguridad": {
+        "ic": [
+          46.85716077550742,
+          51.21345256250037
+        ],
+        "cv": 2.266324003548604,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          33.75542961528143,
+          37.94116960036099
+        ],
+        "cv": 2.978637269276037,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          33.483858116820734,
+          37.36884457720311
+        ],
+        "cv": 2.797544587303185,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          38.882304802837,
+          43.2299072162472
+        ],
+        "cv": 2.701381977290201,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          28.16149644724736,
+          33.00592774165732
+        ],
+        "cv": 4.040792386423972,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          23.08716141454481,
+          26.70840013856027
+        ],
+        "cv": 3.7103121642448897,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          12.447369524029025,
+          15.663474157155044
+        ],
+        "cv": 5.837141458251196,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          12.43327371073122,
+          15.448329926886666
+        ],
+        "cv": 5.517236410889019,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          14.547719041615895,
+          17.851137478219524
+        ],
+        "cv": 5.202089674565742,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.565864200855328,
+          14.354354370534924
+        ],
+        "cv": 5.488761841435162,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          8.030579908331632,
+          10.35917123324072
+        ],
+        "cv": 6.460428905626962,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          7.330133554816962,
+          9.673221555313082
+        ],
+        "cv": 7.0306892594709165,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          3.2099143674246893,
+          4.889799762534166
+        ],
+        "cv": 10.58166216125816,
+        "precision": "alta"
+      }
+    },
+    "Colima": {
+      "Inseguridad": {
+        "ic": [
+          67.44823301896007,
+          71.01591456131526
+        ],
+        "cv": 1.3145971117323367,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          36.40123493601212,
+          40.291014849833815
+        ],
+        "cv": 2.587721176815457,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          29.71588615340102,
+          33.50101081902286
+        ],
+        "cv": 3.0548573979059817,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          18.596525365846407,
+          21.80668997364187
+        ],
+        "cv": 4.053734515552724,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          11.912201447495198,
+          15.583969737317604
+        ],
+        "cv": 6.813134656768003,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          27.25607603757032,
+          30.626956903219327
+        ],
+        "cv": 2.971228508552425,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          24.539054742170137,
+          27.98450220550705
+        ],
+        "cv": 3.346843704047929,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          12.544776958190036,
+          15.12444802039456
+        ],
+        "cv": 4.7567602859316445,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          13.911774218433392,
+          16.945101641427645
+        ],
+        "cv": 5.015465723647935,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.373487586294068,
+          14.009004561390045
+        ],
+        "cv": 5.297555141876782,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.765294446180235,
+          9.841544639749628
+        ],
+        "cv": 6.016476427595777,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          8.145161967272067,
+          10.3629412766213
+        ],
+        "cv": 6.113646768010995,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          4.798958803488656,
+          6.686275381557767
+        ],
+        "cv": 8.383952873312179,
+        "precision": "alta"
+      }
+    },
+    "Durango": {
+      "Inseguridad": {
+        "ic": [
+          45.577505197852624,
+          49.92016274106498
+        ],
+        "cv": 2.320100219721536,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          40.80635476873493,
+          44.85866862368685
+        ],
+        "cv": 2.4134786718985657,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          33.41424792500944,
+          37.68980975355751
+        ],
+        "cv": 3.0679108442154925,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          36.451539482251846,
+          40.8710605055403
+        ],
+        "cv": 2.9161689665105506,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          25.09898487404425,
+          30.57131662429153
+        ],
+        "cv": 5.015252153983012,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          20.482267305988625,
+          23.90480815656375
+        ],
+        "cv": 3.93401523601418,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          18.402783651782357,
+          21.769275419917303
+        ],
+        "cv": 4.27560319429877,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          17.411366833480823,
+          20.738926334783034
+        ],
+        "cv": 4.450121607065922,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          9.605690773693988,
+          12.091848623596585
+        ],
+        "cv": 5.846044841203328,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.634401462704366,
+          14.326267671865793
+        ],
+        "cv": 5.290314822025547,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          5.977708138857327,
+          8.07842649233951
+        ],
+        "cv": 7.625105382303644,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          5.192671607093157,
+          7.176192594781826
+        ],
+        "cv": 8.181838586031065,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          3.0404748001369573,
+          4.768536757837831
+        ],
+        "cv": 11.290343951824704,
+        "precision": "alta"
+      }
+    },
+    "Estado de México": {
+      "Inseguridad": {
+        "ic": [
+          66.0786588034883,
+          70.12189311821167
+        ],
+        "cv": 1.5145861167691816,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          29.5955094870723,
+          33.68947503753674
+        ],
+        "cv": 3.300558496776109,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          28.98513658404534,
+          32.8353422662297
+        ],
+        "cv": 3.177572692268065,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          23.774875369114667,
+          27.61104368951107
+        ],
+        "cv": 3.8088814421381465,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          30.62767991805993,
+          35.73196415621591
+        ],
+        "cv": 3.924413231037689,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          22.85871012878625,
+          26.992258933588893
+        ],
+        "cv": 4.230516500490273,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          15.042044067193892,
+          18.19671883043313
+        ],
+        "cv": 4.842322036429013,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          13.29190514769941,
+          16.422010237295922
+        ],
+        "cv": 5.374560612290486,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          15.589441656585118,
+          18.813759124039773
+        ],
+        "cv": 4.7817060478317055,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.441441689447068,
+          14.338965715704916
+        ],
+        "cv": 5.734310407096211,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.834443415214563,
+          10.37812430332622
+        ],
+        "cv": 7.1258286670053375,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          6.7106626186941245,
+          9.1344352207617
+        ],
+        "cv": 7.804424352906003,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          3.6465213206987737,
+          5.456786017927255
+        ],
+        "cv": 10.145811879189727,
+        "precision": "alta"
+      }
+    },
+    "Guanajuato": {
+      "Inseguridad": {
+        "ic": [
+          64.5636194329492,
+          69.61559100662518
+        ],
+        "cv": 1.9209656315144197,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          35.13498055128272,
+          39.18419050323937
+        ],
+        "cv": 2.7797988265507465,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          31.75217609139897,
+          36.75689683856157
+        ],
+        "cv": 3.727139842111788,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          23.021942768499784,
+          27.00227143209352
+        ],
+        "cv": 4.059593864406738,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          17.784399687654783,
+          23.03381209574433
+        ],
+        "cv": 6.561462444735621,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          20.29437366156877,
+          24.87981645159988
+        ],
+        "cv": 5.1788678927193565,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          22.54229447493088,
+          26.22392227808427
+        ],
+        "cv": 3.851809013060213,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          16.072678233624227,
+          19.84623588836801
+        ],
+        "cv": 5.360085528163602,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          12.938504735522471,
+          15.875548797722397
+        ],
+        "cv": 5.2005590492168325,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          10.897890909725533,
+          13.997434439542126
+        ],
+        "cv": 6.352195594652176,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.82778736565358,
+          10.49792532630629
+        ],
+        "cv": 7.433900710693761,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          7.280480022203338,
+          9.973595823603338
+        ],
+        "cv": 7.963559952227818,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          2.47980096767562,
+          4.200951912250681
+        ],
+        "cv": 13.144300542333182,
+        "precision": "alta"
+      }
+    },
+    "Guerrero": {
+      "Inseguridad": {
+        "ic": [
+          47.15480642444102,
+          52.35285303792975
+        ],
+        "cv": 2.6651863917285943,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          41.96177940140346,
+          46.94495915310544
+        ],
+        "cv": 2.8596692333604965,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          36.23568850195252,
+          40.70458925952676
+        ],
+        "cv": 2.9634041795299573,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          28.22024862723778,
+          32.61462204788828
+        ],
+        "cv": 3.685431119607263,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          27.38704219033909,
+          32.57499332438075
+        ],
+        "cv": 4.414316193867408,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          13.941251810575311,
+          16.94295003488228
+        ],
+        "cv": 4.958776961549192,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          9.266094375975824,
+          12.310941116488133
+        ],
+        "cv": 7.199752883095719,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          26.00658765487261,
+          31.208748508059845
+        ],
+        "cv": 4.638902571589286,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          6.265853164482943,
+          8.727731072203085
+        ],
+        "cv": 8.377317505755348,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          12.688279945504092,
+          15.896525277101244
+        ],
+        "cv": 5.726328552224367,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          3.4786594264415016,
+          5.296955574345548
+        ],
+        "cv": 10.571362989310408,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          4.046089882959348,
+          5.930695210618535
+        ],
+        "cv": 9.637707151347838,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          12.961936292766415,
+          16.345173408895533
+        ],
+        "cv": 5.889838347594805,
+        "precision": "alta"
+      }
+    },
+    "Hidalgo": {
+      "Inseguridad": {
+        "ic": [
+          53.9128229207606,
+          59.15268910303024
+        ],
+        "cv": 2.3644708855520435,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          36.385583761876106,
+          40.96352370815478
+        ],
+        "cv": 3.0196646379733774,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          33.01849571994112,
+          36.74774227641779
+        ],
+        "cv": 2.7272171600082773,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          27.894990408238435,
+          32.4546264141837
+        ],
+        "cv": 3.854779903305298,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          28.32968414734601,
+          33.7853829617011
+        ],
+        "cv": 4.481231258038792,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          18.205327088410307,
+          21.76371292774273
+        ],
+        "cv": 4.542273165724079,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          13.554125251464251,
+          16.483207869154217
+        ],
+        "cv": 4.975241646732137,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          13.24723247483511,
+          16.882581756952632
+        ],
+        "cv": 6.155929232181804,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          14.5635355257665,
+          18.142288956218795
+        ],
+        "cv": 5.582781159910344,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          10.681570912211612,
+          13.456913112154211
+        ],
+        "cv": 5.866113700051476,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          8.531658423283895,
+          11.199224035965836
+        ],
+        "cv": 6.897830679515321,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          6.898057601690723,
+          9.024314767313063
+        ],
+        "cv": 6.813212625356209,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          5.635961852781025,
+          8.203632858928014
+        ],
+        "cv": 9.465856875979563,
+        "precision": "alta"
+      }
+    },
+    "Jalisco": {
+      "Inseguridad": {
+        "ic": [
+          59.09571889757666,
+          63.40531202612016
+        ],
+        "cv": 1.794900816572304,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          29.80731788494873,
+          33.77993222509109
+        ],
+        "cv": 3.1875007137209392,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          35.73552218621856,
+          40.17958373684914
+        ],
+        "cv": 2.9867288131774736,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          18.205780747052643,
+          21.394040224999948
+        ],
+        "cv": 4.107753416614482,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          20.14670145137775,
+          25.287923782577472
+        ],
+        "cv": 5.773289874081998,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          24.93783073361045,
+          28.58257105722482
+        ],
+        "cv": 3.474490712656781,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          22.610390729147237,
+          26.35307358205756
+        ],
+        "cv": 3.899912097058078,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          16.544083960055957,
+          20.170231374607887
+        ],
+        "cv": 5.039111296620964,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          15.512628651089758,
+          18.696530521213216
+        ],
+        "cv": 4.748552051434323,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          10.912943373868778,
+          13.68339075255404
+        ],
+        "cv": 5.746765161379264,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.814202167595283,
+          10.453719423845218
+        ],
+        "cv": 7.371897623589187,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          8.107358323467308,
+          10.686778217918391
+        ],
+        "cv": 7.002346479155561,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          3.969256143679584,
+          6.188742658580837
+        ],
+        "cv": 11.147777245054067,
+        "precision": "alta"
+      }
+    },
+    "Michoacán": {
+      "Inseguridad": {
+        "ic": [
+          57.27831484051724,
+          61.556087138810895
+        ],
+        "cv": 1.8366204150749028,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          34.96764468230965,
+          38.81729685512938
+        ],
+        "cv": 2.661936447346829,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          32.644670455132584,
+          36.291702430621314
+        ],
+        "cv": 2.6992000330839554,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          30.01920154549581,
+          33.98933624178104
+        ],
+        "cv": 3.164544913379927,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          20.53305947491457,
+          24.544625057145947
+        ],
+        "cv": 4.540422062574742,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          19.54738271824972,
+          22.83273887295165
+        ],
+        "cv": 3.9551611859789553,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          17.835270426196935,
+          20.9911764567482
+        ],
+        "cv": 4.147060231626895,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          21.074412105515663,
+          24.827632092499087
+        ],
+        "cv": 4.1717274036066,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          10.875091761881915,
+          13.384594905194456
+        ],
+        "cv": 5.277721695909815,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.988851925391389,
+          14.496213206248957
+        ],
+        "cv": 4.830140886053309,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          6.175805254051504,
+          8.275554851197038
+        ],
+        "cv": 7.413148707581427,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          6.267680046572823,
+          8.271937243868997
+        ],
+        "cv": 7.033061340440932,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          4.165177943752086,
+          5.936485684272615
+        ],
+        "cv": 8.94633272616506,
+        "precision": "alta"
+      }
+    },
+    "Morelos": {
+      "Inseguridad": {
+        "ic": [
+          73.40268454326758,
+          77.64439479127182
+        ],
+        "cv": 1.4327571848255831,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          31.572103389450728,
+          35.54380718640843
+        ],
+        "cv": 3.019223714402815,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          25.788995783500063,
+          29.82430948850548
+        ],
+        "cv": 3.702052077092268,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          24.87998423787088,
+          28.520372329234988
+        ],
+        "cv": 3.4781431854426565,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          19.085089813451013,
+          24.622551426194256
+        ],
+        "cv": 6.463939568862143,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          23.99229402017381,
+          27.986259420567425
+        ],
+        "cv": 3.9203427457894944,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          20.07985384671163,
+          23.805085953860328
+        ],
+        "cv": 4.330935930944364,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          13.077708870361135,
+          16.75730496877653
+        ],
+        "cv": 6.2924219116949525,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          14.918147370847448,
+          18.163268784991416
+        ],
+        "cv": 5.004846778899319,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          10.139906108722103,
+          13.08673070174245
+        ],
+        "cv": 6.473093575635894,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          5.438132072946666,
+          7.724119093448034
+        ],
+        "cv": 8.861097495213158,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          6.406227837491573,
+          8.597564381728247
+        ],
+        "cv": 7.451641776724635,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          3.7419926838012536,
+          5.885187842250144
+        ],
+        "cv": 11.358122085869429,
+        "precision": "alta"
+      }
+    },
+    "Nacional": {
+      "Inseguridad": {
+        "ic": [
+          60.211120624861856,
+          61.1820160509624
+        ],
+        "cv": 0.4080583324556456,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          36.20152605357987,
+          37.1272133764263
+        ],
+        "cv": 0.6440714160682646,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          33.31273228852781,
+          34.22287360388172
+        ],
+        "cv": 0.6875748100873509,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          27.07276650791186,
+          27.933913943181867
+        ],
+        "cv": 0.798741048831121,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          24.811666906773517,
+          25.91514355253157
+        ],
+        "cv": 1.10986337117278,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          22.54718033160048,
+          23.404837187045736
+        ],
+        "cv": 0.9522542249877018,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          19.115832894193822,
+          19.86070549198485
+        ],
+        "cv": 0.9750405126383994,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          16.84864959719751,
+          17.611166162349857
+        ],
+        "cv": 1.1289644337272795,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          15.34715869635853,
+          16.0591249115884
+        ],
+        "cv": 1.156609529256484,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          12.626196949902685,
+          13.26654474737104
+        ],
+        "cv": 1.2617746847844806,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          8.50012969716017,
+          9.056619494364126
+        ],
+        "cv": 1.617175040909354,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          8.22920091651924,
+          8.77418908254031
+        ],
+        "cv": 1.6352926490589466,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          5.57686081138929,
+          6.038762956690798
+        ],
+        "cv": 2.0288566895160414,
+        "precision": "alta"
+      }
+    },
+    "Nayarit": {
+      "Inseguridad": {
+        "ic": [
+          49.75050749077352,
+          55.39833093416768
+        ],
+        "cv": 2.740441659959212,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          37.16061193318196,
+          42.05045623139558
+        ],
+        "cv": 3.1495832303551823,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          34.43160292543365,
+          40.48504798157872
+        ],
+        "cv": 4.1225713351998285,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          26.33304638122776,
+          31.74549406937794
+        ],
+        "cv": 4.7546871541408375,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          13.246754514841944,
+          19.31028303846642
+        ],
+        "cv": 9.502206694278463,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          23.11266270099733,
+          27.473065214414763
+        ],
+        "cv": 4.397871201195172,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          20.76257399564784,
+          25.037672917407743
+        ],
+        "cv": 4.762360612172823,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          19.52436902311097,
+          24.10742028908105
+        ],
+        "cv": 5.3591463909462975,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          11.971896125098688,
+          15.751000279787728
+        ],
+        "cv": 6.954952817619075,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          10.674273800034708,
+          14.00704474118086
+        ],
+        "cv": 6.889394237507866,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          6.907559134577528,
+          10.07950661611678
+        ],
+        "cv": 9.526898733170537,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          5.392978188472561,
+          8.391017510735491
+        ],
+        "cv": 11.09701375778594,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          5.213831656132218,
+          8.191507360592848
+        ],
+        "cv": 11.332964397981677,
+        "precision": "alta"
+      }
+    },
+    "Nuevo León": {
+      "Inseguridad": {
+        "ic": [
+          63.88222887425008,
+          68.05463529904034
+        ],
+        "cv": 1.6134829348090938,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          30.062370215652575,
+          34.09856535490849
+        ],
+        "cv": 3.209559237255105,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          31.236948832102687,
+          35.3926819017729
+        ],
+        "cv": 3.182175784209406,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          13.639434560166844,
+          16.961025872265562
+        ],
+        "cv": 5.538117469475007,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          19.679538034875453,
+          23.82289722070144
+        ],
+        "cv": 4.859403285951816,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          25.449475790062397,
+          29.267683007648277
+        ],
+        "cv": 3.5602449939580496,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          20.5571492781335,
+          24.061211521490875
+        ],
+        "cv": 4.006841190075396,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          11.304075115925087,
+          14.10589228315932
+        ],
+        "cv": 5.625739428390031,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          17.67561902625636,
+          21.13429204675112
+        ],
+        "cv": 4.546851676030951,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.3061777797342,
+          14.152308121265325
+        ],
+        "cv": 5.703824346642334,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          9.321152775571582,
+          11.989880636345136
+        ],
+        "cv": 6.3891591787945305,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          9.66333308231764,
+          12.346263800143392
+        ],
+        "cv": 6.21929701976106,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          4.978688309447369,
+          7.147891357096249
+        ],
+        "cv": 9.12653261870581,
+        "precision": "alta"
+      }
+    },
+    "Oaxaca": {
+      "Inseguridad": {
+        "ic": [
+          41.656692336586346,
+          46.71728427921799
+        ],
+        "cv": 2.9216006379713417,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          47.21149514622338,
+          52.0030884612924
+        ],
+        "cv": 2.464043468189044,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          36.66749412096121,
+          40.64028185656333
+        ],
+        "cv": 2.621899922141902,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          26.18661223998564,
+          30.236970618821765
+        ],
+        "cv": 3.6624922988821447,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          29.21265553598797,
+          35.16733239942079
+        ],
+        "cv": 4.719013684151388,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          14.9106193516221,
+          18.21158927378249
+        ],
+        "cv": 5.084710221712398,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          11.134543271763132,
+          14.10420267386095
+        ],
+        "cv": 6.003199807444419,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          24.260609568708304,
+          28.89159475661344
+        ],
+        "cv": 4.445248461170488,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          8.696664421200285,
+          11.551414159007765
+        ],
+        "cv": 7.193299662975501,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          14.196303057471782,
+          16.961400366727165
+        ],
+        "cv": 4.527817452032997,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          5.163627421073626,
+          7.41853004315635
+        ],
+        "cv": 9.143587057636507,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          5.320255799746056,
+          7.9414568511924335
+        ],
+        "cv": 10.084274259502248,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          6.988094958322476,
+          9.950171617718787
+        ],
+        "cv": 8.922185720411646,
+        "precision": "alta"
+      }
+    },
+    "Puebla": {
+      "Inseguridad": {
+        "ic": [
+          61.72017402383212,
+          65.62959651840286
+        ],
+        "cv": 1.566240209985302,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          33.66371299083411,
+          37.788954866552366
+        ],
+        "cv": 2.9456076390516768,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          33.03012376812216,
+          37.10945505338672
+        ],
+        "cv": 2.9673566722865927,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          23.771034261226177,
+          27.441334057383905
+        ],
+        "cv": 3.656542351576193,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          25.164634476955072,
+          30.04136437683801
+        ],
+        "cv": 4.506987558598122,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          18.358806977366587,
+          21.28692812106769
+        ],
+        "cv": 3.768222118525373,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          15.033538298620591,
+          18.104948102382437
+        ],
+        "cv": 4.728779097763519,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          16.775175778462657,
+          19.895078709559765
+        ],
+        "cv": 4.340813097611161,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          16.86730323955104,
+          20.13873505760836
+        ],
+        "cv": 4.51033923964754,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.21485110916029,
+          13.605989661019866
+        ],
+        "cv": 4.915098002536735,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.152329628960612,
+          9.136544188743027
+        ],
+        "cv": 6.215005276396978,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          8.40812491899005,
+          10.682546807308436
+        ],
+        "cv": 6.078462546585737,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          5.330514606969476,
+          7.446580708522846
+        ],
+        "cv": 8.449694827806221,
+        "precision": "alta"
+      }
+    },
+    "Querétaro": {
+      "Inseguridad": {
+        "ic": [
+          63.563188695896976,
+          67.38733133884716
+        ],
+        "cv": 1.4899468781498502,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          31.326694713272587,
+          35.51966845083257
+        ],
+        "cv": 3.2002822798748123,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          31.28701473687045,
+          35.8088686512158
+        ],
+        "cv": 3.4384647867312186,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          16.044814565559467,
+          19.628504750608347
+        ],
+        "cv": 5.125436586132719,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          23.706340056358084,
+          28.403861913488765
+        ],
+        "cv": 4.599281396862562,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          20.182972055042164,
+          23.59293991254537
+        ],
+        "cv": 3.97428503699124,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          20.125796426870263,
+          23.58951777203614
+        ],
+        "cv": 4.0425301758118914,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          10.701430872270471,
+          14.09186311444939
+        ],
+        "cv": 6.976936462678894,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          17.880134914238944,
+          21.81486330609476
+        ],
+        "cv": 5.057348723125464,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          14.335756024662704,
+          17.525041045676314
+        ],
+        "cv": 5.107173658018316,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          10.371309630883422,
+          13.234456802460867
+        ],
+        "cv": 6.188273434707727,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          8.964281557744883,
+          11.72094501028791
+        ],
+        "cv": 6.799349963846063,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          3.617205754142185,
+          5.2802870393887416
+        ],
+        "cv": 9.536516404223406,
+        "precision": "alta"
+      }
+    },
+    "Quintana Roo": {
+      "Inseguridad": {
+        "ic": [
+          64.17442567149936,
+          68.30661108596152
+        ],
+        "cv": 1.5913657653368132,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          31.170093467868824,
+          35.70410282799449
+        ],
+        "cv": 3.4591370211949206,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          31.018021498512123,
+          35.14353764576215
+        ],
+        "cv": 3.181386902594692,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          20.13863834331744,
+          24.16751239400282
+        ],
+        "cv": 4.639419021594484,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          13.05346962497126,
+          16.925120531844993
+        ],
+        "cv": 6.589142734901459,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          26.97628873604445,
+          30.783794097670203
+        ],
+        "cv": 3.363230592885798,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          27.370613443127247,
+          31.271381246162814
+        ],
+        "cv": 3.393792563085273,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          11.82461530451352,
+          15.5827896287686
+        ],
+        "cv": 6.996050462966472,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          15.266348060407717,
+          18.646843542658463
+        ],
+        "cv": 5.085757227370894,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.47459726063044,
+          14.25609296465722
+        ],
+        "cv": 5.515322165137474,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.895226552957365,
+          10.326587438592265
+        ],
+        "cv": 6.807720945610489,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          6.461464815333926,
+          8.806124823771604
+        ],
+        "cv": 7.835258443688684,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          7.359110410112149,
+          10.02047174723851
+        ],
+        "cv": 7.812831198170722,
+        "precision": "alta"
+      }
+    },
+    "San Luis Potosí": {
+      "Inseguridad": {
+        "ic": [
+          55.28899145750252,
+          60.43349002750635
+        ],
+        "cv": 2.268136782660786,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          44.80311477880673,
+          50.20244085233564
+        ],
+        "cv": 2.8995759063558,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          31.687768481564888,
+          36.81538575636125
+        ],
+        "cv": 3.8189938722599854,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          26.454941978044733,
+          31.69940932832225
+        ],
+        "cv": 4.601115115194865,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          30.76447065785756,
+          37.2988590019564
+        ],
+        "cv": 4.898190583380249,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          15.890231731723066,
+          19.82898440273681
+        ],
+        "cv": 5.626012849016609,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          11.850924279549073,
+          15.359423253523945
+        ],
+        "cv": 6.578565359190016,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          11.75980016833922,
+          14.934531273811922
+        ],
+        "cv": 6.067807959935148,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          11.885715754753242,
+          15.101136674077988
+        ],
+        "cv": 6.078963382383429,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          10.791022574222604,
+          14.13566577074354
+        ],
+        "cv": 6.845877746991118,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          6.818072789385662,
+          9.9239237003625
+        ],
+        "cv": 9.464927391982227,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          5.838990553082847,
+          8.526556370458062
+        ],
+        "cv": 9.545108564117577,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          4.605915763844521,
+          7.123676929026583
+        ],
+        "cv": 10.951548418495353,
+        "precision": "alta"
+      }
+    },
+    "Sinaloa": {
+      "Inseguridad": {
+        "ic": [
+          60.2646036786263,
+          63.84611926031462
+        ],
+        "cv": 1.472317479858135,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          35.567645794685305,
+          39.170599548919725
+        ],
+        "cv": 2.459573010970318,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          31.286539617787916,
+          34.59167351924868
+        ],
+        "cv": 2.559712424743513,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          31.476856668248217,
+          35.20381790852835
+        ],
+        "cv": 2.851667066877385,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          16.624957581649777,
+          19.90212113263332
+        ],
+        "cv": 4.577486836459648,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          22.41024691658299,
+          25.5147660087656
+        ],
+        "cv": 3.3050347107998093,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          25.3957428829794,
+          28.636399167691447
+        ],
+        "cv": 3.0600231656151142,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          16.667111019232877,
+          19.60032730309611
+        ],
+        "cv": 4.126398195091165,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          11.348534021027588,
+          13.683921027966674
+        ],
+        "cv": 4.759916599470974,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          9.336750846576278,
+          11.49925982849746
+        ],
+        "cv": 5.295259857316981,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          6.7783564769168025,
+          8.66998528586534
+        ],
+        "cv": 6.247380813289618,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          6.928962524497664,
+          8.917645628629137
+        ],
+        "cv": 6.40284802272698,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          4.090114528146014,
+          5.764537420333939
+        ],
+        "cv": 8.6689758140591,
+        "precision": "alta"
+      }
+    },
+    "Sonora": {
+      "Inseguridad": {
+        "ic": [
+          52.47808167413075,
+          58.4631057458261
+        ],
+        "cv": 2.7524346737786503,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          34.02762339933693,
+          38.47038740110997
+        ],
+        "cv": 3.12659106423545,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          28.90468346162744,
+          33.64842193995055
+        ],
+        "cv": 3.869152008202722,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          28.17060773630048,
+          33.46753141285081
+        ],
+        "cv": 4.384480318805715,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          21.39320522323604,
+          27.000644490716848
+        ],
+        "cv": 5.911780977720107,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          22.1575639539984,
+          26.312926199627668
+        ],
+        "cv": 4.373966039259622,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          24.796350676239918,
+          29.42461935402737
+        ],
+        "cv": 4.355070683872977,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          14.164451018349256,
+          18.111573413958748
+        ],
+        "cv": 6.239423821131409,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          13.61387078755282,
+          17.590410939906963
+        ],
+        "cv": 6.501822519830121,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          8.474979068770383,
+          11.6714067926852
+        ],
+        "cv": 8.094903386642876,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.125059193967703,
+          10.277826139437872
+        ],
+        "cv": 9.243033745258918,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          6.1742990352728215,
+          8.840672941154779
+        ],
+        "cv": 9.060255670643237,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          2.838282601503672,
+          5.380246644863882
+        ],
+        "cv": 15.780444303450494,
+        "precision": "moderada"
+      }
+    },
+    "Tabasco": {
+      "Inseguridad": {
+        "ic": [
+          61.47970064643766,
+          65.30913676875561
+        ],
+        "cv": 1.540982613130275,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          36.88064448797575,
+          41.02510269810633
+        ],
+        "cv": 2.7142021883365515,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          29.34957146526405,
+          32.948932314601976
+        ],
+        "cv": 2.9477571453240605,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          41.788149254323685,
+          46.27751350760221
+        ],
+        "cv": 2.600891078456401,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          13.735202216522069,
+          17.403883191982512
+        ],
+        "cv": 6.011017932391714,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          19.804635818859097,
+          23.227962050733534
+        ],
+        "cv": 4.058771960631814,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          17.707752687852974,
+          21.22235222282231
+        ],
+        "cv": 4.606108902506097,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          16.128552650166643,
+          19.313813725466847
+        ],
+        "cv": 4.585284132723859,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          11.33961879655994,
+          14.391322095411136
+        ],
+        "cv": 6.051047591079518,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          10.812027773073188,
+          13.674789954093397
+        ],
+        "cv": 5.964813254928063,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          5.667432809050211,
+          7.578645285412288
+        ],
+        "cv": 7.361487674716526,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          6.180506553790299,
+          8.417607669805573
+        ],
+        "cv": 7.818668239840688,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          5.285945493914117,
+          7.4967104887689775
+        ],
+        "cv": 8.823998122405744,
+        "precision": "alta"
+      }
+    },
+    "Tamaulipas": {
+      "Inseguridad": {
+        "ic": [
+          56.83071365263129,
+          60.46386886848029
+        ],
+        "cv": 1.5803377960763805,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          36.68150253828017,
+          40.06132160787442
+        ],
+        "cv": 2.24698205164146,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          33.309753761411955,
+          36.47076614474068
+        ],
+        "cv": 2.311191464659002,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          38.898215811622265,
+          42.61270617124176
+        ],
+        "cv": 2.3250235631752747,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          24.439428558957403,
+          27.963719802094893
+        ],
+        "cv": 3.431297228025667,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          19.647866154882475,
+          22.588879240628334
+        ],
+        "cv": 3.552633770503692,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          14.216694680707146,
+          16.97187775857409
+        ],
+        "cv": 4.507117646085266,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          14.062057369365004,
+          16.636246496079792
+        ],
+        "cv": 4.278287833428643,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          8.98676846616979,
+          11.138619003555364
+        ],
+        "cv": 5.455213863032922,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          12.575290485553737,
+          15.045253380366692
+        ],
+        "cv": 4.562492167178688,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.452273874758369,
+          9.369430226568262
+        ],
+        "cv": 5.814755686638392,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          5.428794595606393,
+          7.134922854521393
+        ],
+        "cv": 6.928471648161676,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          4.2116253398990136,
+          5.695560286618445
+        ],
+        "cv": 7.642025649212793,
+        "precision": "alta"
+      }
+    },
+    "Tlaxcala": {
+      "Inseguridad": {
+        "ic": [
+          66.98336799592909,
+          71.2532848562798
+        ],
+        "cv": 1.575941666290292,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          33.77219728741206,
+          38.44314374286656
+        ],
+        "cv": 3.300041116833126,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          29.260691410987143,
+          33.195897301073714
+        ],
+        "cv": 3.2146458021318605,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          24.45555031434092,
+          28.93744056199561
+        ],
+        "cv": 4.28273198457674,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          17.57308375539896,
+          21.4068334726295
+        ],
+        "cv": 5.017955123523437,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          22.79773116539613,
+          27.01944167537352
+        ],
+        "cv": 4.3236775811155335,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          16.931304589869235,
+          20.42760573539382
+        ],
+        "cv": 4.774837112573096,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          13.00143634342426,
+          16.46879051911248
+        ],
+        "cv": 6.002866082958532,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          16.392145514641093,
+          19.86014161821012
+        ],
+        "cv": 4.880756242062496,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          10.616371116724403,
+          14.25481775238704
+        ],
+        "cv": 7.463858419020528,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          8.35633863327187,
+          11.22792684917089
+        ],
+        "cv": 7.480985334034424,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          7.953791189584813,
+          10.742497653415292
+        ],
+        "cv": 7.61011681125355,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          4.631608374850131,
+          6.834423458022028
+        ],
+        "cv": 9.80186748910105,
+        "precision": "alta"
+      }
+    },
+    "Veracruz": {
+      "Inseguridad": {
+        "ic": [
+          54.92702609351163,
+          59.30131581754961
+        ],
+        "cv": 1.953788730633614,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          38.25578193151824,
+          41.99864627251517
+        ],
+        "cv": 2.379463297550443,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          34.360486507060486,
+          38.17390487949218
+        ],
+        "cv": 2.682343618517363,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          30.80549345883301,
+          34.29383220217657
+        ],
+        "cv": 2.733921813935425,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          23.43171008948267,
+          27.82648466767016
+        ],
+        "cv": 4.374387233631137,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          17.663466030703965,
+          20.729068249570005
+        ],
+        "cv": 4.073924251286516,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          11.250301817321535,
+          13.762643615452983
+        ],
+        "cv": 5.124574566030236,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          18.9769227875304,
+          22.432677568291304
+        ],
+        "cv": 4.25780538598676,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          12.064773367078526,
+          14.629272746930496
+        ],
+        "cv": 4.9015351414195125,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          12.25641772422114,
+          14.9005756935022
+        ],
+        "cv": 4.967634552388531,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          7.313794704342535,
+          9.478453689794708
+        ],
+        "cv": 6.57695041067929,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          6.400840519018503,
+          8.40559727860594
+        ],
+        "cv": 6.908042943227483,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          7.600585199729432,
+          10.093243754542677
+        ],
+        "cv": 7.187616496514192,
+        "precision": "alta"
+      }
+    },
+    "Yucatán": {
+      "Inseguridad": {
+        "ic": [
+          41.9932787625885,
+          45.97702554162628
+        ],
+        "cv": 2.310465881562977,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          41.25536987565752,
+          45.64830439169319
+        ],
+        "cv": 2.579054498353247,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          34.699475147442776,
+          38.61347753409304
+        ],
+        "cv": 2.7238569995447084,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          26.347863001538645,
+          29.978018722532457
+        ],
+        "cv": 3.2882224105897278,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          15.242010348904486,
+          18.60626986056688
+        ],
+        "cv": 5.071037358173756,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          19.876929097868345,
+          23.280858036126457
+        ],
+        "cv": 4.024067389031676,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          18.847013066419237,
+          22.54349257393148
+        ],
+        "cv": 4.556501311657386,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          15.445714644757151,
+          18.549830149019183
+        ],
+        "cv": 4.658646919003422,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          19.39242877052433,
+          22.775501837296137
+        ],
+        "cv": 4.093294743774688,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          11.914590270786894,
+          14.511043776188698
+        ],
+        "cv": 5.013015672095195,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          11.387223879467324,
+          14.170794959325338
+        ],
+        "cv": 5.5567269725248325,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          10.352365559988767,
+          12.994661356527226
+        ],
+        "cv": 5.774226007856504,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          5.756150588340962,
+          7.688371233012083
+        ],
+        "cv": 7.3325542747110495,
+        "precision": "alta"
+      }
+    },
+    "Zacatecas": {
+      "Inseguridad": {
+        "ic": [
+          61.90841131388037,
+          67.33629112313737
+        ],
+        "cv": 2.142700150239354,
+        "precision": "alta"
+      },
+      "Salud": {
+        "ic": [
+          42.45934828879385,
+          47.84775610188642
+        ],
+        "cv": 3.0442650977355696,
+        "precision": "alta"
+      },
+      "Aumento de precios": {
+        "ic": [
+          31.47870899421833,
+          36.83957084247586
+        ],
+        "cv": 4.003516485760087,
+        "precision": "alta"
+      },
+      "Desempleo": {
+        "ic": [
+          29.77470762814109,
+          35.18979572073818
+        ],
+        "cv": 4.252784066409817,
+        "precision": "alta"
+      },
+      "Escasez de agua": {
+        "ic": [
+          16.418605285967384,
+          21.653328281670507
+        ],
+        "cv": 7.015081159140996,
+        "precision": "alta"
+      },
+      "Corrupción": {
+        "ic": [
+          21.02481903824363,
+          25.567616722530648
+        ],
+        "cv": 4.974528338580432,
+        "precision": "alta"
+      },
+      "Narcotráfico": {
+        "ic": [
+          17.87632011053319,
+          21.92482028774103
+        ],
+        "cv": 5.1897038482634095,
+        "precision": "alta"
+      },
+      "Pobreza": {
+        "ic": [
+          17.378788653405365,
+          21.367817984280663
+        ],
+        "cv": 5.252638161054954,
+        "precision": "alta"
+      },
+      "Falta de castigo a delincuentes": {
+        "ic": [
+          8.024627004592201,
+          10.977385751022048
+        ],
+        "cv": 7.928157842436543,
+        "precision": "alta"
+      },
+      "Educación": {
+        "ic": [
+          9.589745161418302,
+          12.744006611781847
+        ],
+        "cv": 7.205762304760397,
+        "precision": "alta"
+      },
+      "Difusión de información falsa o engañosa a través de internet": {
+        "ic": [
+          4.357686298120164,
+          6.780214396141767
+        ],
+        "cv": 11.097097715345669,
+        "precision": "alta"
+      },
+      "Violencia o delitos cometidos a través de internet": {
+        "ic": [
+          6.631163595496728,
+          9.42909174532499
+        ],
+        "cv": 8.88849107229847,
+        "precision": "alta"
+      },
+      "Desastres naturales": {
+        "ic": [
+          2.758317029354267,
+          4.759725129142483
+        ],
+        "cv": 13.582347105762665,
+        "precision": "alta"
+      }
+    }
+  },
+  "topics": [
+    "Inseguridad",
+    "Salud",
+    "Aumento de precios",
+    "Desempleo",
+    "Escasez de agua",
+    "Corrupción",
+    "Narcotráfico",
+    "Pobreza",
+    "Falta de castigo a delincuentes",
+    "Educación",
+    "Difusión de información falsa o engañosa a través de internet",
+    "Violencia o delitos cometidos a través de internet",
+    "Desastres naturales"
+  ]
+}
