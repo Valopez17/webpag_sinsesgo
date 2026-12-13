@@ -68,7 +68,7 @@ def construir(ctx):
         'Cargos locales en juego el 6 de junio de 2027, por entidad. Todas eligen además diputaciones federales.',
         lambda m, u: cartograma2(GEO, cat, est, None if m == 'ancho' else nombres, 'ancho' if m == 'descarga' else m, lab, u, hallazgo=hall),
         ['tepjf-cal', 'ine-330'], [['Entidad', 'Qué elige']] + [[e['nombre'], nombres[cat[c]]] for c, e in orden],
-        clase='is-band is-marfil', nota=ley, descarga=True,
+        clase='is-marco', nota=ley, descarga=True,
         social={'titulo': 'En 2027, 17 entidades eligen gubernatura', 'sub': 'Las 32 votan el 6 de junio. Estas 17 entidades suman %d de los 300 distritos federales.' % gub_dist, 'fondo': MARFIL})
 
     # 2 · Círculos proporcionales
@@ -85,7 +85,7 @@ def construir(ctx):
         'Los %s cargos locales de 2027 (INE, corte al 16 de noviembre de 2026); no incluye las 500 diputaciones federales. El área de cada círculo es proporcional al número de cargos.' % num(tot),
         lambda m, u: circulos(partes, m, lab, u), ['ine-informe2'],
         [['Cargo', 'Número', '% del total']] + [[p['etiqueta'], num(p['valor']), '%.2f %%' % (p['valor'] * 100 / tot)] for p in partes] + [['Total', num(tot), '100 %']],
-        clase='is-wide',
+        clase='is-marco',
         nota='Auxiliares: juntas municipales de Campeche (138) y presidencias de comunidad de Tlaxcala (299). En julio, el INE informaba 19,609 cargos.',
         social={'titulo': 'Tres de cada cuatro cargos locales que se votan en 2027 son regidurías', 'sub': 'Los %s cargos locales (sin contar las 500 diputaciones federales). El área de cada círculo es proporcional al número de cargos.' % num(tot), 'fondo': MARFIL})
 
@@ -121,9 +121,11 @@ def construir(ctx):
     nota_101 = ('No confundir con la gráfica 1: las %d entidades con gubernatura también suman %d distritos, pero ninguna de estas cuatro elige gubernatura.') % (cuenta['gub'], gub_dist) if gub_dist == stop else None
     add('fig-distritos', 'Cuatro entidades concentran un tercio de los distritos federales',
         'Cada cuadro es uno de los 300 distritos federales, donde se elige una diputación de mayoría relativa.',
-        lambda m, u: unidades(top, resto, m, lab, u, fondo_resto='#FFFFFF', anotacion=anot, comparacion=None if m == 'social' else comp), ['ine-distritacion'],
+        # sobre marfil, el resto va en azul claro para conservar el contraste que tenía sobre la banda azul;
+        # la pieza para redes conserva su fondo azul y sus cuadros blancos
+        lambda m, u: unidades(top, resto, m, lab, u, fondo_resto='#FFFFFF' if m == 'social' else BLUE, anotacion=anot, comparacion=None if m == 'social' else comp), ['ine-distritacion'],
         [['Entidad', 'Distritos federales']] + [[a, str(b)] for a, b in filas] + [['Total', '300']],
-        clase='is-band is-azul', nota=nota_101,
+        clase='is-marco', nota=nota_101,
         social={'titulo': '101 de los 300 distritos federales están en cuatro entidades', 'sub': 'Estado de México, Ciudad de México, Jalisco y Veracruz. Ninguna elige gubernatura en 2027. Cada cuadro es un distrito federal.', 'fondo': BLUE})
 
     # 4 · Hemiciclo
@@ -134,7 +136,7 @@ def construir(ctx):
         'La Cámara de Diputados se renueva completa el 6 de junio de 2027. Cada punto es un escaño.',
         lambda m, u: hemiciclo(grupos, m, lab, u, centro=(str(df['valor']), 'diputaciones')), ['ine-327', 'ine-536'],
         [['Principio', 'Diputaciones'], ['Mayoría relativa', str(df['mr'])], ['Representación proporcional', str(df['rp'])], ['Total', str(df['valor'])]],
-        clase='is-wide is-center',
+        clase='is-marco is-center',
         social={'titulo': 'En 2027 se renuevan los 500 escaños de la Cámara de Diputados', 'sub': '300 se ganan en distritos y 200 se asignan por listas de partido, con las mismas reglas que en 2024.', 'fondo': MARFIL})
 
     # 5 · Votación de la reforma (sobre tinta)
@@ -163,7 +165,7 @@ def construir(ctx):
         'Decisiones ya tomadas y fechas previstas, según fuentes consultadas al %s.' % fecha_larga(D['corte']),
         lambda m, u: calendario(ev, D['corte'], ANCHO if m == 'ancho' else (MOVIL if m == 'movil' else 540), lab, u),
         ['dip-debates-2026-03-11', 'dof-2026-06-02', 'ine-327', 'ine-536', 'ine-cg-2026-12-01'],
-        [['Fecha', 'Hecho']] + [[fecha_corta(a), b + '. ' + c] for a, b, c, _ in ev], clase='is-wide')
+        [['Fecha', 'Hecho']] + [[fecha_corta(a), b + '. ' + c] for a, b, c, _ in ev], clase='is-marco')
     reg = C['cargos_locales']['desglose'][0]['valor']
     figs['HALLAZGOS'] = hallazgos([
         ('%d de 32' % cuenta['gub'], 'entidades eligen gubernatura el 6 de junio; las 32 eligen diputaciones federales y casi todas, cargos municipales.', 'fig-cartograma', 'Gráfica 1'),

@@ -84,6 +84,14 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     }
     assert.match(html, /<section class="pub-method"[\s\S]*<h2 id="metodo">Metodología y fuentes<\/h2>/);
     // fuentes con fechas de publicación y consulta; índice lateral y desplegable; resumen inicial
+    // estándar editorial: lectura sobre marfil, gráficas claras con marco y la oscura con banda; negritas selectivas
+    assert.match(html, /<main id="inicio" class="pub-lectura">/);
+    const clases = [...html.matchAll(/<figure class="pub-fig ([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(clases.length > 0 && clases.every((c) => /\bis-marco\b/.test(c) || /\bis-band is-tinta\b/.test(c)), 'figuras: is-marco o is-band is-tinta');
+    assert.doesNotMatch(html, /\bis-(azul|marfil|wide)\b/);
+    const cuerpo = html.slice(html.indexOf('<div class="pub-body">'), html.indexOf('</article>'));
+    const negritas = (cuerpo.match(/<strong>/g) || []).length;
+    assert.ok(negritas >= 1 && negritas <= 8, 'negritas selectivas: ' + negritas);
     // fechas distinguidas: publicación de la fuente, corte de la fuente (si lo tiene) y consulta de Sin Sesgo
     assert.match(html, /<span class="pub-src-d"><span>Publicación: [^<]+<\/span>(<span class="is-corte">Corte de la fuente: [^<]+<\/span>)?<span>Consulta de Sin Sesgo: [^<]+<\/span><\/span>/);
     assert.match(html, /<span class="is-corte">Corte de la fuente: /);
@@ -216,3 +224,18 @@ test('Ajustes finales: precisión editorial, tabla desplegable y consistencia CS
   assert.doesNotMatch(JSON.stringify(d.fuentes), /260311-4\.pdf|_02jun26\.doc"/);
 });
 
+
+test('Estándar editorial: tipografías y estilos de la plantilla, sin selectores experimentales', () => {
+  const css = read('assets/css/publicaciones.css');
+  for (const w of ['400-normal', '400-italic', '600-normal', '600-italic']) {
+    assert.ok(exists(`assets/fonts/source-serif-4/source-serif-4-latin-${w}.woff2`), w);
+    assert.match(css, new RegExp(`url\\(/assets/fonts/source-serif-4/source-serif-4-latin-${w}\\.woff2\\)`));
+  }
+  assert.ok(exists('assets/fonts/source-serif-4/OFL.txt'));
+  assert.match(css, /\.pub-lectura\{--lectura:'Source Serif 4'/);
+  assert.match(css, /\.pub-body>p,\.pub-body>ul,\.pub-body>ol\{font-family:var\(--lectura/);
+  assert.match(css, /\.pub-body>h2\{color:var\(--mineral\)/);
+  assert.match(css, /\.pub-body>\.pub-fig\.is-marco\{border:1px solid var\(--ink\)/);
+  assert.doesNotMatch(css, /text-align:\s*justify/);
+  assert.doesNotMatch(css, /\.alt\b|\.serif\b|\.cmp\b|\bis-azul\b|\bis-wide\b|pub-dest/, 'selectores experimentales');
+});

@@ -16,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MIME = {'png': 'image/png', 'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'webp': 'image/webp', 'avif': 'image/avif',
-        'svg': 'image/svg+xml', 'ico': 'image/x-icon', 'csv': 'text/csv', 'ttf': 'font/ttf'}
+        'svg': 'image/svg+xml', 'ico': 'image/x-icon', 'csv': 'text/csv', 'ttf': 'font/ttf', 'woff2': 'font/woff2'}
 
 
 def data_uri(ruta):
@@ -38,8 +38,11 @@ def main(slug, salida):
                                              ("'Instrument Serif'", 'InstrumentSerif-Regular.ttf', ''),
                                              ("'Instrument Serif'", 'InstrumentSerif-Italic.ttf', 'font-style:italic')]
                        if os.path.exists(os.path.join(fuentes, f)))
+    def css_local(texto):
+        # tipografías propias referidas desde la hoja de estilos (p. ej., Source Serif 4)
+        return re.sub(r'url\((/assets/fonts/[^)]+)\)', lambda m: 'url(%s)' % data_uri(m.group(1)), texto)
     for css in ['styles.css', 'publicaciones.css']:
-        s = s.replace('<link rel="stylesheet" href="/assets/css/%s">' % css, '<style>%s</style>' % leer('assets/css/' + css))
+        s = s.replace('<link rel="stylesheet" href="/assets/css/%s">' % css, '<style>%s</style>' % css_local(leer('assets/css/' + css)))
     s = s.replace('</head>', '<style>%s</style>\n</head>' % fontface, 1)
     for js in ['main.js', 'publicaciones.js']:
         s = re.sub(r'<script src="/assets/js/%s"[^>]*></script>' % re.escape(js), lambda m: '<script>%s</script>' % leer('assets/js/' + js), s)

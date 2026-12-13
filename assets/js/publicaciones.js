@@ -70,7 +70,7 @@
    var src=fig.querySelector('.v-w .pub-svg');if(!src)return;
    var v=zoom.querySelector('.pub-zoom-v'),x=zoom.querySelector('.pub-zoom-x'),esc=zoom.querySelector('[data-zoom-escala]');
    v.className='pub-zoom-v';
-   ['is-tinta','is-azul','is-marfil'].forEach(function(k){if(fig.classList.contains(k))v.classList.add(k)});
+   if(fig.classList.contains('is-tinta'))v.classList.add('is-tinta');
    var clon=src.cloneNode(true);
    [].slice.call(clon.querySelectorAll('[id]')).concat([clon]).forEach(function(n){if(n.id)n.id='z-'+n.id});
    if(clon.getAttribute('aria-labelledby'))clon.setAttribute('aria-labelledby','z-'+clon.getAttribute('aria-labelledby'));

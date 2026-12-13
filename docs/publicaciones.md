@@ -111,3 +111,28 @@ Diferencia detectada y no usada: el INE da dos incrementos de casillas frente a 
 - **Copia de revisión**: `python3 tools/copia_revision.py <slug> salida.html` genera un archivo autocontenido que funciona sin conexión, con tipografías, logotipos, estilos, scripts y descargas incluidos, y sin GTM.
 - **Retícula editorial**: `.pub-body` es una columna de 1,000 px con un único margen izquierdo, alineada junto al índice desde 1280 px y centrada como bloque por debajo. Textos y gráficas comparten el mismo ancho útil, `--pub-texto` = `--pub-ancho` (1,000 px; en la práctica 914–953 px junto al índice, ~105–109 caracteres por línea a 18 px). Las bandas de color sangran `--pub-banda` hacia fuera, de modo que su título, su dibujo y sus fuentes empiezan en el mismo margen que el texto. Las separaciones son `--pub-v1` (texto ↔ bloques) y `--pub-v2` (antes de cada sección).
 - **Composición interna de las figuras**: `.pub-fig-i` es una caja interna centrada en el marco. Agrupa etiqueta, título, subtítulo, gráfica, notas y pie con fuentes y acciones, y todo comparte el mismo ancho. Ese ancho es `clamp(--pub-stage-min 800px, alto aprobado × proporción del dibujo, --pub-stage-max 880px)`. La proporción se toma del `viewBox` de escritorio (`--ar`, que escribe `pubkit.figura`). El dibujo se centra dentro de la caja y el alto máximo (`--pub-fig-h`) no cambia. El hemiciclo conserva su tamaño natural de 760 px. En móvil la caja ocupa todo el ancho.
+
+## Estándar editorial permanente de «México, en datos»
+
+Aprobado el 13 de diciembre de 2026 (PR #3). Todas las publicaciones nacen con estas reglas; vienen de la plantilla (`tools/plantillas/publicacion.html`, `assets/css/publicaciones.css`, `tools/pubkit.py`) y no se redefinen por artículo.
+
+**Superficie y color**
+- Fondo marfil `#F3F0E9` uniforme en el artículo (`main.pub-lectura`), en la barra del índice y en «Sigue explorando». El encabezado de la investigación y el bloque comercial conservan el fondo tinta.
+- Gráficas de fondo claro: marco fino de 1 px color tinta (`clase='is-marco'`), sin bandas de color. Su relleno vertical es breve (12–18 px) para no añadir altura; el dibujo conserva su tamaño.
+- Gráficas de fondo oscuro: banda tinta (`clase='is-band is-tinta'`), como la de la reforma. Es la única banda permitida.
+- Los dibujos se diseñan para el fondo marfil: los elementos «de fondo» usan azul claro `#C4D7E4`, no blanco. Las piezas para redes mantienen su propio fondo.
+- Paleta: tinta `#17212B`, marfil `#F3F0E9`, azul mineral `#3458A4`, azul claro `#C4D7E4`; coral `#F26D6D` solo para énfasis, nunca para identificar partidos.
+
+**Tipografía**
+- Párrafos de lectura (cuerpo y metodología): Source Serif 4, 18 px (16.5 px en metodología), alojada en `assets/fonts/source-serif-4/` (SIL OFL 1.1).
+- Titulares, títulos de gráficas y cifras destacadas: Instrument Serif.
+- Gráficas, tablas, navegación, índice, resumen, pies, notas y controles: Manrope.
+- Encabezados de sección (`h2` del cuerpo y de metodología) en azul mineral.
+- Texto alineado a la izquierda, nunca justificado.
+- Negritas selectivas (`<strong>`, peso 600) solo en los hallazgos estadísticos principales: como guía, dos por párrafo como máximo y no más de ocho por investigación.
+
+**Retícula y figuras**
+- Columna de 1,000 px con un margen izquierdo común para encabezados, párrafos, resumen, tabla y metodología.
+- Cada figura tiene una caja interna centrada (`.pub-fig-i`) con etiqueta, título, subtítulo, gráfica, notas y pie (fuentes y acciones), todos con el mismo ancho (800–880 px, según la proporción del dibujo y el alto aprobado). La diferencia entre el margen de los párrafos y el margen interno de las figuras es intencional.
+- Altura máxima del dibujo: `--pub-fig-h` (viewport − 366 px; − 412 px por debajo de 1280 px; mínimo 340 px). Cada figura completa debe caber en 1024 × 768, 1280 × 720, 1440 × 900 y 1920 × 1080.
+- Rótulos SVG: 12 px efectivos como mínimo en anotaciones y 14 px en etiquetas principales, en escritorio.
