@@ -49,7 +49,9 @@ test('Biblioteca: destacada a ancho completo, enlaces HTML rastreables y sin rel
   for (const s of enlaces) assert.ok(exists(`publicaciones/${s}.html`), s);
   if (vis.length) {
     assert.match(lib, new RegExp(`<section class="pub-feat"[\\s\\S]*?<a href="/publicaciones/${vis[0].slug}">`));
-    assert.match(lib, /<figure class="pub-feat-v">[\s\S]*?<svg class="pub-svg"[^>]*role="img"/);
+    // destacada: su portada si tiene color propio (registro.json → portada); si no, su gráfica
+    if (vis[0].portada) assert.match(lib, new RegExp(`<figure class="pub-feat-v"><img class="pub-feat-img" src="/assets/publicaciones/${vis[0].slug}/portada.jpg" alt="[^"]+" width="1200" height="630">`));
+    else assert.match(lib, /<figure class="pub-feat-v">[\s\S]*?<svg class="pub-svg"[^>]*role="img"/);
   }
   // sin categorías vacías: el filtro solo aparece con dos o más categorías con contenido, y nunca con botones vacíos
   for (const [, cat] of lib.matchAll(/<button type="button" data-cat="([^"]+)"/g)) if (cat !== 'todas') assert.ok(vis.some((p) => p.categoria === cat), 'categoría vacía en el filtro: ' + cat);

@@ -167,10 +167,12 @@ Componente para comparar un indicador entre entidades. Lo estrena «¿Qué preoc
 
 - **Fuente:** paquete de investigación del 13 dic 2026, con `explorador.json`, la base validada (528 filas) y la matriz redondeada, en `tools/publicaciones/que-preocupa-a-mexico/`. Los scripts de procesamiento están en `procesamiento/` y requieren los microdatos `TPer_Vic1.csv`, que no se publican.
 - **Cotejo en cada compilación:** `figuras.py` verifica 429 celdas contra la base validada y la matriz redondeada, el orden nacional de las filas, la única precisión moderada (Sonora · Desastres naturales) y cada cifra del texto editorial. No recalcula nada.
-- **Pendientes antes de publicar** (`LEEME_CLAUDE.md` del paquete): falta el cotejo externo exhaustivo de las 32 entidades y de los errores estándar oficiales. Se requiere aprobarlos o aceptar expresamente la publicación como cálculo propio. Los IC y CV se presentan como cálculo de Sin Sesgo, no como cifras oficiales.
-- **Estado:** `borrador` (noindex, fuera del sitemap, sin fecha). Al publicar, `estado` pasa a `publicada` y se registra la fecha real.
+- **Cotejo y aprobación:** las 13 cifras nacionales coinciden con la presentación del INEGI (p. 33). El resto de las estimaciones por entidad, los IC y los CV se publican como cálculo propio de Sin Sesgo, con aprobación expresa del 13 dic 2026, y la advertencia metodológica lo dice («no cifras oficiales del INEGI»).
+- **Estado:** `publicada` el 13 de diciembre de 2026 (`fecha_publicacion` y `fecha_actualizacion` = 2026-12-13); indexable, en el sitemap, en la biblioteca, en el inicio y en «Sigue explorando» de la 001 (y viceversa).
 
 ## Encabezado compartido de las investigaciones (estándar permanente)
+
+> **Estándar definitivo (aprobado el 13 dic 2026 y en producción):** encabezado compacto común, con resumen gráfico de datos reales y de 2 a 4 indicadores (secciones siguientes), y portada 1200 × 630 con color por investigación dentro de la paleta institucional («Color de portada por investigación»). Las dos investigaciones publicadas usan este estándar. Cualquier investigación nueva lo sigue sin excepciones; un cambio al estándar se aplica a todas a la vez.
 
 Todas las investigaciones de «México, en datos» usan el mismo componente de encabezado (`tools/plantillas/publicacion.html` → `.pub-hero`, estilos en `assets/css/publicaciones.css`). Se aplica también a la Investigación 001.
 

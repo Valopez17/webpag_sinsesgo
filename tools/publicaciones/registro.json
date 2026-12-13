@@ -51,7 +51,7 @@
    "numero": "002",
    "portada": {"fondo": "#F26D6D", "texto": "#17212B", "grafico": "#F3F0E9"},
    "hero_pie": "Principales preocupaciones por entidad federativa: 13 temas × 32 entidades. A mayor intensidad, mayor porcentaje.",
-   "estado": "borrador",
+   "estado": "publicada",
    "categoria": "economia-y-sociedad",
    "titulo": "¿Qué preocupa a México?",
    "titulo_seo": "Principales problemas de México por estado 2026 | Sin Sesgo",
@@ -62,6 +62,7 @@
     "tipo": "Organization",
     "nombre": "Equipo de investigación de Sin Sesgo"
    },
+   "fecha_publicacion": "2026-12-13",
    "fecha_actualizacion": "2026-12-13",
    "lectura_min": 3,
    "etiquetas": [
