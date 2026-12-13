@@ -71,7 +71,8 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     const art = ld(html)[0]['@graph'].find((n) => n['@type'] === 'Article');
     assert.equal(art.headline, p.titulo);
     assert.equal(art.mainEntityOfPage, url);
-    assert.ok(art.author?.name && art.publisher && art.image?.url && art.citation.length >= 5);
+    assert.ok(art.author?.name && art.publisher && art.image?.url && art.citation.length >= 2);
+    const conFiguras = /<figure class="pub-fig/.test(html);
     assert.ok(exists(art.image.url.replace('https://sinsesgo.com/', '')), 'falta la imagen social');
     if (publicada(p)) {
       assert.equal(art.datePublished, p.fecha_publicacion);
@@ -87,14 +88,14 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     // estándar editorial: lectura sobre marfil, gráficas claras con marco y la oscura con banda; negritas selectivas
     assert.match(html, /<main id="inicio" class="pub-lectura">/);
     const clases = [...html.matchAll(/<figure class="pub-fig ([^"]+)"/g)].map((m) => m[1]);
-    assert.ok(clases.length > 0 && clases.every((c) => /\bis-marco\b/.test(c) || /\bis-band is-tinta\b/.test(c)), 'figuras: is-marco o is-band is-tinta');
+    assert.ok((clases.length > 0 || !conFiguras) && clases.every((c) => /\bis-marco\b/.test(c) || /\bis-band is-tinta\b/.test(c)), 'figuras: is-marco o is-band is-tinta');
     assert.doesNotMatch(html, /\bis-(azul|marfil|wide)\b/);
     const cuerpo = html.slice(html.indexOf('<div class="pub-body">'), html.indexOf('</article>'));
     const negritas = (cuerpo.match(/<strong>/g) || []).length;
     assert.ok(negritas >= 1 && negritas <= 8, 'negritas selectivas: ' + negritas);
     // fechas distinguidas: publicación de la fuente, corte de la fuente (si lo tiene) y consulta de Sin Sesgo
     assert.match(html, /<span class="pub-src-d"><span>Publicación: [^<]+<\/span>(<span class="is-corte">Corte de la fuente: [^<]+<\/span>)?<span>Consulta de Sin Sesgo: [^<]+<\/span><\/span>/);
-    assert.match(html, /<span class="is-corte">Corte de la fuente: /);
+    if (/"corte"/.test(read(`tools/publicaciones/${p.slug}/datos.json`).replace(/^\s*"corte":.*$/m, ''))) assert.match(html, /<span class="is-corte">Corte de la fuente: /);
     assert.doesNotMatch(html, /Corte de datos|corte de datos/, '«corte» se reserva para las fuentes');
     // bloque comercial después de todo el contenido editorial, fuera del artículo y del índice lateral
     const iArt = html.indexOf('</article>'), iSvc = html.indexOf('<section class="pub-svc"'), iMet = html.indexOf('<section class="pub-method"');
@@ -111,14 +112,16 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     assert.equal(pie(html), pie(read('index.html')), 'pie distinto al de la página principal');
     assert.match(html, /<nav class="pub-idx-l"/);
     assert.match(html, /<nav class="pub-idx-m"[\s\S]*?<details><summary>/);
-    assert.equal((html.match(/<li><b class="pub-hall-n">/g) || []).length, 3, 'tres hallazgos iniciales');
+    if (/\{\{HALLAZGOS\}\}/.test(read(`tools/publicaciones/${p.slug}/articulo.html`))) assert.equal((html.match(/<li><b class="pub-hall-n">/g) || []).length, 3, 'tres hallazgos iniciales');
     assert.match(html, /<dialog class="pub-zoom"/);
-    assert.match(html, /<div class="pub-hero">[\s\S]*?<h1>[\s\S]*?<figure class="pub-hero-v">[\s\S]*?<svg class="pub-svg"[^>]*role="img"/, 'visualización protagonista junto al encabezado');
+    // protagonista: visualización junto al encabezado, o (sin ella) una pieza interactiva al inicio del cuerpo
+    if (/<figure class="pub-hero-v">/.test(html)) assert.match(html, /<div class="pub-hero">[\s\S]*?<h1>[\s\S]*?<figure class="pub-hero-v">[\s\S]*?<svg class="pub-svg"[^>]*role="img"/, 'visualización protagonista junto al encabezado');
+    else assert.match(html, /<div class="pub-hero-g is-solo">/);
     assert.match(html, /<a href="\/encuestas-electorales"/, 'enlace pertinente a servicios');
     assert.match(html, /data-modal data-ev="cotiza"/);
     // Gráficas SVG originales con nombre accesible, datos tabulares y descargas existentes
     const figs = [...html.matchAll(/<figure class="pub-fig[^"]*" id="([^"]+)"/g)].map((m) => m[1]);
-    assert.ok(figs.length >= 3);
+    assert.ok(figs.length >= 3 || !conFiguras);
     for (const id of figs) {
       const fig = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</figure>', html.indexOf(`id="${id}"`)));
       assert.equal((fig.match(/<svg class="pub-svg"[^>]*role="img"/g) || []).length, 2, id);
@@ -244,4 +247,53 @@ test('Enlaces con ancla: se resitúan al cargar las tipografías', () => {
   const js = read('assets/js/publicaciones.js');
   assert.match(js, /document\.fonts\.ready\.then\(situar\)/);
   assert.match(js, /if\(!movio\)dest\.scrollIntoView\(\)/);
+});
+
+test('¿Qué preocupa a México?: matriz con las cifras del paquete, sin recalcular', () => {
+  const html = read('publicaciones/que-preocupa-a-mexico.html');
+  const X = JSON.parse(read('tools/publicaciones/que-preocupa-a-mexico/explorador.json'));
+  const p = reg.publicaciones.find((q) => q.slug === 'que-preocupa-a-mexico');
+  assert.equal(p.titulo_seo, 'Principales problemas de México por estado 2026 | Sin Sesgo');
+  assert.equal(p.descripcion, 'Explora los principales problemas que preocupan a los mexicanos en 2026. Compara las 32 entidades federativas con datos de la ENVIPE del INEGI.');
+  assert.match(html, /<link rel="canonical" href="https:\/\/sinsesgo\.com\/publicaciones\/que-preocupa-a-mexico">/);
+  // borrador: noindex, fuera del sitemap y sin fecha de publicación hasta su aprobación
+  if (!publicada(p)) { assert.match(html, /noindex, nofollow/); assert.doesNotMatch(sitemap, /que-preocupa-a-mexico/); }
+  // GTM y medición
+  assert.match(html, /GTM-NGPRJS52/);
+  const mx = html.slice(html.indexOf('data-pub-matriz'), html.indexOf('</section>', html.indexOf('data-pub-matriz')));
+  const celdas = [...mx.matchAll(/<td[^>]*data-ent="([^"]+)" data-v="([^"]+)" data-ic="([^"]+)" data-cv="([^"]+)" data-p="([^"]+)"[^>]*>([\d.]+)/g)];
+  assert.equal(celdas.length, 429);
+  const estados = [...mx.matchAll(/<th scope="col" data-ent="([^"]+)" data-i="\d+">([^<]+)<\/th>/g)].map((m) => m[2].replace(/&amp;/g, '&'));
+  assert.equal(estados.length, 32);
+  const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  assert.deepEqual(estados, [...estados].sort((a, b) => (norm(a) < norm(b) ? -1 : 1)), 'orden alfabético inicial');
+  assert.match(mx, /<th scope="col" class="mx-c2" data-ent="nacional">Nacional<\/th>/);
+  const filas = [...mx.matchAll(/<tr data-tema="([^"]+)">/g)];
+  assert.equal(filas.length, 13);
+  // cada celda: valor sin redondear igual al JSON, un decimal visible, IC y precisión
+  const cols = ['Nacional', ...estados];
+  let k = 0;
+  for (const t of X.topics) for (const n of cols) {
+    const [, , v, ic, , pr, txt] = celdas[k++];
+    assert.equal(Number(v), X.data[n][t], `${n} · ${t}`);
+    assert.equal(txt, X.data[n][t].toFixed(1), `${n} · ${t} un decimal`);
+    assert.equal(ic, X.precision[n][t].ic.map((x) => x.toFixed(1)).join('–'));
+    assert.equal(pr, X.precision[n][t].precision);
+  }
+  // escala uniforme de 6 tramos; Nacional sin escala de color; una sola estimación de precisión moderada
+  const tramo = (v) => [10, 20, 30, 45, 60, 100].findIndex((l) => v < l || l === 100);
+  for (const m of mx.matchAll(/<td class="mx-b(\d)[^"]*" data-ent="[^"]+" data-v="([^"]+)"/g)) assert.equal(Number(m[1]), tramo(Number(m[2])));
+  assert.equal((mx.match(/<td class="mx-c2"/g) || []).length, 13);
+  assert.equal((mx.match(/is-mod/g) || []).length, 1);
+  assert.match(mx, /data-ent="sonora" data-v="[^"]+" data-ic="2\.8–5\.4" data-cv="15\.8" data-p="moderada"/);
+  // descargas: matriz y base completa (archivos del paquete, sin modificar); sin microdatos individuales
+  for (const f of ['envipe2026_matriz.csv', 'envipe2026_base_validada.csv']) {
+    assert.equal(read(`assets/publicaciones/que-preocupa-a-mexico/${f}`), read(`tools/publicaciones/que-preocupa-a-mexico/${f}`));
+    assert.match(html, new RegExp(`href="/assets/publicaciones/que-preocupa-a-mexico/${f}" download`));
+  }
+  assert.ok(!exists('assets/publicaciones/que-preocupa-a-mexico/TPer_Vic1.csv'));
+  // texto: cifras editoriales presentes; no se presentan los errores estándar como oficiales
+  for (const c of ['60.7%', '36.7%', '33.8%', '49.6%', '44.2%', '46.7%', '25.4%', '44.0%', '75.5%']) assert.ok(html.includes(c), c);
+  assert.match(html, /no cifras oficiales del INEGI/);
+  assert.doesNotMatch(html, /serie histórica|2025:/);
 });

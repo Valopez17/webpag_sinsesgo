@@ -1,6 +1,6 @@
 """Gráficas de «Elecciones México 2027» (segunda propuesta visual). Todas se calculan aquí a partir de
 datos.json y de assets/data/entidades-mx.json; ninguna cifra se escribe a mano en las gráficas."""
-import sys, os, re
+import csv, io, sys, os, re
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..'))
 from pubkit import *  # noqa
 
@@ -172,6 +172,69 @@ def construir(ctx):
         ('%s %%' % ('%.1f' % (reg * 100 / tot)), 'de los %s cargos locales son regidurías de ayuntamiento; las gubernaturas son menos del 0.1 %%.' % num(tot), 'fig-cargos', 'Gráfica 2'),
         ('%d de 300' % stop, 'distritos federales están en cuatro entidades: Estado de México, Ciudad de México, Jalisco y Veracruz.', 'fig-distritos', 'Gráfica 3')])
     return figs, sociales
+
+
+def bloques(ctx):
+    """Piezas propias de esta publicación que coloca la plantilla: cifras del encabezado, tabla por entidad
+    ({{TABLA}}), archivo CSV descargable, párrafos de metodología y cifras de la ficha destacada en la biblioteca."""
+    D, ENT, REFS = ctx['datos'], ctx['entidades'], ctx['refs']
+    C = D['cifras']
+    # Franja de cifras (solo cifras con fuente en datos.json)
+    CIFRAS = ('<dl class="pub-stats">'
+              '<div><dt>6 jun</dt><dd>Jornada electoral federal y locales, 2027</dd></div>'
+              '<div><dt>%d</dt><dd>Diputaciones federales: %d de mayoría y %d plurinominales</dd></div>'
+              '<div><dt>%s</dt><dd>Cargos locales en las 32 entidades</dd></div>'
+              '<div><dt>%s</dt><dd>Casillas que prevé instalar el INE</dd></div></dl>') % (
+        C['diputaciones_federales']['valor'], C['diputaciones_federales']['mr'], C['diputaciones_federales']['rp'],
+        num(C['cargos_locales']['valor']), num(C['casillas']['valor']))
+    assert C['jornada']['valor'] == '2027-06-06'
+
+    # Tabla por entidad (datos de entidades-mx.json + diputaciones locales del TEPJF)
+    DL = D['diputaciones_locales']['valores']
+    si = lambda b, t='Sí': '<span class="pub-yes">%s</span>' % t if b else '<span class="pub-no" aria-label="No">—</span>'
+    filas, tot = [], [0, 0, 0, 0]
+    orden = sorted(ENT['entidades'].items(), key=lambda kv: kv[1]['nombre'].replace('Á', 'A').replace('É', 'E'))
+    for code, e in orden:
+        el = e['eleccion_2027']
+        dl = DL.get(code)
+        assert (dl is not None) == el['congreso_local'], 'diputaciones locales sin congreso o al revés: ' + code
+        tot[0] += el['gubernatura']; tot[1] += dl or 0; tot[2] += el['ayuntamientos']; tot[3] += e['distritos_federales']
+        filas.append(('<tr data-nombre="%s"><th scope="row" data-v="%s"><a href="/encuestas-electorales#%s" data-ev="servicio" data-loc="pub-tabla">%s</a></th><td data-v="%d">%s</td>'
+                      '<td class="n" data-v="%d">%s</td><td data-v="%d">%s</td><td class="n" data-v="%d">%d</td></tr>') % (
+            esc(e['nombre']), esc(e['nombre']), e['slug'], esc(e['nombre']), el['gubernatura'], si(el['gubernatura']), dl or 0, num(dl) if dl else si(False),
+            el['ayuntamientos'], si(el['ayuntamientos'], 'Alcaldías' if code == 'CDMX' else 'Sí'), e['distritos_federales'], e['distritos_federales']))
+    assert tot[1] == 1098 and tot[3] == 300 and tot[0] == C['gubernaturas']['valor']
+    th = lambda i, t, tipo, cls='': '<th scope="col"%s aria-sort="none"><button type="button" class="pub-sort" data-col="%d" data-tipo="%s">%s<span aria-hidden="true"></span></button></th>' % (
+        (' class="%s"' % cls) if cls else '', i, tipo, t)
+    TABLA = ('<details class="pub-tbl-d" id="tabla-entidades"><summary>Ver la tabla de las 32 entidades <small>Buscar y ordenar por cargos y distritos</small></summary>'
+             '<div class="pub-tbl-tools"><label for="tbl-q">Buscar entidad</label><input id="tbl-q" type="search" placeholder="Ej. Jalisco" autocomplete="off" data-tbl-q>'
+             '<p class="pub-tbl-n" aria-live="polite" data-tbl-n>32 entidades</p></div>'
+             '<div class="pub-tbl" tabindex="0" role="region" aria-label="Tabla: qué se elige en cada entidad"><table class="pub-table" data-ordenable>'
+             '<caption>Fuentes: <a href="#fuente-tepjf-cal">%s</a>; <a href="#fuente-ine-distritacion">%s</a>. Diputaciones locales: mayoría relativa más representación proporcional.</caption>' % (REFS['tepjf-cal'], REFS['ine-distritacion']) +
+             '<thead><tr>' + th(0, 'Entidad', 'txt') + th(1, 'Gubernatura', 'num') + th(2, 'Diputaciones locales', 'num', 'n') + th(3, 'Ayuntamientos', 'num') + th(4, 'Distritos federales', 'num', 'n') + '</tr></thead>'
+             '<tbody>%s</tbody><tfoot><tr><th scope="row">Total</th><td>%d entidades</td><td class="n">%s</td><td>%d entidades</td><td class="n">%d</td></tr></tfoot></table></div></details>') % (
+        ''.join(filas), tot[0], num(tot[1]), tot[2], tot[3])
+
+    # CSV por entidad
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(['clave', 'entidad', 'gubernatura_2027', 'congreso_local_2027', 'diputaciones_locales', 'ayuntamientos_2027', 'distritos_federales'])
+    for code, e in orden:
+        el = e['eleccion_2027']
+        w.writerow([code, e['nombre'], int(el['gubernatura']), int(el['congreso_local']), DL.get(code, 0), int(el['ayuntamientos']), e['distritos_federales']])
+    csv_entidades = '\ufeff' + buf.getvalue()
+    metodo = ('<p>Esta investigación reúne únicamente información pública de autoridades electorales: comunicados y sesiones del INE, el Calendario Electoral Local del TEPJF, '
+              'el Diario de los Debates de la Cámara de Diputados y el Diario Oficial de la Federación. No incluye encuestas, pronósticos ni datos de partidos o candidaturas.</p>'
+              '<p>Cada cifra se registró con su fuente y se comprobó contra una segunda referencia cuando existe. Los totales se concilian entre sí: la suma de regidurías, '
+              'sindicaturas y presidencias municipales coincide con los 17,736 cargos de ayuntamiento del Segundo Informe del INE (corte al 16 de noviembre de 2026), que actualiza la cifra de julio (19,609 cargos locales; la diferencia, 321, está en regidurías y sindicaturas y no tiene desglose oficial por entidad); la suma de diputaciones locales por congreso del TEPJF coincide con las 1,098 '
+              'del INE, y los distritos por entidad coinciden con el Acuerdo INE/CG130/2023 (300 en total). El umbral de votación de la reforma se calculó como dos terceras partes de los legisladores presentes. '
+              'Los porcentajes de la gráfica 2 se refieren solo a los 19,288 cargos locales; no incluyen las 500 diputaciones federales.</p>')
+    destacada = ('<dl class="pub-stats"><div><dt>%d</dt><dd>Gubernaturas en juego</dd></div><div><dt>%d</dt><dd>Diputaciones federales</dd></div>'
+                 '<div><dt>%s</dt><dd>Cargos locales</dd></div><div><dt>32</dt><dd>Entidades con elección</dd></div></dl>') % (
+        C['gubernaturas']['valor'], C['diputaciones_federales']['valor'], num(C['cargos_locales']['valor']))
+    return {'cifras': CIFRAS, 'marcadores': {'TABLA': TABLA}, 'metodo': metodo, 'destacada': destacada,
+            'archivos': [('elecciones-2027-por-entidad.csv', csv_entidades)],
+            'descargas': [('elecciones-2027-por-entidad.csv', 'Datos por entidad (CSV)', '32 entidades · cargos locales, congreso y distritos')]}
 
 
 def corta(f):

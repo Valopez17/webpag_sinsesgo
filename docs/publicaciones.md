@@ -136,3 +136,36 @@ Aprobado el 13 de diciembre de 2026 (PR #3). Todas las publicaciones nacen con e
 - Cada figura tiene una caja interna centrada (`.pub-fig-i`) con etiqueta, título, subtítulo, gráfica, notas y pie (fuentes y acciones), todos con el mismo ancho (800–880 px, según la proporción del dibujo y el alto aprobado). La diferencia entre el margen de los párrafos y el margen interno de las figuras es intencional.
 - Altura máxima del dibujo: `--pub-fig-h` (viewport − 366 px; − 412 px por debajo de 1280 px; mínimo 340 px). Cada figura completa debe caber en 1024 × 768, 1280 × 720, 1440 × 900 y 1920 × 1080.
 - Rótulos SVG: 12 px efectivos como mínimo en anotaciones y 14 px en etiquetas principales, en escritorio.
+
+## Plantilla para varias investigaciones (desde la Investigación 002)
+
+El generador ya no contiene nada propio de una investigación. Lo específico vive en el módulo de cada una (`tools/publicaciones/<slug>/figuras.py`):
+
+- `construir(ctx)` devuelve las figuras y los marcadores del cuerpo (`{{fig-*}}`, `{{EXPLORADOR}}`, …) y, si se quieren, `HERO` (visualización junto al encabezado), `HERO_PORTADA` (imagen social 1200×630) y `HERO_BIBLIOTECA` (ficha destacada).
+- `bloques(ctx)` devuelve `cifras` (franja del encabezado), `marcadores` extra (p. ej. `{{TABLA}}`), `metodo` (párrafos iniciales de «Metodología y fuentes»), `archivos` y `descargas` (archivos que se copian a `assets/publicaciones/<slug>/` y su lista en «Descargas») y `destacada` (cifras de la ficha en la biblioteca).
+- `registro.json → numero` (`"001"`, `"002"`, …) numera la ficha destacada.
+- Sin `HERO`, el encabezado es de una sola columna (`.pub-hero-g.is-solo`): la protagonista va en el cuerpo.
+- Las redirecciones `/publicaciones/<slug>.html` y `/publicaciones/<slug>/` → URL limpia se añaden a `_redirects` al crear cada investigación.
+
+## Matriz interactiva (`data-pub-matriz`)
+
+Componente para comparar un indicador entre entidades. Lo estrena «¿Qué preocupa a México?».
+
+- **Estructura:** es una tabla real, indexable y legible sin JavaScript. Las filas van en un orden fijo y las columnas son Nacional (fija, sin escala de color, con borde tinta) y las 32 entidades, en orden alfabético al inicio.
+- **Datos por celda:** cada celda lleva el valor sin redondear (`data-v`), un decimal visible, el IC 95 % (`data-ic`), el CV (`data-cv`) y la precisión (`data-p`).
+- **Interacción** (`publicaciones.js`, sección 7):
+  - **Ordenar:** con el selector o con el nombre de la fila, las entidades van de mayor a menor por el valor sin redondear, con empate alfabético.
+  - **Destacar:** marca una entidad con contorno coral, sin cambiar el orden.
+  - **Restablecer** y **Compartir enlace:** el estado queda en la URL (`?orden=<tema>&entidad=<slug>`).
+  - **Detalle:** el IC y la precisión se consultan con ratón, toque o teclado (flechas, Inicio y Fin). El detalle enlaza a `/encuestas-electorales#<entidad>`.
+  - **Medición:** eventos `matrix_sort`, `matrix_highlight`, `matrix_reset` y `matrix_share`.
+- **Escala uniforme** de seis tramos: 0–<10, 10–<20, 20–<30, 30–<45, 45–<60 y 60–100, en `#E4EDF1 #C4D7E4 #93ADC5 #5578AA #3458A4 #17212B`. Lleva texto tinta en los tres tramos claros y blanco en los oscuros, todos con contraste ≥ 4.5:1. La precisión moderada se marca con «†».
+- **Encabezado y columnas fijas:** la fila de encabezado y las dos primeras columnas quedan fijas dentro del área desplazable, cuyo alto cabe en la pantalla. En escritorio ancho, la matriz se extiende a la derecha de la columna de lectura (`--mx-extra`). En móvil ocupa el ancho completo, y desde 320 px quedan visibles al menos dos columnas de entidades junto a las fijas.
+- **Prueba en navegador:** `python3 tests/matriz_navegador.py`, después de `--vista-previa`. Cubre 320, 375, 768, 1440 y 1920 px, los 13 ordenamientos, el destacado, la URL, el teclado, la precisión, las descargas y el desbordamiento.
+
+## Investigación 002 · «¿Qué preocupa a México?»
+
+- **Fuente:** paquete de investigación del 13 dic 2026, con `explorador.json`, la base validada (528 filas) y la matriz redondeada, en `tools/publicaciones/que-preocupa-a-mexico/`. Los scripts de procesamiento están en `procesamiento/` y requieren los microdatos `TPer_Vic1.csv`, que no se publican.
+- **Cotejo en cada compilación:** `figuras.py` verifica 429 celdas contra la base validada y la matriz redondeada, el orden nacional de las filas, la única precisión moderada (Sonora · Desastres naturales) y cada cifra del texto editorial. No recalcula nada.
+- **Pendientes antes de publicar** (`LEEME_CLAUDE.md` del paquete): falta el cotejo externo exhaustivo de las 32 entidades y de los errores estándar oficiales. Se requiere aprobarlos o aceptar expresamente la publicación como cálculo propio. Los IC y CV se presentan como cálculo de Sin Sesgo, no como cifras oficiales.
+- **Estado:** `borrador` (noindex, fuera del sitemap, sin fecha). Al publicar, `estado` pasa a `publicada` y se registra la fecha real.
