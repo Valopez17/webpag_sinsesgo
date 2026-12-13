@@ -146,10 +146,23 @@ def ranking_svg(data, temas, w=620, colores=None):
     return svg(w, y, ''.join(out), 'Las 13 preocupaciones a nivel nacional, 2026', 'portada-002')
 
 
+def fondo_encabezado(data, temas, estados):
+    """Recurso visual distintivo del encabezado (decorativo, aria-hidden): la matriz de la publicación en miniatura,
+    traspuesta para la columna derecha. Columnas: las 13 preocupaciones en orden nacional; filas: Nacional y las 32
+    entidades en orden alfabético. Cada celda usa el mismo tramo de color que la matriz interactiva, expresado como
+    intensidad de azul claro sobre tinta (ver .pub-hero-mxf en publicaciones.css). Sin texto ni cifras."""
+    filas = []
+    for n in ['Nacional'] + estados:
+        filas.append('<div%s>%s</div>' % (' class="is-nac"' if n == 'Nacional' else '',
+                                            ''.join('<i class="h%d"></i>' % tramo(data[n][t]) for t in temas)))
+    return '<div class="pub-hero-mxf">%s</div>' % ''.join(filas)
+
+
 def construir(ctx):
     data, prec, temas, estados, nombre_a_ent, _, _ = cargar(ctx['entidades'])
     figs = {'EXPLORADOR': explorador(data, prec, temas, estados, nombre_a_ent, ctx['assets_url']),
             'HERO_PORTADA': ranking_svg(data, temas, colores=PORTADA_CORAL),
+            'HERO_FONDO': fondo_encabezado(data, temas, estados),
             # biblioteca (fondo tinta): la misma gráfica de las 13 preocupaciones nacionales
             'HERO_BIBLIOTECA': ranking_svg(data, temas).replace('portada-002', 'bib-002')}
     return figs, []

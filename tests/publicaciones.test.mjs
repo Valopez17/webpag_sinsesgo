@@ -116,7 +116,7 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     assert.match(html, /<dialog class="pub-zoom"/);
     // protagonista: visualización junto al encabezado, o (sin ella) una pieza interactiva al inicio del cuerpo
     if (/<figure class="pub-hero-v">/.test(html)) assert.match(html, /<div class="pub-hero">[\s\S]*?<h1>[\s\S]*?<figure class="pub-hero-v">[\s\S]*?<svg class="pub-svg"[^>]*role="img"/, 'visualización protagonista junto al encabezado');
-    else assert.match(html, /<div class="pub-hero-g is-solo">/);
+    else assert.match(html, /<div class="pub-hero-g is-solo">|<div class="pub-hero-d is-fondo" aria-hidden="true">/);
     assert.match(html, /<a href="\/encuestas-electorales"/, 'enlace pertinente a servicios');
     assert.match(html, /data-modal data-ev="cotiza"/);
     // Gráficas SVG originales con nombre accesible, datos tabulares y descargas existentes
@@ -314,6 +314,17 @@ test('Encabezado compartido y color de portada por investigación', () => {
   assert.match(read('publicaciones/elecciones-mexico-2027.html'), /<div class="pub-hero-d"><figure class="pub-hero-v">[\s\S]*?<\/figure><dl class="pub-stats">/, '001: cifras bajo la visualización');
   const p2 = reg.publicaciones.find((p) => p.slug === 'que-preocupa-a-mexico');
   assert.equal(p1.portada, undefined, '001 conserva la portada original (tinta)');
+  // 002: recurso visual distintivo decorativo (matriz tenue), con los tramos de la matriz interactiva
+  const h2 = read('publicaciones/que-preocupa-a-mexico.html');
+  const fondo = h2.match(/<div class="pub-hero-d is-fondo" aria-hidden="true"><div class="pub-hero-mxf">([\s\S]*?)<\/div><\/div>\s*<\/div>/);
+  assert.ok(fondo, '002: fondo decorativo en la columna derecha');
+  assert.equal((fondo[1].match(/<i class="h[0-5]"><\/i>/g) || []).length, 429, '13 × 33 celdas');
+  assert.doesNotMatch(fondo[1].replace(/<\/?(div|i)[^>]*>/g, ''), /\S/, 'sin texto');
+  // mismas intensidades que la matriz: fila t de la matriz = columna t del fondo (entidades 2–33; la fila 1 es Nacional)
+  const filasMx = [...h2.matchAll(/<tr data-tema="[^"]+">([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<td class="mx-b(\d)/g)].map((c) => c[1]));
+  const filasF = fondo[1].split(/<div(?: class="is-nac")?>/).slice(1).map((f) => [...f.matchAll(/class="h(\d)"/g)].map((c) => c[1]));
+  assert.equal(filasMx.length, 13); assert.equal(filasF.length, 33);
+  filasMx.forEach((fila, t) => assert.deepEqual(fila, filasF.slice(1).map((f) => f[t]), `tema ${t + 1}`));
   assert.deepEqual(p2.portada, { fondo: '#F26D6D', texto: '#17212B', grafico: '#F3F0E9' });
   // la gráfica de la portada coral usa texto tinta y barras marfil; la de la biblioteca, sin color propio, no se usa
   const fig = read('tools/publicaciones/que-preocupa-a-mexico/figuras.py');

@@ -271,7 +271,10 @@ for p in REG['publicaciones']:
     page = page.replace('<li><a href="/publicaciones" aria-current="false">Publicaciones</a></li>', '<li><a href="/publicaciones">Publicaciones</a></li>')
     if not figs.get('HERO'):
         page = page.replace('<figure class="pub-hero-v"><figcaption></figcaption></figure>', '')
-    if not figs.get('HERO') and not CIFRAS:
+    if figs.get('HERO_FONDO'):
+        # recurso visual distintivo de la investigación: decorativo, en la columna derecha del encabezado
+        page = page.replace('<div class="pub-hero-d">', '<div class="pub-hero-d is-fondo" aria-hidden="true">' + figs['HERO_FONDO'], 1)
+    elif not figs.get('HERO') and not CIFRAS:
         # sin visualización ni cifras en el encabezado (la protagonista está en el cuerpo): solo la columna del titular
         page = page.replace('   <div class="pub-hero-d"></div>\n', '').replace('<div class="pub-hero-g">', '<div class="pub-hero-g is-solo">', 1)
     os.makedirs(os.path.join(root, 'publicaciones'), exist_ok=True)

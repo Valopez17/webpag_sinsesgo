@@ -174,13 +174,24 @@ Componente para comparar un indicador entre entidades. Lo estrena «¿Qué preoc
 
 Todas las investigaciones de «México, en datos» usan el mismo componente de encabezado (`tools/plantillas/publicacion.html` → `.pub-hero`, estilos en `assets/css/publicaciones.css`). Se aplica también a la Investigación 001.
 
-- **Estructura:** migas; columna izquierda `.pub-hero-t` (serie y categoría, titular, entradilla y metadatos); columna derecha opcional `.pub-hero-d` (visualización `HERO` y franja de cifras en rejilla 2 × 2). En escritorio la proporción es 2 : 1; si no hay visualización ni cifras, la columna del titular ocupa todo el ancho con la misma altura.
+- **Estructura:** migas; columna izquierda `.pub-hero-t` (serie y categoría, titular, entradilla y metadatos); columna derecha `.pub-hero-d` para el recurso visual distintivo (visualización `HERO` y cifras en rejilla 2 × 2, o fondo decorativo `HERO_FONDO`). En escritorio la proporción es 2 : 1; si no hay visualización ni cifras, la columna del titular ocupa todo el ancho con la misma altura.
 - **Altura común en escritorio (≥ 901 px):** `--pub-hero-h = clamp(630px, 340px + 22vw, 680px)` como altura mínima, pensada para titulares de hasta dos líneas. En una misma resolución todas las investigaciones miden lo mismo (630 px en 1024–1280 px de ancho, 657 px en 1440 px y 680 px desde 1536 px).
 - **Titular:** Instrument Serif, `clamp(36px, 3.7vw, 56px)`, sin límite de caracteres por línea y con `text-wrap: balance`; debe caber en dos líneas en escritorio. Si un titular nuevo necesita tres, se acorta el titular, no se cambia el componente.
 - **Posiciones fijas:** migas, serie y titular empiezan a la misma altura en todas las investigaciones; los metadatos (autor, fechas, lectura y descargables) quedan anclados al pie de la columna izquierda, a la misma altura.
 - **Se conservan:** fondo tinta, tipografías, márgenes laterales (`--pad`, ancho `--max`) y colores actuales.
 - **Móvil y tableta (≤ 900 px):** una sola columna y altura natural; el encabezado crece lo necesario y no recorta contenido.
 - **Verificación:** medir el alto de `.pub-hero`, el número de líneas del `h1` y la posición de `.pub-meta` en 1024 × 768, 1280 × 720, 1440 × 900 y 1920 × 1080 para todas las investigaciones; deben coincidir.
+
+### Un sistema de encabezado, un recurso visual por investigación
+
+- Todas las publicaciones de «México, en datos» comparten el mismo sistema de encabezado: migas, serie y categoría, titular, entradilla y metadatos, con la misma estructura, altura, márgenes, espaciados y alineaciones descritos arriba.
+- Cada investigación puede tener en la columna derecha un **recurso visual distintivo**. Puede ser informativo, como el cartograma y las cifras de la 001 (`HERO` y `cifras`), o decorativo, como la matriz tenue de la 002 (`HERO_FONDO`).
+- El recurso debe salir del contenido y los datos del propio artículo y dialogar con su visualización principal. Nunca es un adorno genérico.
+- Si es decorativo: sin texto ni cifras, con `aria-hidden="true"`, en tonos de la paleta institucional y con baja opacidad sobre el fondo tinta. No debe competir con el titular ni reemplazar a la visualización principal.
+- En móvil (≤ 900 px) el recurso decorativo se oculta; el encabezado conserva su altura natural.
+- Recursos actuales:
+  - **001:** cartograma de las 17 gubernaturas y cuatro cifras clave (informativo).
+  - **002:** matriz en miniatura de las 13 preocupaciones nacionales × (Nacional + 32 entidades), con el orden de temas de la matriz interactiva y entidades en orden alfabético. Cada celda toma el tramo de color de la matriz y lo expresa como opacidad de azul claro `#C4D7E4` sobre tinta (6 % a 40 %), con un desvanecido inferior. Generado por `fondo_encabezado()`; estilos en `.pub-hero-mxf`. No es un treemap.
 
 ## Color de portada por investigación
 
