@@ -19,12 +19,27 @@
 .pub-x{width:min(var(--max),100%);margin-inline:auto}
 
 /* ---------- Encabezado del artículo (compacto): titular y visualización protagonista sobre tinta */
-.pub-hero{background:var(--ink);color:var(--marfil);padding:calc(72px + env(safe-area-inset-top,0px) + 20px) var(--pad) 0}
+.pub-hero{background:var(--ink);color:var(--marfil);padding:calc(72px + env(safe-area-inset-top,0px) + 20px) var(--pad) clamp(24px,2.6vw,36px)}
+/* Encabezado compartido: en escritorio todas las investigaciones miden lo mismo en una misma pantalla (--pub-hero-h,
+   pensada para un titular de hasta dos líneas). Titular arriba y metadatos al pie de la columna izquierda; a la derecha,
+   visualización y cifras opcionales. En móvil el encabezado crece con su contenido. */
+@media(min-width:901px){
+ .pub-hero{--pub-hero-h:clamp(630px,calc(340px + 22vw),680px);min-height:var(--pub-hero-h);display:flex;flex-direction:column}
+ .pub-hero>.pub-x{flex:1;display:flex;flex-direction:column;width:min(var(--max),100%)}
+ .pub-hero .pub-hero-g{flex:1;align-items:stretch;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+ .pub-hero .pub-hero-g.is-solo{grid-template-columns:minmax(0,1fr)}
+ .pub-hero-d .pub-stats dt{font-size:clamp(26px,2.2vw,34px)}
+ .pub-hero-d .pub-hero-v .pub-svg{max-height:min(240px,26vh)}
+ .pub-hero-d .pub-hero-v figcaption{font-size:12.5px;line-height:1.4}
+ .pub-hero-t{display:flex;flex-direction:column;max-width:780px}
+ .pub-hero-t .pub-meta{margin-top:auto;padding-top:20px}
+ .pub-hero-d{display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+}
 .pub-hero .crumbs{color:#A9B4BE;margin-bottom:18px}
 .pub-hero .pub-k{color:var(--marfil);margin-bottom:14px}
 .pub-hero .pub-cat{color:var(--blue)}
-.pub-hero-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3.4vw,56px);align-items:center}
-.pub-hero h1{font-size:clamp(36px,3.9vw,60px);line-height:1;margin-bottom:16px;color:var(--marfil);max-width:20ch}
+.pub-hero-g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(24px,3.4vw,56px);align-items:center}
+.pub-hero h1{font-size:clamp(36px,3.7vw,56px);line-height:1.02;margin-bottom:16px;color:var(--marfil);max-width:none;text-wrap:balance}
 .pub-dek{font-size:clamp(17px,1.3vw,19px);line-height:1.5;max-width:36em}
 .pub-hero .pub-dek{color:#D5DCE2}
 .pub-meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:13.5px;color:var(--mute)}
@@ -32,12 +47,14 @@
 .pub-meta a{color:inherit;text-underline-offset:3px}
 .pub-hero .pub-meta{color:#B4BEC7}.pub-hero .pub-meta b{color:var(--marfil)}
 .pub-hero-v{margin:0}
-.pub-hero-v .pub-svg{max-height:min(300px,34vh);margin-inline:auto}
+.pub-hero-v .pub-svg{max-height:min(260px,30vh);margin-inline:auto}
 .pub-hero-v figcaption{font-size:13px;color:#B4BEC7;margin-top:8px}
 .pub-hero .pub-stats{margin:clamp(18px,2.4vw,28px) 0 0;border-top:1px solid #3A4651}
+.pub-hero-d .pub-stats{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pub-hero-d .pub-stats div{padding:10px 12px 0 0}
 .pub-hero .pub-stats dd{color:#B4BEC7}
 .pub-hero .pub-stats dt{color:var(--marfil)}
-@media(min-width:901px) and (max-width:1180px){.pub-hero-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(min-width:901px) and (max-width:1180px){.pub-hero-g{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
 @media(max-width:900px){.pub-hero-g{grid-template-columns:minmax(0,1fr)}.pub-hero-v .pub-svg{max-height:none}}
 
 /* Franja de cifras */
@@ -299,6 +316,7 @@ section.pub-svc,section.pub-next{padding-block:0}
 .pub-feat .pub-stats div:first-child dt{color:var(--blue)}
 .pub-feat .pub-meta{color:#A9B4BE;margin-top:18px}
 .pub-feat-v{margin:0}
+.pub-feat-img{display:block;width:100%;height:auto}
 @media(max-width:900px){.pub-feat .pub-x{grid-template-columns:minmax(0,1fr)}}
 .pub-more{padding:clamp(48px,6vw,88px) var(--pad) 0}
 .pub-filt{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(28px,3.4vw,40px);padding:0;list-style:none}
@@ -362,7 +380,6 @@ html:has(.pub-art){scroll-padding-top:calc(72px + 45px + env(safe-area-inset-top
 }
 /* Encabezado sin visualización (la protagonista está en el cuerpo) */
 .pub-hero-g.is-solo{grid-template-columns:minmax(0,1fr)}
-.pub-hero-g.is-solo>div{max-width:900px}
 
 /* ===== Matriz interactiva (data-pub-matriz) — Investigación 002 =====
    Tabla real de 13 filas × (Nacional + 32 entidades). Escala uniforme de 6 tramos con la paleta institucional;

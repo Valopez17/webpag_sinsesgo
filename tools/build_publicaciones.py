@@ -270,8 +270,10 @@ for p in REG['publicaciones']:
         page = page.replace(k, v)
     page = page.replace('<li><a href="/publicaciones" aria-current="false">Publicaciones</a></li>', '<li><a href="/publicaciones">Publicaciones</a></li>')
     if not figs.get('HERO'):
-        # sin visualización en el encabezado (la protagonista está en el cuerpo): una sola columna
-        page = page.replace('   <figure class="pub-hero-v"><figcaption></figcaption></figure>\n', '').replace('<div class="pub-hero-g">', '<div class="pub-hero-g is-solo">', 1)
+        page = page.replace('<figure class="pub-hero-v"><figcaption></figcaption></figure>', '')
+    if not figs.get('HERO') and not CIFRAS:
+        # sin visualización ni cifras en el encabezado (la protagonista está en el cuerpo): solo la columna del titular
+        page = page.replace('   <div class="pub-hero-d"></div>\n', '').replace('<div class="pub-hero-g">', '<div class="pub-hero-g is-solo">', 1)
     os.makedirs(os.path.join(root, 'publicaciones'), exist_ok=True)
     open(os.path.join(root, 'publicaciones', slug + '.html'), 'w', encoding='utf-8').write(page)
     print('publicaciones/%s.html' % slug, len(page), 'publicada' if publicada(p) else 'BORRADOR (noindex)')
@@ -279,6 +281,9 @@ for p in REG['publicaciones']:
         sitemap_pubs.append(('/publicaciones/' + slug, p['fecha_actualizacion']))
     p['_sociales'] = sociales
     p['_hero'] = figs.get('HERO_BIBLIOTECA', figs.get('HERO', ''))
+    if p.get('portada'):
+        # investigación con color de portada propio: la biblioteca la presenta con esa misma portada
+        p['_hero'] = '<img class="pub-feat-img" src="%s" alt="%s" width="1200" height="630">' % (img_social(p), esc(p['imagen_alt']))
     p['_destacada'] = B.get('destacada', '')
 
     # Imágenes: PNG 1080×1350 por gráfica y portada 1200×630, renderizadas con Chrome a partir de HTML

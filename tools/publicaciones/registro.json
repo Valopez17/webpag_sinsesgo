@@ -49,6 +49,7 @@
   {
    "slug": "que-preocupa-a-mexico",
    "numero": "002",
+   "portada": {"fondo": "#F26D6D", "texto": "#17212B", "grafico": "#F3F0E9"},
    "estado": "borrador",
    "categoria": "economia-y-sociedad",
    "titulo": "¿Qué preocupa a México?",

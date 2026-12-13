@@ -1,7 +1,8 @@
 """Renderiza las piezas de imagen de una publicación con Chrome (Playwright):
 - <fig>-redes.png  1080×1350 (vertical para Instagram, LinkedIn y X), autocontenida: hallazgo como titular,
                    gráfica a todo el ancho, fuente, URL y firma institucional.
-- portada.jpg      1200×630 (Open Graph, biblioteca e inicio): banda tinta con titular y cartograma.
+- portada.jpg      1200×630 (Open Graph, biblioteca e inicio): titular y gráfica; fondo tinta por omisión o el color
+                   de portada de la investigación (registro.json → "portada").
 Las tipografías se cargan desde tools/fonts (OFL), así que el resultado no depende de la red.
 Lo llama tools/build_publicaciones.py --imagenes."""
 import os, re, tempfile
@@ -75,11 +76,18 @@ def render(root, p, sociales, assets_rel, cats, figs):
             print('  ', s['id'] + '-redes.png')
         # Portada 1200×630: banda tinta, titular y cartograma con el hallazgo
         mapa = figs.get('HERO_PORTADA') or figs['HERO'].split('<div class="v-m">')[0].replace('<div class="v-w">', '')
+        # Color de portada por investigación (registro.json → "portada"), dentro de la paleta editorial institucional.
+        # Sin ese campo: fondo tinta, texto marfil y acento azul (la portada original de la serie).
+        pc = p.get('portada') or {}
+        fondo, txt = pc.get('fondo', INK), pc.get('texto', MARFIL)
+        oscuro = fondo == INK
+        acc = BLUE if oscuro else txt
+        logo = logo_ivory if txt == MARFIL else logo_ink
         body = ('<div style="width:1200px;height:630px;background:%s;color:%s;display:grid;grid-template-columns:470px 1fr;gap:36px;padding:52px 56px 44px;align-items:stretch">'
                 '<div style="display:flex;flex-direction:column"><p class="k" style="--acc:%s">México, en datos <b>%s</b></p>'
                 '<h1 style="font-size:60px;margin-top:28px">%s</h1><div style="flex:1"></div>'
                 '<img src="%s" alt="" style="height:48px;width:auto;align-self:flex-start"></div>'
-                '<div class="c" style="padding:0">%s</div></div>') % (INK, MARFIL, BLUE, esc(cat), esc(p['titulo']), logo_ivory, mapa)
+                '<div class="c" style="padding:0">%s</div></div>') % (fondo, txt, acc, esc(cat), esc(p['titulo']), logo, mapa)
         pg.set_viewport_size({'width': 1200, 'height': 630})
         cargar(pg, page(body, 1200, 630, fonts))
         pg.screenshot(path=os.path.join(out, 'portada.jpg'), type='jpeg', quality=88)

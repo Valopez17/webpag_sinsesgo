@@ -141,10 +141,10 @@ Aprobado el 13 de diciembre de 2026 (PR #3). Todas las publicaciones nacen con e
 
 El generador ya no contiene nada propio de una investigación. Lo específico vive en el módulo de cada una (`tools/publicaciones/<slug>/figuras.py`):
 
-- `construir(ctx)` devuelve las figuras y los marcadores del cuerpo (`{{fig-*}}`, `{{EXPLORADOR}}`, …) y, si se quieren, `HERO` (visualización junto al encabezado), `HERO_PORTADA` (imagen social 1200×630) y `HERO_BIBLIOTECA` (ficha destacada).
+- `construir(ctx)` devuelve las figuras y los marcadores del cuerpo (`{{fig-*}}`, `{{EXPLORADOR}}`, …) y, si se quieren, `HERO` (visualización junto al encabezado), `HERO_PORTADA` (gráfica de la portada 1200×630) y `HERO_BIBLIOTECA` (ficha destacada; no se usa si la investigación tiene color de portada propio).
 - `bloques(ctx)` devuelve `cifras` (franja del encabezado), `marcadores` extra (p. ej. `{{TABLA}}`), `metodo` (párrafos iniciales de «Metodología y fuentes»), `archivos` y `descargas` (archivos que se copian a `assets/publicaciones/<slug>/` y su lista en «Descargas») y `destacada` (cifras de la ficha en la biblioteca).
 - `registro.json → numero` (`"001"`, `"002"`, …) numera la ficha destacada.
-- Sin `HERO`, el encabezado es de una sola columna (`.pub-hero-g.is-solo`): la protagonista va en el cuerpo.
+- Sin `HERO` ni `cifras`, el encabezado conserva la columna del titular (`.pub-hero-g.is-solo`) y la misma altura que los demás: la protagonista va en el cuerpo.
 - Las redirecciones `/publicaciones/<slug>.html` y `/publicaciones/<slug>/` → URL limpia se añaden a `_redirects` al crear cada investigación.
 
 ## Matriz interactiva (`data-pub-matriz`)
@@ -169,3 +169,30 @@ Componente para comparar un indicador entre entidades. Lo estrena «¿Qué preoc
 - **Cotejo en cada compilación:** `figuras.py` verifica 429 celdas contra la base validada y la matriz redondeada, el orden nacional de las filas, la única precisión moderada (Sonora · Desastres naturales) y cada cifra del texto editorial. No recalcula nada.
 - **Pendientes antes de publicar** (`LEEME_CLAUDE.md` del paquete): falta el cotejo externo exhaustivo de las 32 entidades y de los errores estándar oficiales. Se requiere aprobarlos o aceptar expresamente la publicación como cálculo propio. Los IC y CV se presentan como cálculo de Sin Sesgo, no como cifras oficiales.
 - **Estado:** `borrador` (noindex, fuera del sitemap, sin fecha). Al publicar, `estado` pasa a `publicada` y se registra la fecha real.
+
+## Encabezado compartido de las investigaciones (estándar permanente)
+
+Todas las investigaciones de «México, en datos» usan el mismo componente de encabezado (`tools/plantillas/publicacion.html` → `.pub-hero`, estilos en `assets/css/publicaciones.css`). Se aplica también a la Investigación 001.
+
+- **Estructura:** migas; columna izquierda `.pub-hero-t` (serie y categoría, titular, entradilla y metadatos); columna derecha opcional `.pub-hero-d` (visualización `HERO` y franja de cifras en rejilla 2 × 2). En escritorio la proporción es 2 : 1; si no hay visualización ni cifras, la columna del titular ocupa todo el ancho con la misma altura.
+- **Altura común en escritorio (≥ 901 px):** `--pub-hero-h = clamp(630px, 340px + 22vw, 680px)` como altura mínima, pensada para titulares de hasta dos líneas. En una misma resolución todas las investigaciones miden lo mismo (630 px en 1024–1280 px de ancho, 657 px en 1440 px y 680 px desde 1536 px).
+- **Titular:** Instrument Serif, `clamp(36px, 3.7vw, 56px)`, sin límite de caracteres por línea y con `text-wrap: balance`; debe caber en dos líneas en escritorio. Si un titular nuevo necesita tres, se acorta el titular, no se cambia el componente.
+- **Posiciones fijas:** migas, serie y titular empiezan a la misma altura en todas las investigaciones; los metadatos (autor, fechas, lectura y descargables) quedan anclados al pie de la columna izquierda, a la misma altura.
+- **Se conservan:** fondo tinta, tipografías, márgenes laterales (`--pad`, ancho `--max`) y colores actuales.
+- **Móvil y tableta (≤ 900 px):** una sola columna y altura natural; el encabezado crece lo necesario y no recorta contenido.
+- **Verificación:** medir el alto de `.pub-hero`, el número de líneas del `h1` y la posición de `.pub-meta` en 1024 × 768, 1280 × 720, 1440 × 900 y 1920 × 1080 para todas las investigaciones; deben coincidir.
+
+## Color de portada por investigación
+
+Cada investigación puede tener una portada 1200 × 630 de color propio, dentro de la paleta editorial institucional. La composición no cambia: serie y categoría, titular en Instrument Serif, logotipo institucional y la gráfica de `HERO_PORTADA`.
+
+- Se declara en `registro.json → portada`: `{"fondo", "texto", "grafico"}`. Sin ese campo se usa la portada original de la serie (fondo tinta, texto marfil, acento azul).
+- El logotipo sigue al texto: marfil sobre fondos oscuros y tinta sobre fondos claros.
+- `HERO_PORTADA` debe dibujarse con los colores declarados (texto y gráfica). Solo cambia la portada; las visualizaciones del artículo conservan su paleta.
+- La misma `portada.jpg` se usa en las tarjetas del listado, en la ficha destacada de la biblioteca, en «Sigue explorando», en `og:image`, `twitter:image` y en la imagen del JSON-LD.
+- Contraste mínimo de 4.5 : 1 entre texto y fondo.
+
+| Investigación | Fondo | Texto | Elementos gráficos |
+|---|---|---|---|
+| 001 · Elecciones México 2027 | Tinta `#17212B` | Marfil `#F3F0E9` | Azul claro `#C4D7E4` (portada original) |
+| 002 · ¿Qué preocupa a México? | Coral editorial `#F26D6D` | Tinta `#17212B` | Marfil `#F3F0E9`; inseguridad, en tinta |

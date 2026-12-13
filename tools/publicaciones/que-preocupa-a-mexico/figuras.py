@@ -128,14 +128,20 @@ def explorador(data, prec, temas, estados, nombre_a_ent, base_url):
             '</section>') % (top, opt_tema, opt_ent, base_url, base_url, ley, ''.join(th), ''.join(filas))
 
 
-def ranking_svg(data, temas, w=620):
-    """Portada 1200×630: las 13 preocupaciones a nivel nacional (barras proporcionales, sobre tinta)."""
+# Portada de la investigación 002: fondo coral editorial, texto tinta y elementos gráficos en marfil (ver registro.json → "portada")
+PORTADA_CORAL = {'texto': INK, 'barra': MARFIL, 'enfasis': INK}
+
+
+def ranking_svg(data, temas, w=620, colores=None):
+    """Las 13 preocupaciones a nivel nacional (barras proporcionales). Por defecto sobre tinta (biblioteca);
+    con colores=PORTADA_CORAL, para la portada 1200×630 sobre coral."""
+    c = colores or {'texto': MARFIL, 'barra': BLUE, 'enfasis': '#FFFFFF'}
     out, y, lab, bw = [], 6, 300, w - 300 - 74
     for t in temas:
         v = data['Nacional'][t]
-        out.append(text(lab - 12, y + 17, CORTO.get(t, t), size=17, weight=600, fill=MARFIL, anchor='end'))
-        out.append('<rect x="%d" y="%d" width="%.1f" height="24" rx="2" fill="%s"/>' % (lab, y, bw * v / 100, BLUE if t != 'Inseguridad' else '#FFFFFF'))
-        out.append(text(lab + bw * v / 100 + 8, y + 18, '%.1f %%' % v, size=17, weight=800, fill=MARFIL))
+        out.append(text(lab - 12, y + 17, CORTO.get(t, t), size=17, weight=600, fill=c['texto'], anchor='end'))
+        out.append('<rect x="%d" y="%d" width="%.1f" height="24" rx="2" fill="%s"/>' % (lab, y, bw * v / 100, c['barra'] if t != 'Inseguridad' else c['enfasis']))
+        out.append(text(lab + bw * v / 100 + 8, y + 18, '%.1f %%' % v, size=17, weight=800, fill=c['texto']))
         y += 37
     return svg(w, y, ''.join(out), 'Las 13 preocupaciones a nivel nacional, 2026', 'portada-002')
 
@@ -143,7 +149,7 @@ def ranking_svg(data, temas, w=620):
 def construir(ctx):
     data, prec, temas, estados, nombre_a_ent, _, _ = cargar(ctx['entidades'])
     figs = {'EXPLORADOR': explorador(data, prec, temas, estados, nombre_a_ent, ctx['assets_url']),
-            'HERO_PORTADA': ranking_svg(data, temas),
+            'HERO_PORTADA': ranking_svg(data, temas, colores=PORTADA_CORAL),
             # biblioteca (fondo tinta): la misma gráfica de las 13 preocupaciones nacionales
             'HERO_BIBLIOTECA': ranking_svg(data, temas).replace('portada-002', 'bib-002')}
     return figs, []

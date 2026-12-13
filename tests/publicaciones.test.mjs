@@ -297,3 +297,26 @@ test('¿Qué preocupa a México?: matriz con las cifras del paquete, sin recalcu
   assert.match(html, /no cifras oficiales del INEGI/);
   assert.doesNotMatch(html, /serie histórica|2025:/);
 });
+
+test('Encabezado compartido y color de portada por investigación', () => {
+  const css = read('assets/css/publicaciones.css');
+  assert.match(css, /--pub-hero-h:clamp\(630px,calc\(340px \+ 22vw\),680px\);min-height:var\(--pub-hero-h\)/, 'altura común en escritorio');
+  assert.match(css, /\.pub-hero-t \.pub-meta\{margin-top:auto/, 'metadatos al pie de la columna del titular');
+  assert.match(read('tools/plantillas/publicacion.html'), /<div class="pub-hero-t">[\s\S]*?\{\{META\}\}[\s\S]*?<div class="pub-hero-d">/);
+  for (const p of reg.publicaciones) {
+    const html = read(`publicaciones/${p.slug}.html`);
+    // mismo componente: titular y metadatos en .pub-hero-t; visualización y cifras, si existen, en .pub-hero-d
+    assert.match(html, /<div class="pub-hero-g( is-solo)?">\s*<div class="pub-hero-t">[\s\S]*?<h1>[\s\S]*?<ul class="pub-meta">[\s\S]*?<\/ul>\s*<\/div>/, p.slug);
+    const img = `https://sinsesgo.com/assets/publicaciones/${p.slug}/portada.jpg`;
+    for (const m of ['og:image" content', 'twitter:image" content']) assert.ok(html.includes(`${m}="${img}"`), `${p.slug}: ${m}`);
+  }
+  const p1 = reg.publicaciones.find((p) => p.slug === 'elecciones-mexico-2027');
+  assert.match(read('publicaciones/elecciones-mexico-2027.html'), /<div class="pub-hero-d"><figure class="pub-hero-v">[\s\S]*?<\/figure><dl class="pub-stats">/, '001: cifras bajo la visualización');
+  const p2 = reg.publicaciones.find((p) => p.slug === 'que-preocupa-a-mexico');
+  assert.equal(p1.portada, undefined, '001 conserva la portada original (tinta)');
+  assert.deepEqual(p2.portada, { fondo: '#F26D6D', texto: '#17212B', grafico: '#F3F0E9' });
+  // la gráfica de la portada coral usa texto tinta y barras marfil; la de la biblioteca, sin color propio, no se usa
+  const fig = read('tools/publicaciones/que-preocupa-a-mexico/figuras.py');
+  assert.match(fig, /PORTADA_CORAL = \{'texto': INK, 'barra': MARFIL, 'enfasis': INK\}/);
+  assert.match(fig, /'HERO_PORTADA': ranking_svg\(data, temas, colores=PORTADA_CORAL\)/);
+});
