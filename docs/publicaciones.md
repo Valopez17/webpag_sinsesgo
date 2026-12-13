@@ -141,10 +141,10 @@ Aprobado el 13 de diciembre de 2026 (PR #3). Todas las publicaciones nacen con e
 
 El generador ya no contiene nada propio de una investigación. Lo específico vive en el módulo de cada una (`tools/publicaciones/<slug>/figuras.py`):
 
-- `construir(ctx)` devuelve las figuras y los marcadores del cuerpo (`{{fig-*}}`, `{{EXPLORADOR}}`, …) y, si se quieren, `HERO` (visualización junto al encabezado), `HERO_PORTADA` (gráfica de la portada 1200×630) y `HERO_BIBLIOTECA` (ficha destacada; no se usa si la investigación tiene color de portada propio).
+- `construir(ctx)` devuelve las figuras y los marcadores del cuerpo (`{{fig-*}}`, `{{EXPLORADOR}}`, …) y, si se quieren, `HERO` (visualización junto al encabezado), `HERO_PORTADA` (gráfica de la portada 1200×630) y `HERO_BIBLIOTECA` (ficha destacada; no se usa si la investigación tiene color de portada propio). `bloques()` devuelve `cifras` (indicadores del encabezado).
 - `bloques(ctx)` devuelve `cifras` (franja del encabezado), `marcadores` extra (p. ej. `{{TABLA}}`), `metodo` (párrafos iniciales de «Metodología y fuentes»), `archivos` y `descargas` (archivos que se copian a `assets/publicaciones/<slug>/` y su lista en «Descargas») y `destacada` (cifras de la ficha en la biblioteca).
 - `registro.json → numero` (`"001"`, `"002"`, …) numera la ficha destacada.
-- Sin `HERO` ni `cifras`, el encabezado conserva la columna del titular (`.pub-hero-g.is-solo`) y la misma altura que los demás: la protagonista va en el cuerpo.
+- El encabezado sin `HERO` ni `cifras` (`.pub-hero-g.is-solo`) existe solo como respaldo técnico: la regla editorial exige resumen gráfico e indicadores (ver «Regla permanente» más abajo).
 - Las redirecciones `/publicaciones/<slug>.html` y `/publicaciones/<slug>/` → URL limpia se añaden a `_redirects` al crear cada investigación.
 
 ## Matriz interactiva (`data-pub-matriz`)
@@ -174,24 +174,25 @@ Componente para comparar un indicador entre entidades. Lo estrena «¿Qué preoc
 
 Todas las investigaciones de «México, en datos» usan el mismo componente de encabezado (`tools/plantillas/publicacion.html` → `.pub-hero`, estilos en `assets/css/publicaciones.css`). Se aplica también a la Investigación 001.
 
-- **Estructura:** migas; columna izquierda `.pub-hero-t` (serie y categoría, titular, entradilla y metadatos); columna derecha `.pub-hero-d` para el recurso visual distintivo (visualización `HERO` y cifras en rejilla 2 × 2, o fondo decorativo `HERO_FONDO`). En escritorio la proporción es 2 : 1; si no hay visualización ni cifras, la columna del titular ocupa todo el ancho con la misma altura.
-- **Altura común en escritorio (≥ 901 px):** `--pub-hero-h = clamp(630px, 340px + 22vw, 680px)` como altura mínima, pensada para titulares de hasta dos líneas. En una misma resolución todas las investigaciones miden lo mismo (630 px en 1024–1280 px de ancho, 657 px en 1440 px y 680 px desde 1536 px).
+- **Estructura:** migas; columna izquierda `.pub-hero-t` (serie y categoría, titular, entradilla y metadatos); columna derecha `.pub-hero-d` con el resumen gráfico (`HERO`, con su pie `hero_pie`) y los indicadores (`cifras`). En escritorio la proporción es 2 : 1.
+- **Altura común y compacta en escritorio (≥ 901 px):** `--pub-hero-h = clamp(472px, 255px + 16.5vw, 510px)` como altura mínima, pensada para titulares de hasta dos líneas. Es alrededor de un 25 % menos que la versión anterior. En una misma resolución todas las investigaciones miden lo mismo: 472 px de 1024 a 1316 px de ancho, 493 px en 1440 px y 510 px desde 1546 px. Si el contenido de una investigación no cabe, se ajusta su distribución (o se acortan textos); no se sube la altura de una sola.
 - **Titular:** Instrument Serif, `clamp(36px, 3.7vw, 56px)`, sin límite de caracteres por línea y con `text-wrap: balance`; debe caber en dos líneas en escritorio. Si un titular nuevo necesita tres, se acorta el titular, no se cambia el componente.
 - **Posiciones fijas:** migas, serie y titular empiezan a la misma altura en todas las investigaciones; los metadatos (autor, fechas, lectura y descargables) quedan anclados al pie de la columna izquierda, a la misma altura.
+- **Columna derecha:** centrada en vertical. Una gráfica ilustrativa en SVG lleva el pie al lado (52 % gráfica); una matriz lleva el pie debajo. Hasta tres indicadores van en una fila y cuatro, en 2 × 2. Los indicadores usan Instrument Serif con etiqueta en Manrope, como en la 001.
 - **Se conservan:** fondo tinta, tipografías, márgenes laterales (`--pad`, ancho `--max`) y colores actuales.
 - **Móvil y tableta (≤ 900 px):** una sola columna y altura natural; el encabezado crece lo necesario y no recorta contenido.
 - **Verificación:** medir el alto de `.pub-hero`, el número de líneas del `h1` y la posición de `.pub-meta` en 1024 × 768, 1280 × 720, 1440 × 900 y 1920 × 1080 para todas las investigaciones; deben coincidir.
 
-### Un sistema de encabezado, un recurso visual por investigación
+### Regla permanente: resumen gráfico con datos reales e indicadores
 
 - Todas las publicaciones de «México, en datos» comparten el mismo sistema de encabezado: migas, serie y categoría, titular, entradilla y metadatos, con la misma estructura, altura, márgenes, espaciados y alineaciones descritos arriba.
-- Cada investigación puede tener en la columna derecha un **recurso visual distintivo**. Puede ser informativo, como el cartograma y las cifras de la 001 (`HERO` y `cifras`), o decorativo, como la matriz tenue de la 002 (`HERO_FONDO`).
-- El recurso debe salir del contenido y los datos del propio artículo y dialogar con su visualización principal. Nunca es un adorno genérico.
-- Si es decorativo: sin texto ni cifras, con `aria-hidden="true"`, en tonos de la paleta institucional y con baja opacidad sobre el fondo tinta. No debe competir con el titular ni reemplazar a la visualización principal.
-- En móvil (≤ 900 px) el recurso decorativo se oculta; el encabezado conserva su altura natural.
-- Recursos actuales:
-  - **001:** cartograma de las 17 gubernaturas y cuatro cifras clave (informativo).
-  - **002:** matriz en miniatura de las 13 preocupaciones nacionales × (Nacional + 32 entidades), con el orden de temas de la matriz interactiva y entidades en orden alfabético. Cada celda toma el tramo de color de la matriz y lo expresa como opacidad de azul claro `#C4D7E4` sobre tinta (6 % a 40 %), con un desvanecido inferior. Generado por `fondo_encabezado()`; estilos en `.pub-hero-mxf`. No es un treemap.
+- **Todo encabezado contiene un resumen gráfico basado en datos reales de la investigación** y **entre dos y cuatro indicadores relevantes**, con la atribución de la fuente (en el pie del gráfico o en una línea «Fuente: …» bajo los indicadores).
+- El resumen gráfico es el recurso visual distintivo de cada investigación: sale de sus propios datos y dialoga con su visualización principal. No se usan adornos genéricos ni fondos decorativos sin datos.
+- Los indicadores salen de los mismos datos validados de la investigación; no se redondean de otra forma ni se recalculan.
+- Las pruebas (`tests/publicaciones.test.mjs`) verifican en cada investigación que haya resumen gráfico y de dos a cuatro indicadores.
+- Encabezados actuales:
+  - **001:** cartograma de las 17 entidades que eligen gubernatura (fuente: TEPJF e INE, en el pie) y cuatro indicadores: 6 jun, 500, 19,288 y 176,741.
+  - **002:** la matriz en miniatura, en formato horizontal: 13 filas (preocupaciones, en el orden de la matriz interactiva) × 32 columnas (entidades, en orden alfabético). Cada celda es una estimación real: toma el tramo de color de la matriz interactiva y lo expresa como opacidad de azul claro `#C4D7E4` sobre tinta (9 % a 72 %). Generado por `matriz_encabezado()`, con estilos en `.pub-hero-mx`; no es un treemap. Lleva tres indicadores, 60.7% Inseguridad, 36.7% Salud y 33.8% Aumento de precios (`cifras_encabezado()`, que verifica las cifras), y la línea «Fuente: ENVIPE 2026, INEGI.».
 
 ## Color de portada por investigación
 

@@ -146,23 +146,30 @@ def ranking_svg(data, temas, w=620, colores=None):
     return svg(w, y, ''.join(out), 'Las 13 preocupaciones a nivel nacional, 2026', 'portada-002')
 
 
-def fondo_encabezado(data, temas, estados):
-    """Recurso visual distintivo del encabezado (decorativo, aria-hidden): la matriz de la publicación en miniatura,
-    traspuesta para la columna derecha. Columnas: las 13 preocupaciones en orden nacional; filas: Nacional y las 32
-    entidades en orden alfabético. Cada celda usa el mismo tramo de color que la matriz interactiva, expresado como
-    intensidad de azul claro sobre tinta (ver .pub-hero-mxf en publicaciones.css). Sin texto ni cifras."""
-    filas = []
-    for n in ['Nacional'] + estados:
-        filas.append('<div%s>%s</div>' % (' class="is-nac"' if n == 'Nacional' else '',
-                                            ''.join('<i class="h%d"></i>' % tramo(data[n][t]) for t in temas)))
-    return '<div class="pub-hero-mxf">%s</div>' % ''.join(filas)
+def matriz_encabezado(data, temas, estados):
+    """Resumen gráfico del encabezado: la matriz de la investigación en miniatura, en formato horizontal.
+    13 filas (preocupaciones, en orden nacional, como en la matriz interactiva) × 32 columnas (entidades, en orden
+    alfabético). Cada celda es una estimación real: usa el mismo tramo de color que la matriz interactiva, expresado
+    como intensidad de azul claro sobre tinta (ver .pub-hero-mx en publicaciones.css). Sin texto dentro."""
+    filas = ''.join('<div>%s</div>' % ''.join('<i class="h%d"></i>' % tramo(data[e][t]) for e in estados) for t in temas)
+    return ('<div class="pub-hero-mx" role="img" aria-label="Matriz de %d preocupaciones (filas) por %d entidades federativas '
+            '(columnas): a mayor intensidad, mayor porcentaje de la población adulta que menciona el tema.">%s</div>') % (len(temas), len(estados), filas)
+
+
+def cifras_encabezado(data, temas):
+    """Tres indicadores del encabezado (Instrument Serif, como en la 001): las tres preocupaciones nacionales
+    principales, con la cifra de la investigación, y la atribución al INEGI."""
+    assert temas[:3] == ['Inseguridad', 'Salud', 'Aumento de precios'], temas[:3]
+    assert ['%.1f' % data['Nacional'][t] for t in temas[:3]] == ['60.7', '36.7', '33.8']
+    return ('<dl class="pub-stats">%s</dl><p class="pub-hero-src">Fuente: ENVIPE 2026, INEGI.</p>' % ''.join(
+        '<div><dt>%.1f%%</dt><dd>%s</dd></div>' % (data['Nacional'][t], esc(t)) for t in temas[:3]))
 
 
 def construir(ctx):
     data, prec, temas, estados, nombre_a_ent, _, _ = cargar(ctx['entidades'])
     figs = {'EXPLORADOR': explorador(data, prec, temas, estados, nombre_a_ent, ctx['assets_url']),
             'HERO_PORTADA': ranking_svg(data, temas, colores=PORTADA_CORAL),
-            'HERO_FONDO': fondo_encabezado(data, temas, estados),
+            'HERO': matriz_encabezado(data, temas, estados),
             # biblioteca (fondo tinta): la misma gráfica de las 13 preocupaciones nacionales
             'HERO_BIBLIOTECA': ranking_svg(data, temas).replace('portada-002', 'bib-002')}
     return figs, []
@@ -186,7 +193,7 @@ def bloques(ctx):
     assert int(next(r for r in csv.DictReader(io.StringIO(leer('envipe2026_base_validada.csv').decode('utf-8-sig'))) if r['cve_ent'] == '00')['poblacion_total']) == 98144570
     destacada = ('<dl class="pub-stats">%s<div><dt>32</dt><dd>Entidades comparadas</dd></div></dl>' % ''.join(
         '<div><dt>%s%%</dt><dd>%s</dd></div>' % ('%.1f' % data['Nacional'][t], esc(t)) for t in temas[:3]))
-    return {'metodo': metodo, 'destacada': destacada,
+    return {'cifras': cifras_encabezado(data, temas), 'metodo': metodo, 'destacada': destacada,
             'archivos': [('envipe2026_matriz.csv', leer('envipe2026_matriz.csv')), ('envipe2026_base_validada.csv', leer('envipe2026_base_validada.csv'))],
             'descargas': [('envipe2026_matriz.csv', 'Matriz de preocupaciones (CSV)', '13 preocupaciones × Nacional y 32 entidades · un decimal'),
                           ('envipe2026_base_validada.csv', 'Base completa con intervalos (CSV)', '528 filas · porcentajes, IC 95 %, CV y precisión; incluye otro, ninguno y no especificado')]}

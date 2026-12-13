@@ -50,6 +50,7 @@
    "slug": "que-preocupa-a-mexico",
    "numero": "002",
    "portada": {"fondo": "#F26D6D", "texto": "#17212B", "grafico": "#F3F0E9"},
+   "hero_pie": "Principales preocupaciones por entidad federativa: 13 temas × 32 entidades. A mayor intensidad, mayor porcentaje.",
    "estado": "borrador",
    "categoria": "economia-y-sociedad",
    "titulo": "¿Qué preocupa a México?",
