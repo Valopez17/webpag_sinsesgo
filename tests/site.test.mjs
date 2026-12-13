@@ -307,3 +307,10 @@ test('SEO geográfico: directorio de 32 entidades en el HTML inicial, con anclas
   // El formulario permite preseleccionar la entidad; el Worker la valida
   assert.equal((read('index.html').match(/<option value="[^"]+" data-c="[A-Z]+">/g) || []).length, 32);
 });
+
+test('Formulario de cotización: el panel tiene alto acotado y se desplaza, para que «Enviar» quede siempre a la vista', () => {
+  const css = fs.readFileSync(path.join(root, 'assets/css/styles.css'), 'utf8');
+  assert.match(css, /\.mdl-main\{display:flex;min-height:0;max-height:calc\(100dvh - 32px\);overflow-y:auto\}/);
+  assert.match(css, /\.mdl-main\{max-height:100dvh\}/);
+  assert.match(css, /\.mdl-foot\{position:sticky;bottom:0/);
+});

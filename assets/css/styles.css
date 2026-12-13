@@ -234,7 +234,7 @@ html.mdl-open{overflow:hidden}
 .mdl[open]::backdrop{opacity:1}
 .mdl-card{position:relative;display:grid;grid-template-columns:1.1fr .9fr;background:var(--ivory);border-radius:28px;overflow:hidden;min-height:min(640px,calc(100dvh - 32px));max-height:calc(100dvh - 32px);opacity:0;transform:translateY(20px) scale(.985);transition:opacity .45s var(--e),transform .55s var(--e)}
 .mdl[open] .mdl-card{opacity:1;transform:none}
-.mdl-main{display:flex;min-height:0;overflow-y:auto}
+.mdl-main{display:flex;min-height:0;max-height:calc(100dvh - 32px);overflow-y:auto}
 .mdl-main form{display:flex;flex-direction:column;width:100%;padding:clamp(28px,4vw,52px) clamp(24px,4vw,52px) 0}
 .mdl-step{margin:0;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mute)}
 .mdl-sub{margin:10px 0 0;color:var(--mute);font-size:16px}
@@ -265,6 +265,7 @@ html.mdl-open{overflow:hidden}
 @media(max-width:760px){
  .mdl{width:100vw;max-height:100dvh;height:100dvh}
  .mdl-card{grid-template-columns:1fr;border-radius:0;max-height:100dvh;min-height:100dvh}
+ .mdl-main{max-height:100dvh}
  .mdl-img{display:none}
  .mdl-x{background:var(--blue)}
  .mdl-q{margin-top:18px;padding-right:48px}
