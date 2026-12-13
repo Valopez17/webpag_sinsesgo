@@ -120,4 +120,14 @@
   window.addEventListener('scroll',function(){if(r2)return;r2=requestAnimationFrame(function(){r2=0;var y=window.scrollY;
    if(y>480&&y>y0+6)mb.classList.add('is-oculta');else if(y<y0-6||y<480)mb.classList.remove('is-oculta');y0=y})},{passive:true});
  }
+ // 6. Enlaces con ancla: al terminar de cargar las tipografías (Source Serif 4 cambia la altura del texto)
+ //    se vuelve a situar el destino, salvo que la persona ya se haya desplazado por su cuenta.
+ var dest=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+ if(dest){
+  var movio=false,marcar=function(){movio=true};
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(t){window.addEventListener(t,marcar,{once:true,passive:true})});
+  var situar=function(){if(!movio)dest.scrollIntoView()};
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(situar);
+  window.addEventListener('load',function(){situar();setTimeout(situar,250)});
+ }
 })();

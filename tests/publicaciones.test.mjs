@@ -239,3 +239,9 @@ test('Estándar editorial: tipografías y estilos de la plantilla, sin selectore
   assert.doesNotMatch(css, /text-align:\s*justify/);
   assert.doesNotMatch(css, /\.alt\b|\.serif\b|\.cmp\b|\bis-azul\b|\bis-wide\b|pub-dest/, 'selectores experimentales');
 });
+
+test('Enlaces con ancla: se resitúan al cargar las tipografías', () => {
+  const js = read('assets/js/publicaciones.js');
+  assert.match(js, /document\.fonts\.ready\.then\(situar\)/);
+  assert.match(js, /if\(!movio\)dest\.scrollIntoView\(\)/);
+});
