@@ -110,7 +110,8 @@ def construir(ctx):
     nombres_empate = ', '.join(E[c]['nombre'] for c in sexta[:-1]) + ' o ' + E[sexta[-1]]['nombre']
     comp = {'n': suma11,
             'lineas': ['%d: las 11 entidades con menos distritos juntas*' % suma11, 'menos que los %d del Estado de México' % mex],
-            'nota': '* Contorno: las 11 entidades con menos distritos. La undécima puede ser %s (%d distritos cada una); la suma es %d con cualquiera.' % (nombres_empate, asc[10][0], suma11),
+            'nota': ['* Contorno: las 11 entidades con menos distritos. La undécima puede ser %s' % nombres_empate,
+                     '(%d distritos cada una); la suma es %d con cualquiera.' % (asc[10][0], suma11)],
             'lineas_m': ['%d: las 11 entidades con menos' % suma11, 'distritos juntas*', 'menos que los %d del Estado de México' % mex],
             'nota_corta': ['* Contorno. La 11.ª puede ser %s' % ', '.join(E[c]['nombre'] for c in sexta[:-1]),
                            'o %s: %d distritos cada una.' % (E[sexta[-1]]['nombre'], asc[10][0])]}

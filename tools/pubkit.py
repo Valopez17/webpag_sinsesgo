@@ -8,6 +8,7 @@ Gráficas SVG originales, generadas en Python desde los datos de cada publicaci�
 - Sin dependencias: texto plano de SVG, legible sin JavaScript.
 """
 import math
+import re
 
 INK, PAPER, MUTE = '#17212B', '#F8F9FA', '#55606B'
 MINERAL, MINERAL_M, MINERAL_L = '#3458A4', '#8FA6D3', '#DDE5F2'
@@ -279,7 +280,11 @@ def figura(fid, n, titulo, subtitulo, svg_ancho, svg_movil, refs, tabla, descarg
     tb = ''.join('<tr>' + ''.join(('<th scope="row">%s</th>' if j == 0 else '<td>%s</td>') % esc(c) for j, c in enumerate(fila)) + '</tr>' for fila in tabla[1:])
     dl = ''.join('<a href="%s" download data-ev="descarga" data-loc="pub-%s">%s</a>' % (esc(u), fid, esc(t)) for t, u in descargas)
     ref = ', '.join('<a href="%s">%s</a>' % (esc(h), esc(t)) for t, h in refs)
-    return ('<figure class="pub-fig%s" id="%s" aria-labelledby="%s-t"><div class="pub-fig-i">'
+    # proporción del dibujo de escritorio: la caja interna (título, gráfica y pie) toma el ancho que el dibujo
+    # ocupará con el alto aprobado, para que los tres compartan medida y el conjunto quede centrado en el marco
+    vb = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg_ancho)
+    ar = float(vb.group(1)) / float(vb.group(2)) if vb else 1.6
+    return ('<figure class="pub-fig%s" id="%s" aria-labelledby="%s-t" style="--ar:%.3f"><div class="pub-fig-i">'
             '<div class="pub-fig-h"><a class="pub-fig-n" href="#%s">Gráfica %d</a><h3 id="%s-t">%s</h3><p class="pub-fig-s">%s</p></div>'
             '<div class="pub-fig-c"><div class="v-w">%s</div><div class="v-m">%s</div></div>'
             '%s'
@@ -293,7 +298,7 @@ def figura(fid, n, titulo, subtitulo, svg_ancho, svg_movil, refs, tabla, descarg
             '</div></figcaption>'
             '<div class="pub-data" id="%s-datos"><div class="pub-tw"><table><caption>Datos de la gráfica %d</caption><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div></div>'
             '</div></figure>') % (
-        (' ' + clase) if clase else '', fid, fid, fid, n, fid, esc(titulo), subtitulo, svg_ancho, svg_movil,
+        (' ' + clase) if clase else '', fid, fid, ar, fid, n, fid, esc(titulo), subtitulo, svg_ancho, svg_movil,
         (('<div class="pub-fig-note">%s</div>' if nota.lstrip().startswith('<') else '<p class="pub-fig-note">%s</p>') % nota) if nota else '',
         'Fuentes' if len(refs) > 1 else 'Fuente', ref, n,
         fid, icono('ampliar'), fid, icono('datos'), icono('descargar'), dl,
@@ -517,8 +522,10 @@ def unidades(grupos, resto, modo, label, uid, fondo_resto='#FFFFFF', anotacion=N
             for k, l in enumerate(comparacion['lineas']):
                 out.append(text(x1, y + 22 + k * 22, l, size=18 if k == 0 else 16, weight=800 if k == 0 else 500, fill=INK if k == 0 else MUTE, anchor='end'))
             y += 22 + len(comparacion['lineas']) * 22
-            out.append(text(0, y + 14, comparacion['nota'], size=16, weight=500, fill=MUTE))
-            y += 24
+            for l in (comparacion['nota'] if isinstance(comparacion['nota'], list) else [comparacion['nota']]):
+                out.append(text(0, y + 14, l, size=16, weight=500, fill=MUTE))
+                y += 22
+            y += 2
         h = y
     else:
         per = 20 if modo == 'movil' else 30

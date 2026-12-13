@@ -105,14 +105,20 @@ nav.pub-idx-m a[aria-current="true"],nav.pub-idx-l a[aria-current="true"]{color:
 .is-tinta .pub-fig-s,.is-tinta .pub-fig-note,.is-tinta .pub-fig-ref{color:#C9D1D8}
 .pub-fig-c{margin:0}
 .pub-svg{display:block;width:100%;height:auto;overflow:visible}
-.pub-fig-c .v-w .pub-svg{max-height:max(340px,calc(100vh - 366px));margin-inline:0}
-@media(max-width:1279px){.pub-fig-c .v-w .pub-svg{max-height:max(340px,calc(100vh - 412px))}}
+.pub-art{--pub-fig-h:max(340px,calc(100vh - 366px));--pub-stage-min:800px;--pub-stage-max:880px}
+@media(max-width:1279px){.pub-art{--pub-fig-h:max(340px,calc(100vh - 412px))}}
+/* Caja interna de la figura: etiqueta, título, subtítulo, gráfica, notas y pie comparten un mismo ancho,
+   derivado de la proporción del dibujo (--ar) y del alto aprobado, y se centran dentro del marco. */
+.pub-fig-i{max-width:clamp(var(--pub-stage-min),calc(var(--pub-fig-h) * var(--ar,1.6)),var(--pub-stage-max));margin-inline:auto}
+.pub-fig-c .v-w .pub-svg{max-height:var(--pub-fig-h);margin-inline:auto}
+/* el hemiciclo conserva su tamaño natural (760 px): la caja no lo agranda */
+.pub-fig.is-center{--pub-stage-max:840px}
+.pub-fig.is-center .pub-fig-c .v-w .pub-svg{max-width:760px}
 .pub-key{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px 20px;margin:10px 0 0;padding:0;list-style:none;font:500 14px/1.3 var(--sans);color:#26323D}
 .pub-key i{display:inline-block;width:13px;height:13px;border-radius:2px;margin-right:7px;vertical-align:-2px}
 .pub-key b{font-weight:800;color:var(--ink);margin-left:3px}
 .k-gub{background:var(--mineral)}.k-cong-ayto{background:var(--blue)}.k-solo-congreso{background:#DCD6CA}.k-solo-ayuntamientos{background:var(--marfil);box-shadow:inset 0 0 0 1.5px var(--ink)}
-@media(max-width:640px){.pub-key{display:none}}
-.is-center .pub-fig-c{max-width:760px;margin-inline:0}
+@media(max-width:640px){.pub-key{display:none}.pub-fig-i{max-width:none}}
 .v-m{display:none}
 @media(max-width:640px){.v-w{display:none}.v-m{display:block}}
 .pub-fig-note{font-size:15px;line-height:1.5;color:#26323D;margin:12px 0 0}
