@@ -54,13 +54,15 @@ def corto(t_):
 
 
 # ================================================================ MARCO DE GRÁFICA (titular narrativo, subtítulo, nota y firma)
-def marco(titulo, sub, svg_, nota_, real=False, cls='', svg_m=None):
-    """svg_m: versión compacta para móvil (≤ 600 px), con la misma información y etiquetas legibles."""
+def marco(titulo, sub, svg_, nota_, real=False, cls='', svg_m=None, fuentes=()):
+    """svg_m: versión compacta para móvil (≤ 600 px), con la misma información y etiquetas legibles.
+    fuentes: [(texto, url)] enlaces directos a las fuentes oficiales, al final de la nota."""
     if svg_m:
         svg_ = svg_.replace('<svg ', '<svg class="mk-d" ', 1) + svg_m.replace('<svg ', '<svg class="mk-m" ', 1)
+    enl = ''.join(' <a href="%s" rel="noopener" target="_blank">%s</a>' % (esc(u), esc(tx)) for tx, u in fuentes)
     return ('<figure class="mk-fr%s" data-r><figcaption><b>%s</b><span>%s</span></figcaption>%s'
-            '<p class="mk-firma"><span class="mk-nota%s">%s</span><span class="mk-sig" aria-label="Sin Sesgo">Sin Sesgo</span></p></figure>') % (
-        (' ' + cls) if cls else '', esc(titulo), esc(sub), svg_, ' is-real' if real else '', esc(nota_))
+            '<p class="mk-firma"><span class="mk-nota%s">%s%s</span><span class="mk-sig" aria-label="Sin Sesgo">Sin Sesgo</span></p></figure>') % (
+        (' ' + cls) if cls else '', esc(titulo), esc(sub), svg_, ' is-real' if real else '', esc(nota_), enl)
 
 
 def anotacion(x, y, w, lineas, x0, y0, lado='arriba'):
@@ -77,29 +79,47 @@ def anotacion(x, y, w, lineas, x0, y0, lado='arriba'):
 
 
 # ================================================================ HÉROE
-def heroe_barras(m=False):
-    """Ilustrativo: factores considerados al elegir un producto."""
-    W, H, L = (380, 164, 80) if m else (560, 164, 92)
-    filas = [('Precio', 76, MIN), ('Calidad', 65, PET), ('Marca', 49, JADE), ('Servicio', 31, AMB), ('Ubicación', 21, TER)]
-    esc_ = (W - L - (50 if m else 70)) / 80
+# ENG 2025, INEGI, Comunicado de prensa 93/26 (30 sep 2026), p. 2: participación de cada rubro en el gasto corriente
+# monetario de los hogares, por tipo de localidad (porcentajes publicados por el INEGI).
+ENG_CP = 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/eng/ENG2025_CP.pdf#page=2'
+RURAL_URBANO = [('Alimentos, bebidas y tabaco', 40.3, 33.9), ('Educación y esparcimiento', 5.8, 9.0), ('Vivienda y servicios', 5.2, 8.4)]
+
+
+def rural_urbano(m=False):
+    """Datos reales: % del gasto corriente monetario por rubro en hogares rurales y urbanos (puntos unidos)."""
+    W, H, L, R = (380, 164, 0, 34) if m else (560, 150, 196, 40)
+    X = lambda v: (L if not m else 8) + v / 45 * (W - (L if not m else 8) - R)
     o = []
-    for i, (n, v, c) in enumerate(filas):
-        y = 2 + i * 32
-        o.append(t(L - 12, y + 18, n, 15, 600, INK, 'end'))
-        o.append('<rect x="%d" y="%d" width="%.1f" height="24" rx="2" fill="%s" stroke="%s" stroke-width="1" class="mk-grow" style="--j:%d"/>' % (L, y, esc_ * v, c, INK, i))
-        o.append(t(L + esc_ * v + 8, y + 18, '%d%%' % v, 15, 800, INK))
-    xv = L + esc_ * 65 + 26
-    o.append(anotacion(222, 100, 156, ['La calidad también', 'influye en la decisión'], xv, 52) if m else anotacion(352, 96, 196, ['La calidad también', 'influye en la decisión'], xv, 52))
-    return svg(W, H, ''.join(o), 'Gráfica ilustrativa con datos ficticios: factores considerados al elegir un producto. Precio 76 %, calidad 65 %, marca 49 %, servicio 31 % y ubicación 21 %.')
+    # leyenda
+    lx = (W - 190) if not m else 8
+    o.append('<circle cx="%d" cy="8" r="6" fill="%s"/>' % (lx, TER)); o.append(t(lx + 11, 12, 'Rural', 12, 700, INK))
+    o.append('<circle cx="%d" cy="8" r="6" fill="%s"/>' % (lx + 74, MIN)); o.append(t(lx + 85, 12, 'Urbano', 12, 700, INK))
+    for v in (0, 20, 40):
+        o.append('<line x1="%.1f" x2="%.1f" y1="24" y2="%d" stroke="%s"/>' % (X(v), X(v), H - 16, GRID))
+        o.append(t(X(v), H - 2, '%d%%' % v, 10.5, 600, MUTE, 'middle'))
+    for i, (n, ru, ur) in enumerate(RURAL_URBANO):
+        y = (46 if not m else 50) + i * (36 if not m else 40)
+        if m:
+            o.append(t(8, y - 12, n, 11.5, 700, INK))
+        else:
+            o.append(t(L - 14, y + 4, n, 13, 700, INK, 'end'))
+        o.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" stroke="%s" stroke-width="3"/>' % (X(min(ru, ur)), X(max(ru, ur)), y, y, '#B9B3A7'))
+        for v, c, izq in ((ru, TER, ru < ur), (ur, MIN, ur < ru)):
+            o.append('<circle cx="%.1f" cy="%d" r="7" fill="%s" stroke="#F3F0E9" stroke-width="1.5" class="mk-pop"/>' % (X(v), y, c))
+            o.append(t(X(v) + (-11 if izq else 11), y + 4, '%.1f%%' % v, 12, 800, INK, 'end' if izq else 'start'))
+    if not m:
+        d = RURAL_URBANO[0][1] - RURAL_URBANO[0][2]
+        o.append(anotacion(360, 82, 176, ['%.1f puntos más en' % d, 'los hogares rurales'], X(37.1), 52))
+    return svg(W, H, ''.join(o), 'Datos reales, INEGI ENG 2025: participación en el gasto corriente monetario de los hogares rurales y urbanos. Alimentos, bebidas y tabaco 40.3 %% y 33.9 %%; educación y esparcimiento 5.8 %% y 9.0 %%; vivienda y servicios 5.2 %% y 8.4 %%.')
 
 
-# ENG 2025 (INEGI, Reporte de resultados 42/26, 30 sep 2026): gasto corriente monetario promedio trimestral por hogar, en pesos.
-# Alimentos (34.9 %), transporte (20.0 %) y educación (8.5 %) son porcentajes publicados por el INEGI; el resto se calcula
-# con las cifras en pesos del mismo cuadro (total 57,930).
-ENG2025 = [('Alimentos, bebidas y tabaco', 20238), ('Transporte y comunicaciones', 11588), ('Educación y esparcimiento', 4902),
-           ('Cuidados personales', 4664), ('Vivienda y servicios', 4573), ('Enseres domésticos y limpieza', 3971),
-           ('Vestido y calzado', 2774), ('Salud', 2702), ('Transferencias y otros gastos', 2517)]
-ENG2025_TOTAL = 57930
+# ENG 2025, INEGI, Comunicado de prensa 93/26, p. 2, cuadro 2: gasto corriente monetario promedio MENSUAL por hogar, en
+# pesos (total 19,310). Alimentos (34.9 %), transporte (20.0 %), educación (8.5 %) y cuidados personales (8.1 %) son
+# porcentajes publicados por el INEGI; vivienda y los otros cuatro rubros se calculan con las cifras en pesos del cuadro.
+ENG2025 = [('Alimentos, bebidas y tabaco', 6746), ('Transporte y comunicaciones', 3863), ('Educación y esparcimiento', 1634),
+           ('Cuidados personales', 1555), ('Vivienda y servicios', 1524), ('Enseres domésticos y limpieza', 1324),
+           ('Vestido y calzado', 925), ('Salud', 901), ('Transferencias y otros gastos', 839)]
+ENG2025_TOTAL = 19310
 
 
 def gasto_hogares(m=False):
@@ -111,7 +131,7 @@ def gasto_hogares(m=False):
     for k in sorted(range(len(grupos)), key=lambda k: grupos[k][1] - base[k], reverse=True)[:100 - sum(base)]:
         base[k] += 1
     assert sum(base) == 100
-    cel, gap = (11, 2) if m else (14, 2.4)
+    cel, gap = (11, 2) if m else (13, 2.1)
     cols = []
     for k, n in enumerate(base):
         cols += [k] * n
@@ -129,11 +149,11 @@ def gasto_hogares(m=False):
             o.append(t(lx + 62, y + 11, '%.1f%%' % v, 13, 800 if k == 0 else 600, INK, 'end'))
             o.append(t(lx + 70, y + 11, n, 11.5, 600 if k else 800, INK))
             continue
-        y = 2 + k * 27
+        y = 2 + k * 25
         o.append('<rect x="%d" y="%d" width="12" height="12" rx="1.5" fill="%s"/>' % (lx, y, colores[k]))
         o.append(t(lx + 20, y + 11, n, 12.5, 600 if k else 800, INK))
         o.append(t(560, y + 12, ('%.1f%%' % v), 15, 800 if k == 0 else 600, INK, 'end'))
-    return svg(380 if m else 560, 134 if m else 164, ''.join(o), 'Datos reales, INEGI ENG 2025: distribución del gasto corriente monetario de los hogares. Alimentos, bebidas y tabaco 34.9 %%, transporte y comunicaciones 20.0 %%, educación y esparcimiento 8.5 %%.')
+    return svg(380 if m else 560, 134 if m else 150, ''.join(o), 'Datos reales, INEGI ENG 2025: distribución del gasto corriente monetario promedio mensual de los hogares (19,310 pesos). Alimentos, bebidas y tabaco 34.9 %%, transporte y comunicaciones 20.0 %%, educación y esparcimiento 8.5 %%.')
 
 
 # ================================================================ GALERÍA DE SERVICIOS

@@ -23,9 +23,7 @@ La dirección inspirada en Latinometrics quedó aprobada el 14 dic 2026. Esta ve
   - bordes finos.
 - **Paleta complementaria solo para gráficas:** petróleo `#377D86`, jade `#82AD9A`, ámbar `#E2AD73`, lavanda `#9989B5` y terracota `#BF7563`. El coral queda para «Cotiza» y el verde para WhatsApp.
 - **Visualizaciones principales (5):** cada una lleva titular narrativo con punto final, subtítulo, anotación en caja de tinta cuando aporta, nota de fuente o «Ejemplo ilustrativo · Datos ficticios», y la firma «Sin Sesgo». Cada gráfica tiene una versión compacta para móvil (`svg.mk-m`) con la misma información y etiquetas legibles.
-- **Héroe compacto:** ambas gráficas con sus pies caben completas en una laptop. El borde inferior de las gráficas queda a 602 px con 1280 × 720, a 632 px con 1366 × 768 y a 639 px con 1440 × 900. Las gráficas son:
-  - factores de compra (ilustrativa);
-  - gasto de los hogares (**datos reales, INEGI ENG 2025**).
+- **Héroe compacto, solo con datos reales (INEGI, ENG 2025):** gasto rural frente a urbano y distribución del gasto mensual de los hogares. El borde inferior de las gráficas queda a 643 px con 1280 × 720, a 654 px con 1366 × 768 y a 661 px con 1440 × 900.
 - **Servicios:** galería de seis piezas con el desplegable «Qué resuelve». En móvil es una galería deslizable con aviso «Desliza…». Las seis piezas son ilustrativas.
 - **Trayectoria y experiencia en una sola sección:** cifras institucionales (20+ años, 18k+ y 21k+ entrevistas, investigaciones publicadas) y la gráfica de proyectos publicados.
 - **Modalidades y metodología en una sola sección:** árbol de decisión compacto, seis controles y dos gráficas reales (margen de error teórico con sus supuestos e intervalos de la ENVIPE 2026).
@@ -36,16 +34,19 @@ La dirección inspirada en Latinometrics quedó aprobada el 14 dic 2026. Esta ve
 
 ### Datos reales y verificación
 
-- **ENG 2025, INEGI** (Reporte de resultados 42/26, 30 sep 2026): gasto corriente monetario promedio trimestral por hogar, por grandes rubros, con un total de 57,930 pesos.
-  - El INEGI publica los porcentajes de alimentos, bebidas y tabaco (34.9 %), transporte y comunicaciones (20.0 %) y educación y esparcimiento (8.5 %).
-  - Cuidados personales (8.1 %), vivienda y servicios (7.9 %) y los otros cuatro rubros (20.7 %) se calculan con las cifras en pesos del mismo cuadro.
-  - Las pruebas verifican los cálculos.
+- **ENG 2025, INEGI.** Fuente oficial verificada: [comunicado de prensa 93/26, 30 sep 2026, p. 2](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/eng/ENG2025_CP.pdf#page=2). Cada gráfica la enlaza directamente.
+  - **Referencia:** gasto corriente monetario **promedio mensual** por hogar, 19,310 pesos (cuadro 2), no el trimestral.
+  - **Porcentajes publicados por el INEGI:** alimentos, bebidas y tabaco (34.9 %), transporte y comunicaciones (20.0 %), educación y esparcimiento (8.5 %) y cuidados personales (8.1 %).
+  - **Calculados por Sin Sesgo con los pesos del cuadro 2:** vivienda y servicios (1,524 / 19,310 = 7.9 %) y los otros cuatro rubros (3,989 / 19,310 = 20.7 %). Los parciales suman 19,311 por redondeo, y la nota de la gráfica lo indica.
+  - **Rural frente a urbano** (porcentajes del INEGI): alimentos, bebidas y tabaco 40.3 % y 33.9 %; educación y esparcimiento 5.8 % y 9.0 %; vivienda y servicios 5.2 % y 8.4 %. La anotación «6.4 puntos más» es la diferencia 40.3 − 33.9.
+  - Las pruebas verifican todas las cifras y cálculos.
 - **ENVIPE 2026, intervalos de confianza:** calculados por Sin Sesgo en `procesamiento/envipe2026_precision.py`. El método es la linealización de Taylor de la razón ponderada, con estratos (`CVE_ENT` × `EST_DIS`), UPM (`UPM_DIS`) y factor `FAC_ELE`, y varianza con reemplazo de UPM dentro de cada estrato.
   - IC al 95 % = p ± 1.96 × EE, truncado a 0–100; CV = EE / p.
-  - Las pruebas comprueban esa relación en las 429 celdas de la base validada y que la estimación queda dentro de su intervalo.
+  - Las pruebas comprueban esa relación en las 429 celdas de la base validada y que la estimación queda dentro de su intervalo. La gráfica enlaza la página oficial de la ENVIPE 2026 y su presentación de resultados (p. 33).
   - **Limitación:** sin los microdatos (`TPer_Vic1.csv`, que no se publican) no se puede recalcular el EE desde cero en el repositorio.
   - No son cifras oficiales del INEGI, y así se rotulan.
-- **Margen de error teórico:** 1.96 × √(p(1 − p) / n), con p = 0.5 y 95 % de confianza. Supone muestreo aleatorio simple, población grande y respuesta completa. Con conglomerados, estratificación o ponderación, el margen real cambia, por lo general hacia arriba (efecto de diseño). La nota de la gráfica lo dice.
+- **Margen de error teórico:** 1.96 × √(p(1 − p) / n), con p = 0.5 y 95 % de confianza. Supone muestreo aleatorio simple, población grande y respuesta completa. Un diseño complejo (estratos, conglomerados, ponderación) **modifica** la precisión: el margen efectivo puede ser mayor o menor que el teórico (efecto de diseño). No necesariamente aumenta. La nota de la gráfica lo dice.
+- **Código reproducible de los intervalos ENVIPE:** se conserva en `tools/publicaciones/que-preocupa-a-mexico/procesamiento/envipe2026_precision.py` (junto con `envipe2026_procesar.py`). Requiere los microdatos `TPer_Vic1.csv` del INEGI, que no se incluyen en el repositorio. Las pruebas comprueban que el script siga presente con su diseño muestral.
 
 ## Archivos
 
@@ -73,6 +74,8 @@ La dirección inspirada en Latinometrics quedó aprobada el 14 dic 2026. Esta ve
 - El menú principal no se modificó. Añadir el servicio al menú queda como decisión aparte.
 
 ## Afirmaciones que requieren validación antes de publicar
+
+**Estado al 14 dic 2026: pendientes de confirmación de Sin Sesgo.** Son hechos internos (capacidades, procesos, cifras propias) que no se pueden verificar desde el repositorio ni con fuentes públicas. Cada una necesita un sí, un no o una corrección antes de fusionar. Si alguna no se confirma, se retira o se reescribe el texto correspondiente.
 
 | # | Afirmación en la página | Origen | Qué confirmar |
 |---|---|---|---|
@@ -117,19 +120,19 @@ Entiende a tu consumidor. Decide con evidencia.
 
 [Botón: Cotiza][Botón: WhatsApp]
 
-**El precio no es lo único que determina una compra.**
-_Factores considerados al elegir un producto_
+**En los hogares rurales, alimentos, bebidas y tabaco pesan más en el gasto.**
+_% del gasto corriente monetario de los hogares, por tipo de localidad, 2025_
 
-_[Gráfica: Gráfica ilustrativa con datos ficticios: factores considerados al elegir un producto. Precio 76 %, calidad 65 %, marca 49 %, servicio 31 % y ubicación 21 %.]_
+_[Gráfica: Datos reales, INEGI ENG 2025: participación en el gasto corriente monetario de los hogares rurales y urbanos. Alimentos, bebidas y tabaco 40.3 %% y 33.9 %%; educación y esparcimiento 5.8 %% y 9.0 %%; vivienda y servicios 5.2 %% y 8.4 %%.]_
 
-Ejemplo ilustrativo · Datos ficticiosSin Sesgo
+Datos reales · INEGI, ENG 2025, comunicado 93/26, p. 2. Porcentajes publicados por el INEGI. [Fuente oficial ↗](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/eng/ENG2025_CP.pdf#page=2)Sin Sesgo
 
-**De cada 100 pesos que gasta un hogar, 35 van a alimentos.**
-_Gasto corriente monetario trimestral de los hogares, por rubro, 2025_
+**De cada 100 pesos de gasto corriente monetario de un hogar, 35 van a alimentos, bebidas y tabaco.**
+_Distribución del gasto corriente monetario promedio mensual por hogar (19,310 pesos), por rubro, 2025_
 
-_[Gráfica: Datos reales, INEGI ENG 2025: distribución del gasto corriente monetario de los hogares. Alimentos, bebidas y tabaco 34.9 %%, transporte y comunicaciones 20.0 %%, educación y esparcimiento 8.5 %%.]_
+_[Gráfica: Datos reales, INEGI ENG 2025: distribución del gasto corriente monetario promedio mensual de los hogares (19,310 pesos). Alimentos, bebidas y tabaco 34.9 %%, transporte y comunicaciones 20.0 %%, educación y esparcimiento 8.5 %%.]_
 
-Datos reales · INEGI, ENG 2025. Alimentos, transporte y educación: porcentajes del INEGI; resto, cálculo de Sin Sesgo con las cifras en pesos.Sin Sesgo
+Datos reales · INEGI, ENG 2025, comunicado 93/26, p. 2. Vivienda y otros rubros: cálculo de Sin Sesgo con los pesos del cuadro 2. Por redondeo, pueden no sumar 100. [Fuente oficial ↗](https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/eng/ENG2025_CP.pdf#page=2)Sin Sesgo
 
 **Servicios** ·
 
@@ -301,14 +304,14 @@ _Margen de error teórico al 95 % de confianza, en puntos, según número de ent
 
 _[Gráfica: Margen de error teórico al 95 % de confianza según el tamaño de muestra: ±4.9 puntos con 400 entrevistas, ±3.1 con 1,000 y ±2.2 con 2,000.]_
 
-Cálculo teórico: 1.96 × √(p(1 − p) / n) con p = 0.5. Supone muestreo aleatorio simple, población grande y respuesta completa; con conglomerados o ponderación el margen real es mayor (efecto de diseño).Sin Sesgo
+Cálculo teórico: 1.96 × √(p(1 − p) / n) con p = 0.5. Supone muestreo aleatorio simple, población grande y respuesta completa. Un diseño complejo (estratos, conglomerados, ponderación) modifica la precisión: el margen efectivo puede ser mayor o menor que el teórico (efecto de diseño).Sin Sesgo
 
 **Cada estimación tiene un margen.**
 _Preocupaciones nacionales con intervalo de confianza al 95 %, ENVIPE 2026_
 
 _[Gráfica: Datos reales, ENVIPE 2026: estimaciones nacionales con su intervalo de confianza al 95 %; por ejemplo, inseguridad 60.7 % (de 60.2 a 61.2).]_
 
-Datos reales · INEGI, ENVIPE 2026. Intervalos calculados por Sin Sesgo con el diseño muestral (estratos, UPM y factores de expansión; linealización de Taylor); no son cifras oficiales del INEGI.Sin Sesgo
+Datos reales · INEGI, ENVIPE 2026. Intervalos calculados por Sin Sesgo con el diseño muestral (estratos, UPM y factores de expansión; linealización de Taylor); no son cifras oficiales del INEGI. [ENVIPE 2026, INEGI ↗](https://www.inegi.org.mx/programas/envipe/2026/) [Resultados nacionales, p. 33 ↗](https://www.inegi.org.mx/contenidos/programas/envipe/2026/doc/envipe2026_presentacion_nacional.pdf#page=33)Sin Sesgo
 
 **Entregables** ·
 

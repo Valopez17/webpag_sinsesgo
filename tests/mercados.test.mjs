@@ -78,7 +78,7 @@ test('Estructura: secciones pedidas, galería de seis servicios con desplegables
   assert.equal(marcos.length, 5);
   for (const f of marcos) {
     assert.match(f, /<figcaption><b>[^<]+\.<\/b><span>[^<]+<\/span><\/figcaption>/);
-    assert.match(f, /<p class="mk-firma"><span class="mk-nota( is-real)?">(Ejemplo ilustrativo · Datos ficticios|Datos reales · |Cálculo teórico)/);
+    assert.match(f, /<p class="mk-firma"><span class="mk-nota is-real">(Datos reales · |Cálculo teórico)/);
     assert.match(f, /<span class="mk-sig" aria-label="Sin Sesgo">Sin Sesgo<\/span><\/p><\/figure>$/);
     assert.match(f, /<svg class="mk-d" [^>]*role="img"[\s\S]*<svg class="mk-m" [^>]*role="img"/, 'versión de escritorio y versión móvil');
   }
@@ -92,16 +92,27 @@ test('Estructura: secciones pedidas, galería de seis servicios con desplegables
 });
 
 test('Datos reales: ENG 2025 (gasto de los hogares) y ENVIPE 2026 sin modificar; intervalos coherentes con su error estándar', () => {
-  // ENG 2025, INEGI (RR 42/26): pesos por rubro; alimentos 34.9 %, transporte 20.0 % y educación 8.5 % publicados por el INEGI
-  const eng = [['Alimentos, bebidas y tabaco', 20238, '34.9'], ['Transporte y comunicaciones', 11588, '20.0'], ['Educación y esparcimiento', 4902, '8.5'],
-    ['Cuidados personales', 4664, '8.1'], ['Vivienda y servicios', 4573, '7.9']];
+  // ENG 2025, INEGI, comunicado 93/26, p. 2, cuadro 2: gasto corriente monetario promedio MENSUAL por hogar (19,310 pesos)
+  const eng = [['Alimentos, bebidas y tabaco', 6746, '34.9'], ['Transporte y comunicaciones', 3863, '20.0'], ['Educación y esparcimiento', 1634, '8.5'],
+    ['Cuidados personales', 1555, '8.1'], ['Vivienda y servicios', 1524, '7.9']];
   for (const [n, v, pct] of eng) {
-    assert.equal((v / 57930 * 100).toFixed(1), pct, n);
+    assert.equal((v / 19310 * 100).toFixed(1), pct, n);
     assert.ok(p.includes(`>${pct}%</text>`), n);
   }
-  assert.ok(p.includes('>20.7%</text>'), 'otros cuatro rubros: (3971 + 2774 + 2702 + 2517) / 57930');
-  assert.equal(((3971 + 2774 + 2702 + 2517) / 57930 * 100).toFixed(1), '20.7');
-  assert.match(p, /INEGI, ENG 2025/);
+  assert.equal(((1324 + 925 + 901 + 839) / 19310 * 100).toFixed(1), '20.7');
+  assert.ok(p.includes('>20.7%</text>'), 'otros cuatro rubros');
+  assert.match(p, /promedio mensual por hogar \(19,310 pesos\)/);
+  assert.ok(!/trimestral/.test(p.slice(p.indexOf('<main'), p.indexOf('</main>'))), 'la referencia es mensual');
+  assert.match(p, /De cada 100 pesos de gasto corriente monetario de un hogar, 35 van a alimentos, bebidas y tabaco\./);
+  assert.match(p, /Por redondeo, pueden no sumar 100/);
+  // rural frente a urbano (porcentajes publicados por el INEGI)
+  for (const [ru, ur] of [['40.3', '33.9'], ['5.8', '9.0'], ['5.2', '8.4']]) assert.ok(p.includes(`>${ru}%</text>`) && p.includes(`>${ur}%</text>`), ru + '/' + ur);
+  assert.match(p, /6\.4 puntos más en/);
+  // enlaces directos a las fuentes oficiales
+  assert.equal((p.match(/href="https:\/\/www\.inegi\.org\.mx\/contenidos\/saladeprensa\/boletines\/2026\/eng\/ENG2025_CP\.pdf#page=2" rel="noopener" target="_blank"/g) || []).length, 2);
+  assert.match(p, /href="https:\/\/www\.inegi\.org\.mx\/programas\/envipe\/2026\/"/);
+  assert.match(p, /envipe2026_presentacion_nacional\.pdf#page=33/);
+  assert.ok(!/Ejemplo ilustrativo · Datos ficticios/.test(p.slice(p.indexOf('mk-hgrid'), p.indexOf('mk-gal'))), 'héroe solo con datos reales');
   // ENVIPE 2026: cifras de la investigación publicada, sin cambios
   const X = JSON.parse(read('tools/publicaciones/que-preocupa-a-mexico/explorador.json'));
   const base = read('tools/publicaciones/que-preocupa-a-mexico/envipe2026_base_validada.csv').replace(/^﻿/, '').trim().split('\n');
@@ -126,7 +137,10 @@ test('Datos reales: ENG 2025 (gasto de los hogares) y ENVIPE 2026 sin modificar;
   // margen de error teórico y sus supuestos
   for (const [m, v] of [[400, 4.9], [1000, 3.1], [2000, 2.2]]) assert.ok(p.includes(`>${m.toLocaleString('en-US')}: ±${v}</text>`), 'margen ' + m);
   assert.match(p, /p = 0\.5\. Supone muestreo aleatorio simple, población grande y respuesta completa/);
-  assert.match(p, /efecto de diseño/);
+  assert.match(p, /modifica la precisión: el margen efectivo puede ser mayor o menor que el teórico \(efecto de diseño\)/);
+  // código reproducible de los intervalos ENVIPE: se conserva en el repositorio
+  const cod = read('tools/publicaciones/que-preocupa-a-mexico/procesamiento/envipe2026_precision.py');
+  assert.match(cod, /FAC_ELE/); assert.match(cod, /EST_DIS/); assert.match(cod, /UPM_DIS/); assert.match(cod, /1\.96\*se/);
 });
 
 test('Dirección visual: marfil, Source Serif 4, paleta complementaria solo en gráficas y solo en esta página', () => {
