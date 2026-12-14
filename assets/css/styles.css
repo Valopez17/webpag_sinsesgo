@@ -240,7 +240,7 @@ html.mdl-open{overflow:hidden}
 .mdl-sub{margin:10px 0 0;color:var(--mute);font-size:16px}
 .mdl-q{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.2vw,44px);line-height:1.08;margin:22px 0 26px;outline:0}
 .mdl-pane{animation:mdlIn .5s var(--e) both}
-.mdl-pane[hidden]{display:none}
+.mdl-pane[hidden],.opts[hidden]{display:none}
 @keyframes mdlIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 .opts{display:grid;gap:10px}
 .opts label{display:block;cursor:pointer}

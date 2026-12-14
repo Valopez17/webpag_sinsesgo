@@ -52,3 +52,8 @@ Archivo: `docs/gtm/sinsesgo-eventos-comerciales.json` (formato de exportación d
 Pasos: GTM › Administrar › Importar contenedor › elegir el archivo › Espacio de trabajo existente › **Combinar** › «Cambiar el nombre de las etiquetas, activadores y variables en conflicto» › Confirmar. Después: Vista previa (Tag Assistant), comprobar los eventos y **Enviar › Publicar**.
 
 En GA4 (Administrar): registrar como dimensiones personalizadas de evento `cta_location`, `form_id`, `step`, `link_url`, `map_id`, `interaction`, `state_code`; marcar `generate_lead` como evento clave; desactivar «Interacciones con formularios» en la medición mejorada.
+
+## Investigación de mercados (`/investigacion-de-mercados`)
+
+- No añade eventos: usa `quote_start`, `quote_step`, `generate_lead`, `whatsapp_click`, `email_click` y `service_link_click`, con `cta_location` `im-hero`, `im-medio`, `im-faq`, `im-cierre` e `im-publicaciones`. WhatsApp lleva el código de origen `[IM-…]`.
+- Los botones «Cotiza» de la página llevan `data-servicio="Investigación de mercados"`. Ese atributo solo preselecciona la opción en el modal y **no** se envía a la capa de datos.

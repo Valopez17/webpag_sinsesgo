@@ -4,6 +4,7 @@ Uso:  python3 tools/build_paginas.py            (desde la raíz del repositorio)
 
 - encuestas-electorales.html  ← tools/plantillas/encuestas-electorales.html
 - 404.html                    ← tools/plantillas/404.html
+- investigacion-de-mercados.html ← tools/plantillas/investigacion-de-mercados.html + tools/mercados.py
 El mapa por entidad se prerenderiza en el HTML con assets/js/tilemap.js (Node) a partir de
 assets/data/mx-entidades.json y assets/data/mapa-encuestas-electorales.json.
 """
@@ -174,3 +175,74 @@ for k, v in {'{{HEADER}}': header.replace('<header>', '<header class="solid">', 
     p404 = p404.replace(k, v)
 open(os.path.join(root, '404.html'), 'w', encoding='utf-8').write(p404)
 print('404.html', len(p404))
+
+# ---- Investigación de mercados (contenido y gráficas en tools/mercados.py) ----
+sys.path.insert(0, os.path.join(root, 'tools'))
+import mercados as MK
+IM_WA = 'https://wa.me/971528903027?text=Hola%2C%20quiero%20cotizar%20una%20investigaci%C3%B3n%20de%20mercados.%20%5BIM-CODE%5D'
+SVC_IM = ' data-servicio="Investigación de mercados"'
+
+
+def im_parte(s):
+    # piezas compartidas (ya con código EE) → código de origen IM y servicio preseleccionado en el modal
+    s = s.replace('%5BEE-', '%5BIM-').replace('data-modal data-ev="cotiza"', 'data-modal' + SVC_IM + ' data-ev="cotiza"')
+    return s.replace('<li><a href="/investigacion-de-mercados">', '<li><a href="/investigacion-de-mercados" aria-current="page">')
+
+
+def im_wa(code, cls='btn wa'):
+    return ('<a class="' + cls + '" href="' + IM_WA.replace('CODE', code) + '" rel="noopener" target="_blank" data-ev="whatsapp" data-loc="im-'
+            + code.lower() + '">' + IC + 'WhatsApp</a>')
+
+
+def im_cot(loc, cls='btn solid'):
+    return '<a class="' + cls + '" href="/#contacto" data-modal' + SVC_IM + ' data-ev="cotiza" data-loc="im-' + loc + '">Cotiza <i>→</i></a>'
+
+
+def lista(xs):
+    return ''.join('<li>%s</li>' % MK.esc(x) for x in xs)
+
+
+SERV = ''
+for k, (sid, nom, graf, txt, dec, met) in enumerate(MK.SERVICIOS):
+    SERV += ('   <article class="mk-svc" id="%s" data-r>%s<div class="mk-svc-t"><p class="mk-num">%02d</p><h3>%s</h3><p>%s</p>'
+             '<div class="mk-svc-l"><div><h4>Decisiones que apoya</h4><ul>%s</ul></div><div><h4>Cómo lo medimos</h4><ul>%s</ul></div></div></div></article>\n') % (
+        sid, graf(), k + 1, MK.esc(nom), MK.esc(txt), lista(dec), lista(met))
+MODOSH = ''.join('     <div class="mk-mode" data-r><h3>%s</h3><p>%s</p><ul>%s</ul></div>\n' % (MK.esc(n), MK.esc(d), lista(xs)) for n, d, xs in MK.MODOS)
+CALH = ''.join('    <li><h3>%s</h3><p>%s</p></li>\n' % (MK.esc(n), MK.esc(d)) for n, d in MK.CALIDAD)
+SOLH = ''.join('   <article class="mk-solc"><h3>%s</h3><p>%s</p><ul>%s</ul></article>\n' % (MK.esc(n), MK.esc(d), lista(xs)) for n, d, xs in MK.SOLUCIONES)
+FAQH = ''
+for i, (q, a) in enumerate(MK.FAQ):
+    o = 'true' if i == 0 else 'false'
+    FAQH += ('<div class="svc" data-open="%s"><button aria-expanded="%s" aria-controls="q%d" id="qb%d"><h3>%s</h3><span class="pm" aria-hidden="true">+</span></button>'
+             '<div class="panel" id="q%d" role="region" aria-labelledby="qb%d"><div><div class="in"><p>%s</p></div></div></div></div>\n') % (o, o, i, i, MK.esc(q), i, i, MK.esc(a))
+# México, en datos: investigaciones publicadas (las más recientes primero), con su portada
+REG = json.load(open(os.path.join(root, 'tools/publicaciones/registro.json'), encoding='utf-8'))
+CATS = {c['slug']: c['nombre'] for c in REG['categorias']}
+PUBL = sorted([p for p in REG['publicaciones'] if p.get('estado') == 'publicada'], key=lambda p: p['fecha_publicacion'], reverse=True)[:3]
+PUBSH = ''.join(('   <a class="mk-pub" href="/publicaciones/%s" data-ev="servicio" data-loc="im-publicaciones"><img src="/assets/publicaciones/%s/portada.jpg" alt="%s" width="1200" height="630" loading="lazy">'
+                 '<p class="mk-pk">México, en datos · %s</p><h3>%s</h3><p>%s</p></a>\n') % (
+    p['slug'], p['slug'], MK.esc(p['imagen_alt']), MK.esc(CATS[p['categoria']]), MK.esc(p['titulo']), MK.esc(p['resumen_tarjeta'])) for p in PUBL)
+D_IM = 'Estudios de mercado, perfil del consumidor, encuestas de satisfacción y análisis estadístico. Investigación a medida para empresas en México.'
+U_IM = 'https://sinsesgo.com/investigacion-de-mercados'
+LD = {'@context': 'https://schema.org', '@graph': [
+    {'@type': 'Service', '@id': U_IM + '#service', 'name': 'Investigación de mercados', 'serviceType': 'Investigación de mercados', 'description': D_IM,
+     'provider': {'@id': 'https://sinsesgo.com/#organization'}, 'areaServed': {'@type': 'Country', 'name': 'México'}, 'url': U_IM,
+     'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Servicios de investigación de mercados', 'itemListElement': [
+         {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': nom, 'description': txt, 'url': U_IM + '#' + sid}} for sid, nom, _, txt, _, _ in MK.SERVICIOS]}},
+    {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': 'https://sinsesgo.com/'},
+                                                    {'@type': 'ListItem', 'position': 2, 'name': 'Investigación de mercados', 'item': U_IM}]}]}
+JSONLD = '<script type="application/ld+json">\n' + json.dumps(LD, ensure_ascii=False, separators=(',', ':')) + '\n</script>'
+
+im = open(os.path.join(TPL, 'investigacion-de-mercados.html'), encoding='utf-8').read()
+for k, v in {'{{JSONLD}}': JSONLD, '{{HEADER}}': im_parte(header).replace('<header>', '<header class="solid">', 1), '{{FOOTER}}': im_parte(footer),
+             '{{MBAR}}': im_parte(mbar), '{{DIALOGS}}': dialogs, '{{HERO_VIZ}}': MK.heroe(), '{{SERVICIOS}}': SERV, '{{MODOS}}': MODOSH, '{{CALIDAD}}': CALH,
+             '{{MARGEN}}': MK.g_margen(), '{{INC}}': lista(MK.INCLUIDO), '{{OPT}}': lista(MK.ALCANCE), '{{DOTS}}': DOTS, '{{CANAL}}': MK.doc_canal(), '{{NPS}}': MK.doc_nps(),
+             '{{SOLUCIONES}}': SOLH, '{{EXPERIENCIA}}': MK.experiencia(), '{{N_PUBS}}': str(len([p for p in REG['publicaciones'] if p.get('estado') == 'publicada'])),
+             '{{FAQ}}': FAQH, '{{PUBS}}': PUBSH, '{{N_PUBG}}': str(max(2, len(PUBL))),
+             '{{COT_HERO}}': im_cot('hero'), '{{WA_HERO}}': im_wa('HERO'), '{{COT_MID}}': im_cot('medio'), '{{WA_MID}}': im_wa('MEDIO'),
+             '{{COT_FAQ}}': im_cot('faq', 'btn'), '{{COT_END}}': im_cot('cierre'), '{{WA_END}}': im_wa('CIERRE')}.items():
+    assert k in im, k
+    im = im.replace(k, v)
+assert '{{' not in im, 'marcador sin reemplazar'
+open(os.path.join(root, 'investigacion-de-mercados.html'), 'w', encoding='utf-8').write(im)
+print('investigacion-de-mercados.html', len(im))

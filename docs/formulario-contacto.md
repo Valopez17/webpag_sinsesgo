@@ -79,3 +79,9 @@ Si se quiere probar también en `*.workers.dev`, añadir ese hostname a `ALLOWED
 | `.assetsignore` | Excluye `src/`, `tests/`, `docs/`, configuración y secretos locales de lo publicado |
 | `tests/worker.test.mjs` | Pruebas del Worker |
 | `assets/js/main.js` | Front: Turnstile, envío y estados |
+
+## Investigación de mercados
+
+- **Interés:** nueva opción «Investigación de mercados».
+- **Cobertura (paso 2 del modal, cuando se elige ese interés):** Nacional, Varias entidades o regional, Estatal, Ciudad o municipio, Aún no lo sé.
+- El Worker valida ambas listas (`INTERESTS` y `SCOPES` en `src/worker.js`). El correo las muestra como cualquier otro interés o ámbito.

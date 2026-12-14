@@ -17,8 +17,9 @@ const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const MAX_BODY_BYTES = 8 * 1024;
 const MAX_TOKEN = 2048; // máximo documentado de un token de Turnstile
 const LIMITS = { name: 100, email: 254, phone: 30, message: 2000 };
-const INTERESTS = ['Encuestas preelectorales', 'Encuestas de entrada', 'Encuestas de salida', 'Conteos rápidos', 'Aún no lo sé'];
-const SCOPES = ['Federal', 'Estatal', 'Municipal o local', 'Aún no lo sé'];
+const INTERESTS = ['Encuestas preelectorales', 'Encuestas de entrada', 'Encuestas de salida', 'Conteos rápidos', 'Investigación de mercados', 'Aún no lo sé'];
+// Ámbito electoral (Federal, Estatal, Municipal o local) o cobertura de una investigación de mercados (Nacional, Varias entidades o regional, Ciudad o municipio)
+const SCOPES = ['Federal', 'Estatal', 'Municipal o local', 'Nacional', 'Varias entidades o regional', 'Ciudad o municipio', 'Aún no lo sé'];
 // Entidad opcional (preseleccionada desde el mapa por entidad de /encuestas-electorales)
 const STATES = ['Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas', 'Chihuahua', 'Ciudad de México', 'Coahuila', 'Colima', 'Durango', 'Estado de México', 'Guanajuato', 'Guerrero', 'Hidalgo', 'Jalisco', 'Michoacán', 'Morelos', 'Nayarit', 'Nuevo León', 'Oaxaca', 'Puebla', 'Querétaro', 'Quintana Roo', 'San Luis Potosí', 'Sinaloa', 'Sonora', 'Tabasco', 'Tamaulipas', 'Tlaxcala', 'Veracruz', 'Yucatán', 'Zacatecas', 'Varias entidades o nacional'];
 
