@@ -12,28 +12,40 @@ Rama `feat/investigacion-de-mercados`. Estado: **propuesta en revisión; no publ
 - **Complementarias:** agencia de investigación de mercados en México, empresas de estudios de mercado, perfil del consumidor, comportamiento del consumidor, hábitos de consumo, encuestas de satisfacción al cliente, investigación cuantitativa, levantamiento de encuestas.
 - Las pruebas verifican que todas aparezcan en el texto y ponen un tope a las repeticiones, para evitar el relleno de palabras clave.
 
-## Identidad visual (segunda dirección: periodismo de datos)
+## Identidad visual (dirección aprobada: periodismo de datos)
 
-La página se construye desde el lenguaje visual del periodismo de datos, con Latinometrics como referencia (inicio, servicios, artículos y guía de gráficas). Esa referencia rige toda la composición, no solo las gráficas. **Los cambios aplican solo a esta página** (`body.mk` y `assets/css/mercados.css`): las demás páginas conservan su diseño.
+La dirección inspirada en Latinometrics quedó aprobada el 14 dic 2026. Esta versión la consolida sin rediseñarla. **Los cambios aplican solo a esta página** (`body.mk` y `assets/css/mercados.css`).
 
-- **Fondo:** marfil `#F3F0E9` (el de la identidad editorial) y banda `#EAE5DA` en los pies de pieza. Bordes finos en tinta o arena (`#B8B0A1`).
-- **Tipografía:**
-  - titulares en Instrument Serif, en azul mineral y a menor escala (H1 hasta 104 px; H2 de 32 a 50 px);
-  - textos de lectura en Source Serif 4;
-  - interfaz, datos y etiquetas en Manrope.
-- **Paleta de visualización complementaria** (solo en gráficas): petróleo `#377D86`, jade `#82AD9A`, ámbar `#E2AD73`, lavanda `#9989B5` y terracota `#BF7563`, junto con mineral, celeste y tinta. El coral queda reservado para «Cotiza» y el verde para WhatsApp (ícono y estado activo).
-- **Héroe:** composición centrada con H1, una línea de subtítulo, Cotiza y WhatsApp, y dos gráficas protagonistas ilustrativas (factores de compra y canal de compra).
-- **Servicios:** galería de seis piezas gráficas, cada una con título, una línea y el desplegable accesible «Qué resuelve» (`<details>`) con «Decide» y «Mide». Cinco piezas son ilustrativas; la de análisis estadístico usa datos reales (matriz ENVIPE 2026 con los tramos de la matriz publicada).
-- **Modalidades:** árbol de decisión que responde a «¿A quién necesitas escuchar?» y lleva a cada una de las cuatro modalidades.
-- **Metodología:** proceso de seis controles y dos gráficas reales: margen de error teórico (fórmula) e intervalos de confianza de la ENVIPE 2026 (calculados por Sin Sesgo, no oficiales).
-- **Entregables:** composición de cinco piezas numeradas (informe, gráficas, tabulados, ficha metodológica y base anonimizada), todas ilustrativas.
-- **Ejemplo real:** principales preocupaciones nacionales de la ENVIPE 2026, con enlace a la investigación.
-- **Sin fotografías.** Se retiró la de la encuestadora con chaleco de Sin Sesgo y no se sustituyó.
-- **Rotulado de datos:**
-  - todo dato ficticio lleva «Ilustrativo · datos ficticios»;
-  - todo dato real cita su fuente;
-  - cada gráfica tiene `role="img"` y una descripción con sus cifras clave.
-- La página no carga `servicios.css`: los componentes `mk-` son propios.
+- **Base:**
+  - fondo marfil `#F3F0E9`;
+  - titulares Instrument Serif en azul mineral;
+  - lectura en Source Serif 4; interfaz y datos en Manrope;
+  - bordes finos.
+- **Paleta complementaria solo para gráficas:** petróleo `#377D86`, jade `#82AD9A`, ámbar `#E2AD73`, lavanda `#9989B5` y terracota `#BF7563`. El coral queda para «Cotiza» y el verde para WhatsApp.
+- **Visualizaciones principales (5):** cada una lleva titular narrativo con punto final, subtítulo, anotación en caja de tinta cuando aporta, nota de fuente o «Ejemplo ilustrativo · Datos ficticios», y la firma «Sin Sesgo». Cada gráfica tiene una versión compacta para móvil (`svg.mk-m`) con la misma información y etiquetas legibles.
+- **Héroe compacto:** ambas gráficas con sus pies caben completas en una laptop. El borde inferior de las gráficas queda a 602 px con 1280 × 720, a 632 px con 1366 × 768 y a 639 px con 1440 × 900. Las gráficas son:
+  - factores de compra (ilustrativa);
+  - gasto de los hogares (**datos reales, INEGI ENG 2025**).
+- **Servicios:** galería de seis piezas con el desplegable «Qué resuelve». En móvil es una galería deslizable con aviso «Desliza…». Las seis piezas son ilustrativas.
+- **Trayectoria y experiencia en una sola sección:** cifras institucionales (20+ años, 18k+ y 21k+ entrevistas, investigaciones publicadas) y la gráfica de proyectos publicados.
+- **Modalidades y metodología en una sola sección:** árbol de decisión compacto, seis controles y dos gráficas reales (margen de error teórico con sus supuestos e intervalos de la ENVIPE 2026).
+- **Entregables:** cinco piezas numeradas, ilustrativas. En móvil se omite la base de datos de ejemplo.
+- **«¿Qué preocupa a México?»:** aparece una sola vez, en «México, en datos». Se retiró la sección «Un resultado real» y la matriz ENVIPE de la galería. Los intervalos ENVIPE de metodología se presentan como demostración de precisión.
+- Preguntas frecuentes cerradas al inicio. Sin fotografías.
+- **Longitud:** escritorio 7,408 px a 1440 (antes 9,269); móvil 9,013 px a 390 (antes 13,588).
+
+### Datos reales y verificación
+
+- **ENG 2025, INEGI** (Reporte de resultados 42/26, 30 sep 2026): gasto corriente monetario promedio trimestral por hogar, por grandes rubros, con un total de 57,930 pesos.
+  - El INEGI publica los porcentajes de alimentos, bebidas y tabaco (34.9 %), transporte y comunicaciones (20.0 %) y educación y esparcimiento (8.5 %).
+  - Cuidados personales (8.1 %), vivienda y servicios (7.9 %) y los otros cuatro rubros (20.7 %) se calculan con las cifras en pesos del mismo cuadro.
+  - Las pruebas verifican los cálculos.
+- **ENVIPE 2026, intervalos de confianza:** calculados por Sin Sesgo en `procesamiento/envipe2026_precision.py`. El método es la linealización de Taylor de la razón ponderada, con estratos (`CVE_ENT` × `EST_DIS`), UPM (`UPM_DIS`) y factor `FAC_ELE`, y varianza con reemplazo de UPM dentro de cada estrato.
+  - IC al 95 % = p ± 1.96 × EE, truncado a 0–100; CV = EE / p.
+  - Las pruebas comprueban esa relación en las 429 celdas de la base validada y que la estimación queda dentro de su intervalo.
+  - **Limitación:** sin los microdatos (`TPer_Vic1.csv`, que no se publican) no se puede recalcular el EE desde cero en el repositorio.
+  - No son cifras oficiales del INEGI, y así se rotulan.
+- **Margen de error teórico:** 1.96 × √(p(1 − p) / n), con p = 0.5 y 95 % de confianza. Supone muestreo aleatorio simple, población grande y respuesta completa. Con conglomerados, estratificación o ponderación, el margen real cambia, por lo general hacia arriba (efecto de diseño). La nota de la gráfica lo dice.
 
 ## Archivos
 
@@ -65,7 +77,7 @@ La página se construye desde el lenguaje visual del periodismo de datos, con La
 | # | Afirmación en la página | Origen | Qué confirmar |
 |---|---|---|---|
 | 1 | 20+ años de investigación electoral y de opinión pública | Ya publicada en el inicio y en `/encuestas-electorales` | Que siga vigente y pueda presentarse como trayectoria institucional en una página de mercados |
-| 2 | 18k+ entrevistas presenciales, 21k+ telefónicas automatizadas y 5k+ personas en campo | Ya publicadas en `/encuestas-electorales` | Que las cifras estén actualizadas; se presentan explícitamente como experiencia electoral y de opinión pública, no de mercados |
+| 2 | 18k+ entrevistas presenciales y 21k+ telefónicas automatizadas | Ya publicadas en `/encuestas-electorales` | Que las cifras estén actualizadas; se presentan como experiencia electoral y de opinión pública, no de mercados |
 | 3 | Proyectos: encuesta de salida 2021 en Zacatecas (7,200 cuestionarios, 120 casillas) y tres encuestas municipales 2024 (600 entrevistas cada una) | Ya publicados en `/encuestas-electorales` | Que se puedan citar también en esta página |
 | 4 | Modalidad «En puntos de afluencia» (tiendas, plazas, puntos de servicio; cuotas y rotación de puntos) | Nueva | Que Sin Sesgo ofrezca y opere esta modalidad |
 | 5 | Modalidad «En línea a tus clientes» (envío a bases propias, seguimiento de la tasa de respuesta) | Nueva | Capacidad y plataforma para encuestas en línea |
@@ -77,8 +89,11 @@ La página se construye desde el lenguaje visual del periodismo de datos, con La
 | 11 | Atención a instituciones (gobiernos, universidades, organizaciones) y a agencias como proveedor de campo y análisis, con confidencialidad frente al cliente final | Nueva | Que sea una línea comercial deseada |
 | 12 | Respuesta sobre encuestar a bases de clientes («siempre que tu organización pueda contactarlos conforme a su aviso de privacidad») | Nueva | Revisión legal de la redacción en materia de protección de datos |
 | 13 | Ficha metodológica, base de datos anonimizada y tabulados en cada estudio | Adaptada de `/encuestas-electorales` | Que apliquen igual a estudios de mercado |
-| 14 | Uso de datos de la ENVIPE 2026 (INEGI) procesados por Sin Sesgo como ejemplo comercial, con intervalos de confianza propios rotulados como no oficiales | Investigación 002 publicada | Que se acepte usarla como demostración comercial |
+| 14 | Intervalos de confianza de la ENVIPE 2026 calculados por Sin Sesgo, usados como demostración de precisión y rotulados como no oficiales | Investigación 002 publicada | Que se acepte su uso comercial |
 | 15 | Ficha metodológica ilustrativa («Ponderación: edad y sexo») | Nueva, ficticia | Que represente la práctica habitual |
+| 16 | **5k+ personas en campo**: retirada de esta página | Publicada en `/encuestas-electorales` | Qué cuenta exactamente (personas distintas, encuestadores o jornadas) antes de volver a usarla |
+| 17 | «Nacimos en la investigación electoral y de opinión pública» y «Veinte años midiendo a México» | Adaptado del sitio | Que el origen y la antigüedad sean exactos |
+| 18 | «Nuestra encuesta de salida de 2021 reunió 7,200 cuestionarios» | Ya publicado | Ninguna, salvo confirmar que puede usarse como titular comercial |
 
 La página no menciona clientes, casos de éxito de mercados, certificaciones, cobertura operativa, precios ni plazos. Las pruebas lo verifican.
 
@@ -102,37 +117,27 @@ Entiende a tu consumidor. Decide con evidencia.
 
 [Botón: Cotiza][Botón: WhatsApp]
 
-¿Qué determina una compra?
-_[Gráfica: Gráfica ilustrativa: factores que determinan una compra. Precio 76 %, calidad 65 %, marca 49 %, servicio 31 % y ubicación 21 %.]_
+**El precio no es lo único que determina una compra.**
+_Factores considerados al elegir un producto_
 
-Ilustrativo · datos ficticios · % que menciona cada factor
+_[Gráfica: Gráfica ilustrativa con datos ficticios: factores considerados al elegir un producto. Precio 76 %, calidad 65 %, marca 49 %, servicio 31 % y ubicación 21 %.]_
 
-Un consumidor, distintos hábitos.
-_[Gráfica: Gráfica ilustrativa: canal de compra principal. Supermercado 40 %, tienda de conveniencia 25 %, en línea 20 % y tianguis 15 %.]_
+Ejemplo ilustrativo · Datos ficticiosSin Sesgo
 
-Ilustrativo · datos ficticios · canal de compra principal
+**De cada 100 pesos que gasta un hogar, 35 van a alimentos.**
+_Gasto corriente monetario trimestral de los hogares, por rubro, 2025_
 
-**Trayectoria** ·
+_[Gráfica: Datos reales, INEGI ENG 2025: distribución del gasto corriente monetario de los hogares. Alimentos, bebidas y tabaco 34.9 %%, transporte y comunicaciones 20.0 %%, educación y esparcimiento 8.5 %%.]_
 
-## Veinte años midiendo a México.
-
-Nacimos en la investigación electoral y de opinión pública. El mismo método sostiene nuestros estudios de mercado.
-
-- **20+:** años de investigación electoral y de opinión pública
-
-- **18k+:** entrevistas presenciales en vivienda
-
-- **21k+:** entrevistas telefónicas automatizadas
-
-- **5k+:** personas en campo
-
-Cifras acumuladas de Sin Sesgo en proyectos electorales y de opinión pública, no de mercados. Detalle en encuestas electorales.
+Datos reales · INEGI, ENG 2025. Alimentos, transporte y educación: porcentajes del INEGI; resto, cálculo de Sin Sesgo con las cifras en pesos.Sin Sesgo
 
 **Servicios** ·
 
 ## ¿Qué necesitas conocer?
 
 Seis líneas de investigación de mercado. Cada pieza muestra un resultado tipo.
+
+Desliza para ver los seis servicios →
 
 _[Gráfica: Ejemplo ilustrativo: intención de compra por región, de 62 % en el Centro a 38 % en el Sur-sureste.]_
 
@@ -189,7 +194,7 @@ _Desplegable «Qué resuelve»:_
 
 - **Mide:** Encuestadores capacitados, supervisión, cuotas y base validada.Ilustrativo · datos ficticios
 
-_[Gráfica: Ejemplo real, ENVIPE 2026: porcentaje de la población adulta que menciona seis preocupaciones en ocho entidades.]_
+_[Gráfica: Ejemplo ilustrativo: matriz de correlación entre atributos; la recomendación se asocia sobre todo con la calidad (0.71) y el servicio (0.64).]_
 
 ### Investigación cuantitativa y análisis estadístico
 
@@ -198,26 +203,38 @@ _Desplegable «Qué resuelve»:_
 
 - **Decide:** Qué factores priorizar y si una diferencia entre grupos es real.
 
-- **Mide:** Ponderación, regresión, conglomerados y pruebas de significancia.Datos reales · ENVIPE 2026, INEGI
+- **Mide:** Ponderación, regresión, conglomerados y pruebas de significancia.Ilustrativo · datos ficticios
 
 ¿Tu pregunta no está aquí? La diseñamos contigo.[Botón: Cotiza][Botón: WhatsApp]
 
-**Un resultado real** ·
+**Trayectoria y experiencia institucional** ·
 
-## ¿Qué preocupa a México?
+## Veinte años midiendo a México.
 
-Así entregamos un hallazgo: dato, contexto y fuente. Esta es una de nuestras investigaciones públicas.
-Ver la investigación completa ↗
+Nacimos en la investigación electoral y de opinión pública. El mismo método sostiene nuestros estudios de mercado.
 
-Principales preocupaciones de la población adulta, 2026
-_[Gráfica: Datos reales, ENVIPE 2026: principales preocupaciones de la población adulta en México. Inseguridad 60.7 %, salud 36.7 % y aumento de precios 33.8 %.]_
+- **20+:** años de investigación electoral y de opinión pública
 
-Uno de cada tres adultos menciona el aumento de precios entre sus preocupaciones (33.8%).
-Fuente: INEGI, ENVIPE 2026. Procesamiento de Sin Sesgo.
+- **18k+:** entrevistas presenciales en vivienda
 
-**Modalidades de investigación y levantamiento** ·
+- **21k+:** entrevistas telefónicas automatizadas
 
-## ¿A quién necesitas escuchar?
+- **2:** investigaciones públicas en México, en datos
+
+Cifras de proyectos electorales y de opinión pública, no de estudios de mercado. Detalle en encuestas electorales.
+
+**Nuestra encuesta de salida de 2021 reunió 7,200 cuestionarios.**
+_Entrevistas o cuestionarios por estudio publicado_
+
+_[Gráfica: Proyectos de Sin Sesgo: encuesta de salida de 2021 en Zacatecas con 7,200 cuestionarios y tres encuestas municipales de 2024 con 600 entrevistas cada una.]_
+
+Datos reales · Sin Sesgo. Salida: remuestreo bootstrap; municipales: muestreo polietápico estratificado.Sin Sesgo
+
+**Modalidades, metodología y control de calidad** ·
+
+## Cómo levantamos y medimos.
+
+¿A quién necesitas escuchar?
 
 - 
 Población general
@@ -247,9 +264,7 @@ Tus propios clientes
 
 Envío a las bases de tu organización
 
-**Metodología y control de calidad** ·
-
-## Calidad que se puede revisar.
+Seis controles en cada estudio
 
 - 
 ### Diseño muestral
@@ -281,15 +296,19 @@ Consistencia, rangos y duplicados
 
 Márgenes de error e intervalos
 
-Más muestra, menos error
+**Duplicar la muestra no reduce el error a la mitad.**
+_Margen de error teórico al 95 % de confianza, en puntos, según número de entrevistas_
+
 _[Gráfica: Margen de error teórico al 95 % de confianza según el tamaño de muestra: ±4.9 puntos con 400 entrevistas, ±3.1 con 1,000 y ±2.2 con 2,000.]_
 
-Margen de error teórico al 95 %, en puntos: 1.96 × √(0.25 / n). El efectivo depende del diseño.
+Cálculo teórico: 1.96 × √(p(1 − p) / n) con p = 0.5. Supone muestreo aleatorio simple, población grande y respuesta completa; con conglomerados o ponderación el margen real es mayor (efecto de diseño).Sin Sesgo
 
-Cada cifra, con su margen
+**Cada estimación tiene un margen.**
+_Preocupaciones nacionales con intervalo de confianza al 95 %, ENVIPE 2026_
+
 _[Gráfica: Datos reales, ENVIPE 2026: estimaciones nacionales con su intervalo de confianza al 95 %; por ejemplo, inseguridad 60.7 % (de 60.2 a 61.2).]_
 
-ENVIPE 2026, nacional. Intervalos al 95 % calculados por Sin Sesgo; no son cifras oficiales del INEGI.
+Datos reales · INEGI, ENVIPE 2026. Intervalos calculados por Sin Sesgo con el diseño muestral (estratos, UPM y factores de expansión; linealización de Taylor); no son cifras oficiales del INEGI.Sin Sesgo
 
 **Entregables** ·
 
@@ -357,21 +376,6 @@ Satisfacción de usuariosDiagnósticos
 
 Campo, procesamiento o análisis para otras empresas de estudios de mercado, con confidencialidad.
 Solo campoEstudio completo
-
-**Experiencia institucional** ·
-
-## Experiencia que se puede comprobar.
-
-Proyectos electorales y de opinión pública de Sin Sesgo: evidencia de diseño, campo y análisis. No son estudios de mercado.
-
-- **5k+:** personas en campo
-
-- **2:** investigaciones públicas en México, en datos
-
-Entrevistas o cuestionarios por estudio
-_[Gráfica: Proyectos de Sin Sesgo: encuesta de salida de 2021 en Zacatecas con 7,200 cuestionarios y tres encuestas municipales de 2024 con 600 entrevistas cada una.]_
-
-Fuente: Sin Sesgo. Encuesta de salida con remuestreo bootstrap; municipales con muestreo polietápico estratificado.
 
 **Preguntas frecuentes** ·
 

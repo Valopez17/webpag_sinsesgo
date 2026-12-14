@@ -53,30 +53,87 @@ def corto(t_):
     return CORTO.get(t_, t_)
 
 
-# ================================================================ HÉROE (ilustrativas)
-def heroe_barras():
-    W, H, L = 400, 244, 96
-    filas = [('Precio', 76, MIN), ('Calidad', 65, PET), ('Marca', 49, '#8FB0BC'), ('Servicio', 31, AMB), ('Ubicación', 21, TER)]
+# ================================================================ MARCO DE GRÁFICA (titular narrativo, subtítulo, nota y firma)
+def marco(titulo, sub, svg_, nota_, real=False, cls='', svg_m=None):
+    """svg_m: versión compacta para móvil (≤ 600 px), con la misma información y etiquetas legibles."""
+    if svg_m:
+        svg_ = svg_.replace('<svg ', '<svg class="mk-d" ', 1) + svg_m.replace('<svg ', '<svg class="mk-m" ', 1)
+    return ('<figure class="mk-fr%s" data-r><figcaption><b>%s</b><span>%s</span></figcaption>%s'
+            '<p class="mk-firma"><span class="mk-nota%s">%s</span><span class="mk-sig" aria-label="Sin Sesgo">Sin Sesgo</span></p></figure>') % (
+        (' ' + cls) if cls else '', esc(titulo), esc(sub), svg_, ' is-real' if real else '', esc(nota_))
+
+
+def anotacion(x, y, w, lineas, x0, y0, lado='arriba'):
+    """Caja de anotación en tinta con texto claro y una curva punteada hacia el dato (x0, y0)."""
+    h = 16 + 17 * len(lineas)
+    o = ['<rect x="%d" y="%d" width="%d" height="%d" rx="4" fill="%s"/>' % (x, y, w, h, INK)]
+    for k, l in enumerate(lineas):
+        o.append(t(x + w / 2, y + 22 + 17 * k, l, 13, 600, '#F3F0E9', 'middle'))
+    cx = x + w / 2
+    sy = y if lado == 'arriba' else y + h
+    o.append('<path d="M%.1f %.1f C %.1f %.1f, %.1f %.1f, %.1f %.1f" fill="none" stroke="%s" stroke-width="1.6" stroke-dasharray="4 4"/>' % (
+        cx, sy - 4 if lado == 'arriba' else sy + 4, cx + 10, (sy + y0) / 2, x0 + 14, y0 + (10 if lado == 'arriba' else -10), x0 + 4, y0 + (6 if lado == 'arriba' else -6), INK))
+    return ''.join(o)
+
+
+# ================================================================ HÉROE
+def heroe_barras(m=False):
+    """Ilustrativo: factores considerados al elegir un producto."""
+    W, H, L = (380, 164, 80) if m else (560, 164, 92)
+    filas = [('Precio', 76, MIN), ('Calidad', 65, PET), ('Marca', 49, JADE), ('Servicio', 31, AMB), ('Ubicación', 21, TER)]
+    esc_ = (W - L - (50 if m else 70)) / 80
     o = []
     for i, (n, v, c) in enumerate(filas):
-        y = 6 + i * 48
-        o.append(t(0, y + 22, n, 15, 600, INK))
-        o.append('<rect x="%d" y="%d" width="%.1f" height="32" fill="%s" stroke="%s" stroke-width="1" class="mk-grow" style="--j:%d"/>' % (L, y, (W - L - 52) * v / 80, c, INK, i))
-        o.append(t(L + (W - L - 52) * v / 80 + 8, y + 22, '%d%%' % v, 15, 600, INK))
-    return svg(W, H, ''.join(o), 'Gráfica ilustrativa: factores que determinan una compra. Precio 76 %, calidad 65 %, marca 49 %, servicio 31 % y ubicación 21 %.')
+        y = 2 + i * 32
+        o.append(t(L - 12, y + 18, n, 15, 600, INK, 'end'))
+        o.append('<rect x="%d" y="%d" width="%.1f" height="24" rx="2" fill="%s" stroke="%s" stroke-width="1" class="mk-grow" style="--j:%d"/>' % (L, y, esc_ * v, c, INK, i))
+        o.append(t(L + esc_ * v + 8, y + 18, '%d%%' % v, 15, 800, INK))
+    xv = L + esc_ * 65 + 26
+    o.append(anotacion(222, 100, 156, ['La calidad también', 'influye en la decisión'], xv, 52) if m else anotacion(352, 96, 196, ['La calidad también', 'influye en la decisión'], xv, 52))
+    return svg(W, H, ''.join(o), 'Gráfica ilustrativa con datos ficticios: factores considerados al elegir un producto. Precio 76 %, calidad 65 %, marca 49 %, servicio 31 % y ubicación 21 %.')
 
 
-def heroe_burbujas():
-    W, H = 400, 244
-    burb = [('Supermercado', 40, MIN, 128, 112, '#fff'), ('Conveniencia', 25, PET, 300, 78, '#fff'), ('En línea', 20, AMB, 282, 190, INK), ('Tianguis', 15, TER, 58, 210, '#fff')]
-    k = 66 / math.sqrt(40)
+# ENG 2025 (INEGI, Reporte de resultados 42/26, 30 sep 2026): gasto corriente monetario promedio trimestral por hogar, en pesos.
+# Alimentos (34.9 %), transporte (20.0 %) y educación (8.5 %) son porcentajes publicados por el INEGI; el resto se calcula
+# con las cifras en pesos del mismo cuadro (total 57,930).
+ENG2025 = [('Alimentos, bebidas y tabaco', 20238), ('Transporte y comunicaciones', 11588), ('Educación y esparcimiento', 4902),
+           ('Cuidados personales', 4664), ('Vivienda y servicios', 4573), ('Enseres domésticos y limpieza', 3971),
+           ('Vestido y calzado', 2774), ('Salud', 2702), ('Transferencias y otros gastos', 2517)]
+ENG2025_TOTAL = 57930
+
+
+def gasto_hogares(m=False):
+    pct = [(n, v / ENG2025_TOTAL * 100) for n, v in ENG2025]
+    grupos = pct[:5] + [('Otros cuatro rubros', sum(v for _, v in pct[5:]))]
+    colores = [MIN, PET, AMB, LAV, JADE, '#C9C2B4']
+    # cuadros: mayor residuo para que sumen 100
+    base = [int(v) for _, v in grupos]
+    for k in sorted(range(len(grupos)), key=lambda k: grupos[k][1] - base[k], reverse=True)[:100 - sum(base)]:
+        base[k] += 1
+    assert sum(base) == 100
+    cel, gap = (11, 2) if m else (14, 2.4)
+    cols = []
+    for k, n in enumerate(base):
+        cols += [k] * n
     o = []
-    for n, v, c, x, y, tc in burb:
-        r = k * math.sqrt(v)
-        o.append('<circle cx="%d" cy="%d" r="%.1f" fill="%s" stroke="%s" stroke-width="1" class="mk-pop"/>' % (x, y, r, c, INK))
-        o.append(t(x, y + 2, '%d%%' % v, 32 if v >= 30 else 23 if v >= 20 else 18, 400, tc, 'middle', ' class="mk-num"'))
-        o.append(t(x, y + (22 if v >= 30 else 17 if v >= 20 else 15), n, 11 if v >= 20 else 9.5, 700, tc, 'middle'))
-    return svg(W, H, ''.join(o), 'Gráfica ilustrativa: canal de compra principal. Supermercado 40 %, tienda de conveniencia 25 %, en línea 20 % y tianguis 15 %.')
+    for i, k in enumerate(cols):
+        x, y = (i // 10) * (cel + gap), (i % 10) * (cel + gap)
+        o.append('<rect x="%.1f" y="%.1f" width="%d" height="%d" rx="1.5" fill="%s" class="mk-pop" style="--k:%d"/>' % (x, y, cel, cel, colores[k], i))
+    lx = int(10 * (cel + gap)) + 22
+    if m:
+        lx = int(10 * (cel + gap)) + 14
+    for k, (n, v) in enumerate(grupos):
+        if m:  # valor antes del nombre para que quepa en 380
+            y = 2 + k * 22
+            o.append('<rect x="%d" y="%d" width="10" height="10" rx="1.5" fill="%s"/>' % (lx, y + 1, colores[k]))
+            o.append(t(lx + 62, y + 11, '%.1f%%' % v, 13, 800 if k == 0 else 600, INK, 'end'))
+            o.append(t(lx + 70, y + 11, n, 11.5, 600 if k else 800, INK))
+            continue
+        y = 2 + k * 27
+        o.append('<rect x="%d" y="%d" width="12" height="12" rx="1.5" fill="%s"/>' % (lx, y, colores[k]))
+        o.append(t(lx + 20, y + 11, n, 12.5, 600 if k else 800, INK))
+        o.append(t(560, y + 12, ('%.1f%%' % v), 15, 800 if k == 0 else 600, INK, 'end'))
+    return svg(380 if m else 560, 134 if m else 164, ''.join(o), 'Datos reales, INEGI ENG 2025: distribución del gasto corriente monetario de los hogares. Alimentos, bebidas y tabaco 34.9 %%, transporte y comunicaciones 20.0 %%, educación y esparcimiento 8.5 %%.')
 
 
 # ================================================================ GALERÍA DE SERVICIOS
@@ -167,62 +224,38 @@ def g_campo():
 
 
 # mismos tramos y colores que la matriz interactiva publicada (publicaciones.css, .mx-b0 … .mx-b5)
-ESC_MX = ['#E4EDF1', '#C4D7E4', '#93ADC5', '#5578AA', MIN, INK]
-TRAMOS = [10, 20, 30, 45, 60]
-
-
-def tramo(v):
-    return sum(v >= lim for lim in TRAMOS)
-
-
 def g_analisis():
-    """Ejemplo real: matriz de la ENVIPE 2026 (6 preocupaciones × 8 entidades)."""
-    data, _, temas = envipe()
-    ents = [('Baja California', 'BC'), ('Chihuahua', 'CHIH'), ('Ciudad de México', 'CDMX'), ('Guanajuato', 'GTO'),
-            ('Jalisco', 'JAL'), ('Nuevo León', 'NL'), ('Oaxaca', 'OAX'), ('Yucatán', 'YUC')]
-    o = [t(0, 14, 'Preocupaciones por entidad, % de adultos', 11.5, 800, MUTE)]
-    L, cw, ch = 116, 30, 27
-    for j, (_, a) in enumerate(ents):
-        o.append(t(L + j * cw + cw / 2, 38, a, 9, 700, MUTE, 'middle'))
-    for i, tm in enumerate(temas[:6]):
-        y = 46 + i * ch
-        o.append(t(0, y + 18, corto(tm), 10.5, 600, INK))
-        for j, (e, _) in enumerate(ents):
-            v = data[e][tm]
-            b = tramo(v)
-            o.append('<rect x="%d" y="%d" width="%d" height="%d" fill="%s" stroke="#F3F0E9" stroke-width="2"/>' % (L + j * cw, y, cw, ch, ESC_MX[b]))
-            o.append(t(L + j * cw + cw / 2, y + 18, '%.0f' % v, 9.5, 700, '#fff' if b >= 3 else INK, 'middle'))
-    return svg(GW, GH, ''.join(o), 'Ejemplo real, ENVIPE 2026: porcentaje de la población adulta que menciona seis preocupaciones en ocho entidades.')
+    """Ilustrativo: matriz de correlación entre atributos de una marca (escala divergente petróleo ↔ terracota)."""
+    at = ['Precio', 'Calidad', 'Servicio', 'Marca', 'Ubicación', 'Recomienda']
+    R = [[1, -.32, .08, -.21, .12, -.18], [-.32, 1, .46, .58, .05, .71], [.08, .46, 1, .39, .22, .64],
+         [-.21, .58, .39, 1, .02, .52], [.12, .05, .22, .02, 1, .15], [-.18, .71, .64, .52, .15, 1]]
+    def col(r):
+        if r >= .99:
+            return '#E2DCD0'
+        a = min(1, abs(r) / .75)
+        c1 = (0x37, 0x7D, 0x86) if r > 0 else (0xBF, 0x75, 0x63)
+        bg = (0xF3, 0xF0, 0xE9)
+        return '#%02X%02X%02X' % tuple(round(bg[k] + (c1[k] - bg[k]) * a) for k in range(3))
+    o = [t(0, 14, 'Qué atributos se mueven juntos (correlación)', 11.5, 800, MUTE)]
+    L, cw, ch = 86, 44, 26
+    for j, a in enumerate(at):
+        o.append(t(L + j * cw + cw / 2, 36, a[:4] + '.', 9.5, 700, MUTE, 'middle'))
+    for i, a in enumerate(at):
+        y = 44 + i * ch
+        o.append(t(0, y + 17, a, 10.5, 700 if a == 'Recomienda' else 600, INK))
+        for j in range(len(at)):
+            r = R[i][j]
+            o.append('<rect x="%d" y="%d" width="%d" height="%d" fill="%s" stroke="#F3F0E9" stroke-width="2"/>' % (L + j * cw, y, cw, ch, col(r)))
+            if i != j:
+                o.append(t(L + j * cw + cw / 2, y + 17, ('%.2f' % r).replace('0.', '.'), 9.5, 700, '#fff' if abs(r) >= .45 else INK, 'middle'))
+    return svg(GW, GH, ''.join(o), 'Ejemplo ilustrativo: matriz de correlación entre atributos; la recomendación se asocia sobre todo con la calidad (0.71) y el servicio (0.64).')
 
 
-# ================================================================ EJEMPLOS REALES
-def real_nacional():
-    data, _, temas = envipe()
-    W, L = 500, 200
-    vals = [(tm, data['Nacional'][tm]) for tm in temas]
-    H = 8 + len(vals) * 25
-    ancho = lambda v: (W - L - 56) * v / 62
-    o = []
-    for i, (tm, v) in enumerate(vals):
-        y = 4 + i * 25
-        on = tm == 'Aumento de precios'
-        o.append(t(L - 10, y + 14, corto(tm), 12.5, 800 if on else 600, INK if on else '#3B4550', 'end'))
-        o.append('<rect x="%d" y="%d" width="%.1f" height="18" fill="%s" class="mk-grow" style="--j:%d"/>' % (L, y, ancho(v), AMB if on else '#C9D3E0', min(i, 8)))
-        o.append(t(L + ancho(v) + 6, y + 14, '%.1f%%' % v, 12, 800 if on else 600, INK))
-    v = data['Nacional']['Aumento de precios']
-    return svg(W, H, ''.join(o), 'Datos reales, ENVIPE 2026: principales preocupaciones de la población adulta en México. Inseguridad %.1f %%, salud %.1f %% y aumento de precios %.1f %%.' % (
-        data['Nacional']['Inseguridad'], data['Nacional']['Salud'], v))
-
-
-def real_hallazgo():
-    v = envipe()[0]['Nacional']['Aumento de precios']
-    return 'Uno de cada tres adultos menciona el aumento de precios entre sus preocupaciones (%.1f%%).' % v
-
-
-def real_intervalos():
+# ================================================================ METODOLOGÍA (datos reales)
+def real_intervalos(m=False):
     """Intervalos de confianza al 95 % calculados por Sin Sesgo (no oficiales) para seis preocupaciones nacionales."""
     data, prec, temas = envipe()
-    W, H, L, R = 440, 214, 132, 70
+    W, H, L, R = (360, 214, 118, 52) if m else (440, 214, 132, 160)
     X = lambda v: L + v / 70 * (W - L - R)
     o = []
     for v in (0, 20, 40, 60):
@@ -237,6 +270,8 @@ def real_intervalos():
         o.append('<circle cx="%.2f" cy="%d" r="5" fill="%s"/>' % (X(v), y, PET))
         o.append(t(X(b) + 10, y + 4, '%.1f–%.1f' % (a, b), 10.5, 700, MUTE))
     a, b = prec['Nacional']['Inseguridad']['ic']
+    if not m:
+        o.append(anotacion(290, 112, 148, ['Inseguridad: %.1f%%,' % data['Nacional']['Inseguridad'], '± %.1f puntos al 95%%' % ((b - a) / 2)], X(data['Nacional']['Inseguridad']) - 4, 22))
     return svg(W, H, ''.join(o), 'Datos reales, ENVIPE 2026: estimaciones nacionales con su intervalo de confianza al 95 %%; por ejemplo, inseguridad %.1f %% (de %.1f a %.1f).' % (
         data['Nacional']['Inseguridad'], a, b))
 
@@ -245,8 +280,8 @@ def moe(n):
     return 1.96 * math.sqrt(.25 / n) * 100
 
 
-def real_margen():
-    W, H, L, R, T, B = 440, 214, 34, 14, 12, 30
+def real_margen(m=False):
+    W, H, L, R, T, B = (360 if m else 440), 214, 34, 14, 12, 30
     X = lambda n: L + (n - 100) / 2900 * (W - L - R)
     Y = lambda v: T + (1 - v / 10) * (H - T - B)
     o = []
@@ -259,6 +294,7 @@ def real_margen():
     for n in (400, 1000, 2000):
         o.append('<circle cx="%.1f" cy="%.1f" r="5" fill="%s" stroke="#F3F0E9" stroke-width="2"/>' % (X(n), Y(moe(n)), MIN))
         o.append(t(X(n) + 8, Y(moe(n)) - 8, '{:,}: ±{:.1f}'.format(n, moe(n)), 11.5, 800, INK))
+    o.append(anotacion(W - 210, 26, 200 if m else 224, ['El doble de entrevistas no', 'reduce el error a la mitad'], X(2000) + 6, Y(moe(2000)) - 14, 'abajo'))
     return svg(W, H, ''.join(o), 'Margen de error teórico al 95 %% de confianza según el tamaño de muestra: ±%.1f puntos con 400 entrevistas, ±%.1f con 1,000 y ±%.1f con 2,000.' % (
         moe(400), moe(1000), moe(2000)))
 
@@ -270,11 +306,19 @@ PROYECTOS = [('Encuesta de salida · Gubernatura de Zacatecas', '2021', 7200, 'c
              ('Encuesta municipal · Zacatecas (capital)', '2024', 600, 'entrevistas telefónicas')]
 
 
-def experiencia():
-    W = 560
-    H = len(PROYECTOS) * 52
+def experiencia(m=False):
+    W = 360 if m else 560
+    H = len(PROYECTOS) * (66 if m else 52)
     o = []
     for i, (n, a, v, d) in enumerate(PROYECTOS):
+        if m:  # nombre arriba y barra debajo
+            y = i * 66
+            o.append(t(0, y + 14, n, 12, 800, INK))
+            o.append(t(0, y + 29, '%s · %s' % (a, d), 10.5, 600, MUTE))
+            w = max(6, v / 7200 * 260)
+            o.append('<rect x="0" y="%d" width="%.1f" height="18" fill="%s" class="mk-grow" style="--j:%d"/>' % (y + 36, w, MIN if i == 0 else PET, i))
+            o.append(t(w + 8, y + 52, '{:,}'.format(v), 18, 400, INK, 'start', ' class="mk-num"'))
+            continue
         y = i * 52
         o.append(t(0, y + 16, n, 12.5, 800, INK))
         o.append(t(0, y + 33, '%s · %s' % (a, d), 10.5, 600, MUTE))
@@ -297,7 +341,7 @@ SERVICIOS = [
      'Cómo diferenciarte y qué atributos comunicar.', 'Conocimiento espontáneo y asistido, embudo de marca y mapa perceptual.'),
     ('levantamiento-de-encuestas', 'Levantamiento de encuestas', 'Trabajo de campo con control de cuotas.', g_campo, False,
      'Alimentar con datos de campo un estudio que tu equipo ya diseñó.', 'Encuestadores capacitados, supervisión, cuotas y base validada.'),
-    ('analisis-estadistico', 'Investigación cuantitativa y análisis estadístico', 'Datos, modelos e interpretación.', g_analisis, True,
+    ('analisis-estadistico', 'Investigación cuantitativa y análisis estadístico', 'Datos, modelos e interpretación.', g_analisis, False,
      'Qué factores priorizar y si una diferencia entre grupos es real.', 'Ponderación, regresión, conglomerados y pruebas de significancia.'),
 ]
 

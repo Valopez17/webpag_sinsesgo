@@ -209,7 +209,7 @@ MODOSH = ''.join(('   <li><p class="mk-if">%s</p><div class="mk-node"><svg viewB
                   '<h3>%s</h3><p>%s</p></div></li>\n') % (E(c), MK.ICONOS[ic], E(m), E(d)) for c, m, d, ic in MK.MODOS)
 CALH = ''.join('   <li><h3>%s</h3><p>%s</p></li>\n' % (E(n), E(d)) for n, d in MK.CALIDAD)
 SOLH = ''.join('   <article class="mk-solc"><h3>%s</h3><p>%s</p><p class="mk-chips">%s</p></article>\n' % (E(n), E(d), ''.join('<span>%s</span>' % E(x) for x in xs)) for n, d, xs in MK.SOLUCIONES)
-FAQH = ''.join('   <details class="mk-faq"%s><summary><h3>%s</h3></summary><p>%s</p></details>\n' % (' open' if i == 0 else '', E(q), E(a)) for i, (q, a) in enumerate(MK.FAQ))
+FAQH = ''.join('   <details class="mk-faq"><summary><h3>%s</h3></summary><p>%s</p></details>\n' % (E(q), E(a)) for q, a in MK.FAQ)
 DOC_GRAF = ''.join('<div class="mk-db"><span>%s</span><b style="--v:%d"></b><span>%d%%</span></div>' % (E(l), v, v) for l, v in
                    [('Supermercado', 41), ('Conveniencia', 24), ('En línea', 19), ('Tianguis', 11)])
 DOC_BASE = '<table class="mk-base"><thead><tr><th>id</th><th>edad</th><th>p1</th><th>p2</th><th>pond</th></tr></thead><tbody>' + ''.join(
@@ -236,10 +236,12 @@ JSONLD = '<script type="application/ld+json">\n' + json.dumps(LD, ensure_ascii=F
 
 im = open(os.path.join(TPL, 'investigacion-de-mercados.html'), encoding='utf-8').read()
 for k, v in {'{{JSONLD}}': JSONLD, '{{HEADER}}': im_parte(header).replace('<header>', '<header class="solid">', 1), '{{FOOTER}}': im_parte(footer),
-             '{{MBAR}}': im_parte(mbar), '{{DIALOGS}}': dialogs, '{{H_BARRAS}}': MK.heroe_barras(), '{{H_BURBUJAS}}': MK.heroe_burbujas(),
-             '{{SERVICIOS}}': SERV, '{{REAL_NACIONAL}}': MK.real_nacional(), '{{REAL_HALLAZGO}}': E(MK.real_hallazgo()), '{{MODOS}}': MODOSH, '{{CALIDAD}}': CALH,
-             '{{MARGEN}}': MK.real_margen(), '{{INTERVALOS}}': MK.real_intervalos(), '{{DOC_GRAF}}': DOC_GRAF, '{{DOC_BASE}}': DOC_BASE,
-             '{{ALCANCE}}': ''.join('<span>%s</span>' % E(x) for x in MK.ALCANCE), '{{SOLUCIONES}}': SOLH, '{{EXPERIENCIA}}': MK.experiencia(),
+             '{{MBAR}}': im_parte(mbar), '{{DIALOGS}}': dialogs, '{{H_BARRAS}}': MK.marco('El precio no es lo único que determina una compra.', 'Factores considerados al elegir un producto', MK.heroe_barras(), 'Ejemplo ilustrativo · Datos ficticios', svg_m=MK.heroe_barras(True)),
+             '{{H_GASTO}}': MK.marco('De cada 100 pesos que gasta un hogar, 35 van a alimentos.', 'Gasto corriente monetario trimestral de los hogares, por rubro, 2025', MK.gasto_hogares(), 'Datos reales · INEGI, ENG 2025. Alimentos, transporte y educación: porcentajes del INEGI; resto, cálculo de Sin Sesgo con las cifras en pesos.', True, svg_m=MK.gasto_hogares(True)),
+             '{{SERVICIOS}}': SERV,  '{{MODOS}}': MODOSH, '{{CALIDAD}}': CALH,
+             '{{MARGEN}}': MK.marco('Duplicar la muestra no reduce el error a la mitad.', 'Margen de error teórico al 95 % de confianza, en puntos, según número de entrevistas', MK.real_margen(), 'Cálculo teórico: 1.96 × √(p(1 − p) / n) con p = 0.5. Supone muestreo aleatorio simple, población grande y respuesta completa; con conglomerados o ponderación el margen real es mayor (efecto de diseño).', True, svg_m=MK.real_margen(True)),
+             '{{INTERVALOS}}': MK.marco('Cada estimación tiene un margen.', 'Preocupaciones nacionales con intervalo de confianza al 95 %, ENVIPE 2026', MK.real_intervalos(), 'Datos reales · INEGI, ENVIPE 2026. Intervalos calculados por Sin Sesgo con el diseño muestral (estratos, UPM y factores de expansión; linealización de Taylor); no son cifras oficiales del INEGI.', True, svg_m=MK.real_intervalos(True)), '{{DOC_GRAF}}': DOC_GRAF, '{{DOC_BASE}}': DOC_BASE,
+             '{{ALCANCE}}': ''.join('<span>%s</span>' % E(x) for x in MK.ALCANCE), '{{SOLUCIONES}}': SOLH, '{{EXPERIENCIA}}': MK.marco('Nuestra encuesta de salida de 2021 reunió 7,200 cuestionarios.', 'Entrevistas o cuestionarios por estudio publicado', MK.experiencia(), 'Datos reales · Sin Sesgo. Salida: remuestreo bootstrap; municipales: muestreo polietápico estratificado.', True, 'mk-xpc', svg_m=MK.experiencia(True)),
              '{{N_PUBS}}': str(len([p for p in REG['publicaciones'] if p.get('estado') == 'publicada'])),
              '{{FAQ}}': FAQH, '{{PUBS}}': PUBSH, '{{N_PUBG}}': str(max(2, len(PUBL))),
              '{{COT_HERO}}': im_cot('hero'), '{{WA_HERO}}': im_wa('HERO'), '{{COT_MID}}': im_cot('medio', 'Cotiza'), '{{WA_MID}}': im_wa('MEDIO'),

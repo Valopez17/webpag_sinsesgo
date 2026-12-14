@@ -62,7 +62,7 @@ test('Datos estructurados: Service con catálogo de las seis líneas y Breadcrum
 });
 
 test('Estructura: secciones pedidas, galería de seis servicios con desplegables y gráficas accesibles y rotuladas', () => {
-  for (const id of ['h-t', 'tr-t', 's-t', 're-t', 'mo-t', 'q-t', 'd-t', 'so-t', 'x-t', 'f-t', 'p-t', 'ct-t']) assert.ok(p.includes(`id="${id}"`), id);
+  for (const id of ['h-t', 's-t', 'x-t', 'q-t', 'd-t', 'so-t', 'f-t', 'p-t', 'ct-t']) assert.ok(p.includes(`id="${id}"`), id);
   const svcs = [...p.matchAll(/<article class="mk-g" id="([^"]+)"[\s\S]*?<\/article>/g)];
   assert.equal(svcs.length, 6);
   for (const s of svcs) {
@@ -70,30 +70,63 @@ test('Estructura: secciones pedidas, galería de seis servicios con desplegables
     assert.match(s[0], /<details><summary>Qué resuelve<\/summary><dl><div><dt>Decide<\/dt><dd>[^<]+<\/dd><\/div><div><dt>Mide<\/dt><dd>[^<]+<\/dd><\/div><\/dl><\/details>/, s[1]);
     assert.match(s[0], /<span class="mk-tag( is-real)?">(Ilustrativo · datos ficticios|Datos reales · ENVIPE 2026, INEGI)<\/span>/, s[1]);
   }
-  assert.equal(svcs.filter((s) => s[0].includes('mk-tag is-real')).length, 1, 'una pieza de la galería con datos reales');
   // cada gráfica del contenido tiene descripción accesible y nota de fuente o de carácter ilustrativo
   const main = p.slice(p.indexOf('<main'), p.indexOf('</main>'));
   for (const m of main.matchAll(/<svg viewBox[^>]*>/g)) if (!/aria-hidden="true"/.test(m[0])) assert.match(m[0], /role="img" aria-label="[^"]+"/);
-  for (const f of main.matchAll(/<figure class="mk-fr[^"]*"[\s\S]*?<\/figure>/g)) assert.match(f[0], /<p class="mk-nota( is-real)?">(Ilustrativo · datos ficticios|Fuente:|Margen de error teórico|ENVIPE 2026)/);
+  // visualizaciones principales: titular narrativo, subtítulo, nota de fuente o de datos ficticios y firma institucional
+  const marcos = [...main.matchAll(/<figure class="mk-fr[^"]*" data-r>[\s\S]*?<\/figure>/g)].map((m) => m[0]);
+  assert.equal(marcos.length, 5);
+  for (const f of marcos) {
+    assert.match(f, /<figcaption><b>[^<]+\.<\/b><span>[^<]+<\/span><\/figcaption>/);
+    assert.match(f, /<p class="mk-firma"><span class="mk-nota( is-real)?">(Ejemplo ilustrativo · Datos ficticios|Datos reales · |Cálculo teórico)/);
+    assert.match(f, /<span class="mk-sig" aria-label="Sin Sesgo">Sin Sesgo<\/span><\/p><\/figure>$/);
+    assert.match(f, /<svg class="mk-d" [^>]*role="img"[\s\S]*<svg class="mk-m" [^>]*role="img"/, 'versión de escritorio y versión móvil');
+  }
+  assert.ok(!/open/.test((p.match(/<details class="mk-faq"[^>]*>/g) || []).join('')), 'preguntas frecuentes cerradas al inicio');
+  assert.ok(!/5k\+|5,000 personas|personas en campo/.test(main), 'sin la cifra de personas en campo hasta validarla');
+  assert.equal((main.match(/que-preocupa-a-mexico/g) || []).length, 2, 'la investigación 002 solo en «México, en datos» (enlace e imagen)');
   assert.match(p, /Ejemplos ilustrativos con datos ficticios/);
   assert.equal((p.match(/<details class="mk-faq"/g) || []).length, 8, 'ocho preguntas frecuentes');
   assert.ok(!/entrevista-vivienda|<picture|<img [^>]*opt\//.test(main), 'sin fotografías');
   assert.ok(!/<ul|<ol class="(?!mk-tree|mk-proc)/.test(main.replace(/<ol class="mk-(tree|proc)"/g, '')), 'sin listas de texto repetitivas');
 });
 
-test('Datos reales: ENVIPE 2026 sin modificar y margen de error calculado', () => {
+test('Datos reales: ENG 2025 (gasto de los hogares) y ENVIPE 2026 sin modificar; intervalos coherentes con su error estándar', () => {
+  // ENG 2025, INEGI (RR 42/26): pesos por rubro; alimentos 34.9 %, transporte 20.0 % y educación 8.5 % publicados por el INEGI
+  const eng = [['Alimentos, bebidas y tabaco', 20238, '34.9'], ['Transporte y comunicaciones', 11588, '20.0'], ['Educación y esparcimiento', 4902, '8.5'],
+    ['Cuidados personales', 4664, '8.1'], ['Vivienda y servicios', 4573, '7.9']];
+  for (const [n, v, pct] of eng) {
+    assert.equal((v / 57930 * 100).toFixed(1), pct, n);
+    assert.ok(p.includes(`>${pct}%</text>`), n);
+  }
+  assert.ok(p.includes('>20.7%</text>'), 'otros cuatro rubros: (3971 + 2774 + 2702 + 2517) / 57930');
+  assert.equal(((3971 + 2774 + 2702 + 2517) / 57930 * 100).toFixed(1), '20.7');
+  assert.match(p, /INEGI, ENG 2025/);
+  // ENVIPE 2026: cifras de la investigación publicada, sin cambios
   const X = JSON.parse(read('tools/publicaciones/que-preocupa-a-mexico/explorador.json'));
-  const nac = X.data.Nacional;
-  for (const t of X.topics) assert.ok(p.includes(`>${nac[t].toFixed(1)}%</text>`), t);
+  const base = read('tools/publicaciones/que-preocupa-a-mexico/envipe2026_base_validada.csv').replace(/^﻿/, '').trim().split('\n');
+  const h = base[0].split(',');
+  const col = (r, k) => r.split(',')[h.indexOf(k)];
+  let n = 0;
+  for (const r of base.slice(1)) {
+    if (col(r, 'visible') !== 'True') continue;
+    const p0 = +col(r, 'porcentaje'), se = +col(r, 'error_estandar_pp'), lo = +col(r, 'ic95_inferior'), hi = +col(r, 'ic95_superior'), cv = +col(r, 'cv_pct');
+    // IC al 95 % = p ± 1.96 × EE (truncado a 0–100), CV = EE / p, y la estimación queda dentro del intervalo
+    assert.ok(Math.abs(lo - Math.max(0, p0 - 1.96 * se)) < 1e-6 && Math.abs(hi - Math.min(100, p0 + 1.96 * se)) < 1e-6, 'IC ' + r.slice(0, 40));
+    assert.ok(Math.abs(cv - se / p0 * 100) < 1e-6 && lo <= p0 && p0 <= hi);
+    n++;
+  }
+  assert.equal(n, 429);
   for (const t of X.topics.slice(0, 6)) {
     const [a, b] = X.precision.Nacional[t].ic;
     assert.ok(p.includes(`>${a.toFixed(1)}–${b.toFixed(1)}</text>`), 'IC ' + t);
   }
   assert.match(p, /no son cifras oficiales del INEGI/);
-  assert.match(p, /Fuente: INEGI, ENVIPE 2026/);
-  for (const [n, v] of [[400, 4.9], [1000, 3.1], [2000, 2.2]]) assert.ok(p.includes(`>${n.toLocaleString('en-US')}: ±${v}</text>`), 'margen ' + n);
-  assert.ok(Math.abs(1.96 * Math.sqrt(0.25 / 1000) * 100 - 3.1) < 0.05);
-  assert.match(p, /href="\/publicaciones\/que-preocupa-a-mexico" data-ev="servicio" data-loc="im-ejemplo"/);
+  assert.match(p, /linealización de Taylor/);
+  // margen de error teórico y sus supuestos
+  for (const [m, v] of [[400, 4.9], [1000, 3.1], [2000, 2.2]]) assert.ok(p.includes(`>${m.toLocaleString('en-US')}: ±${v}</text>`), 'margen ' + m);
+  assert.match(p, /p = 0\.5\. Supone muestreo aleatorio simple, población grande y respuesta completa/);
+  assert.match(p, /efecto de diseño/);
 });
 
 test('Dirección visual: marfil, Source Serif 4, paleta complementaria solo en gráficas y solo en esta página', () => {
@@ -115,9 +148,9 @@ test('Sin afirmaciones inventadas: ni precios, ni plazos, ni clientes, ni certif
   assert.ok(!/certificad|ISO\s?\d|AMAI|ESOMAR|clientes como|confían en nosotros|casos? de éxito/i.test(texto), 'sin certificaciones ni clientes');
   // cifras institucionales: solo las ya publicadas en /encuestas-electorales
   const ee = read('encuestas-electorales.html');
-  for (const c of ['18', '21', '5']) assert.match(ee, new RegExp(`data-count="${c}"`));
+  for (const c of ['18', '21']) assert.match(ee, new RegExp(`data-count="${c}"`));
   for (const c of ['7,200', '600']) assert.ok(ee.includes(c), c);
-  assert.match(texto, /No son estudios de mercado/);
+  assert.match(texto, /no de estudios de mercado/);
 });
 
 test('Conversión: Cotiza con el servicio preseleccionado, WhatsApp con código IM y barra móvil', () => {
