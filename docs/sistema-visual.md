@@ -50,9 +50,9 @@ Reglas de color:
 
 Componentes del inicio que se reutilizan tal cual: cabecera, menú, botones (`btn`, `btn solid`, `btn primary`, `btn wa`), acordeón `.svc`, franja `.cta`, pie, barra móvil `.mbar`, modal de cotización y animaciones `data-r`, `data-split`, `data-stagger`.
 
-### Página de investigación de mercados (`assets/css/mercados.css`, prefijo `mk-`)
+### Página de investigación de mercados (`assets/css/mercados.css`, `body.mk`)
 
-Misma identidad comercial, con dirección de periodismo de datos: tarjetas de gráfica (`mk-chart`) con título, subtítulo, etiquetas directas, una serie destacada en mineral y nota de fuente con la marca. Las gráficas ilustrativas se rotulan «Ilustrativo · datos ficticios». Detalle en `docs/investigacion-de-mercados.md`.
+Excepción aprobada para explorar, solo en esta página: dirección de periodismo de datos (Latinometrics), con fondo marfil, titulares serif en mineral, lectura en Source Serif 4 y una paleta complementaria exclusiva para gráficas (petróleo, jade, ámbar, lavanda y terracota). El coral sigue reservado para la conversión y el verde para WhatsApp. Detalle en `docs/investigacion-de-mercados.md`.
 
 ## Reglas SEO y de conversión para nuevas páginas de servicio
 

@@ -37,7 +37,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__ss)document.documentElement.classList.remove("js")},3000)</script>
 <link rel="stylesheet" href="/assets/css/styles.css">
-<link rel="stylesheet" href="/assets/css/servicios.css">
 <link rel="stylesheet" href="/assets/css/mercados.css">
 </head>
 <body class="pg mk">
@@ -48,168 +47,133 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 {{HEADER}}
 
 <main id="inicio">
-<section class="sv-hero mk-hero" aria-labelledby="h-t">
+<section class="mk-hero" aria-labelledby="h-t">
  <div class="wrap">
   <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a><span aria-hidden="true">›</span><a href="/#servicios">Servicios</a><span aria-hidden="true">›</span><span aria-current="page">Investigación de mercados</span></nav>
-  <div class="grid">
-   <div class="sv-hl">
-    <span class="kicker" data-r>Servicio · Investigación de mercados</span>
-    <h1 id="h-t">Investigación de mercados <em>en México</em></h1>
-    <p class="lede" data-r>Estudios de mercado y encuestas a la medida para conocer a tus consumidores, medir la satisfacción de tus clientes y evaluar tu marca. Diseño muestral, levantamiento supervisado y análisis estadístico para decidir con datos.</p>
-    <div class="ctas" data-r>{{COT_HERO}}{{WA_HERO}}</div>
-   </div>
-   <div class="mk-hv" data-r>{{HERO_VIZ}}</div>
+  <p class="mk-kick">Investigación · Estrategia · Datos</p>
+  <h1 id="h-t">Investigación de mercados <span class="mk-nw">en México</span></h1>
+  <p class="mk-sub">Entiende a tu consumidor. Decide con evidencia.</p>
+  <div class="mk-ctas">{{COT_HERO}}{{WA_HERO}}</div>
+  <div class="mk-hgrid">
+   <figure class="mk-fr" data-r><figcaption>¿Qué determina una compra?</figcaption>{{H_BARRAS}}<p class="mk-nota">Ilustrativo · datos ficticios · % que menciona cada factor</p></figure>
+   <figure class="mk-fr" data-r><figcaption>Un consumidor, distintos hábitos.</figcaption>{{H_BURBUJAS}}<p class="mk-nota">Ilustrativo · datos ficticios · canal de compra principal</p></figure>
   </div>
  </div>
 </section>
 
 <section class="mk-tray" aria-labelledby="tr-t">
- <div class="wrap">
-  <div class="mk-tray-g">
-   <div>
-    <span class="kicker" data-r>Trayectoria</span>
-    <h2 data-split id="tr-t">Veinte años midiendo <em>a México.</em></h2>
-   </div>
-   <div class="mk-tray-x" data-r>
-    <p>Sin Sesgo nació en la investigación electoral y de opinión pública: diseñar muestras, levantar entrevistas en vivienda y por teléfono y analizar resultados que deben resistir el escrutinio público. Ese mismo método es la base de nuestra investigación de mercado.</p>
-    <p class="mk-tray-n">Cifras acumuladas de Sin Sesgo en México, en proyectos de investigación electoral y de opinión pública. Detalle en <a href="/encuestas-electorales">encuestas electorales</a>.</p>
-   </div>
+ <div class="wrap mk-tray-g">
+  <div class="mk-tray-h">
+   <p class="mk-kick">Trayectoria</p>
+   <h2 id="tr-t">Veinte años midiendo a México.</h2>
+   <p class="mk-lede">Nacimos en la investigación electoral y de opinión pública. El mismo método sostiene nuestros estudios de mercado.</p>
   </div>
-  <dl class="sv-stats mk-stats" data-stagger>
-   <div><dt>20+</dt><dd>Años de investigación electoral y de opinión pública</dd></div>
-   <div><dt>18k+</dt><dd>Entrevistas presenciales en vivienda</dd></div>
-   <div><dt>21k+</dt><dd>Entrevistas telefónicas automatizadas</dd></div>
-   <div><dt>5k+</dt><dd>Personas en campo</dd></div>
+  <dl class="mk-stats" data-stagger>
+   <div><dt>20+</dt><dd>años de investigación electoral y de opinión pública</dd></div>
+   <div><dt>18k+</dt><dd>entrevistas presenciales en vivienda</dd></div>
+   <div><dt>21k+</dt><dd>entrevistas telefónicas automatizadas</dd></div>
+   <div><dt>5k+</dt><dd>personas en campo</dd></div>
   </dl>
+  <p class="mk-nota mk-tray-n">Cifras acumuladas de Sin Sesgo en proyectos electorales y de opinión pública, no de mercados. Detalle en <a href="/encuestas-electorales">encuestas electorales</a>.</p>
  </div>
 </section>
 
-<section class="mk-svcs" id="servicios-mercado" aria-labelledby="s-t">
+<section class="mk-gal" id="servicios-mercado" aria-labelledby="s-t">
  <div class="wrap">
-  <div class="mk-head">
-   <span class="kicker" data-r>Servicios</span>
-   <h2 data-split id="s-t">Seis formas de investigar <em>tu mercado.</em></h2>
-   <p class="lede" data-r>Cada estudio parte de una decisión de negocio. Estas son nuestras líneas de investigación; muchas se combinan en un mismo proyecto.</p>
-  </div>
-  <div class="mk-sgrid">
+  <div class="mk-sh"><p class="mk-kick">Servicios</p><h2 id="s-t">¿Qué necesitas conocer?</h2><p class="mk-lede">Seis líneas de investigación de mercado. Cada pieza muestra un resultado tipo.</p></div>
+  <div class="mk-ggrid">
 {{SERVICIOS}}  </div>
-  <p class="sv-cap mk-note">Las gráficas de esta sección son ilustrativas, con datos ficticios: muestran el tipo de resultado de cada estudio, no a un cliente real.</p>
-  <div class="sv-mid" data-r><p><strong>¿Tienes una decisión de negocio que necesita datos?</strong> Cotizamos según objetivo, población, cobertura y plazo. Cuéntanos qué necesitas investigar.</p><div class="ctas">{{COT_MID}}{{WA_MID}}</div></div>
+  <div class="mk-inline"><p>¿Tu pregunta no está aquí? La diseñamos contigo.</p>{{COT_MID}}{{WA_MID}}</div>
  </div>
 </section>
 
-<section class="sv-modes mk-modes" aria-labelledby="mo-t">
+<section class="mk-real" aria-labelledby="re-t">
+ <div class="wrap mk-real-g">
+  <div class="mk-real-h">
+   <p class="mk-kick">Un resultado real</p>
+   <h2 id="re-t">¿Qué preocupa a México?</h2>
+   <p class="mk-lede">Así entregamos un hallazgo: dato, contexto y fuente. Esta es una de nuestras investigaciones públicas.</p>
+   <a class="mk-link" href="/publicaciones/que-preocupa-a-mexico" data-ev="servicio" data-loc="im-ejemplo">Ver la investigación completa <i>↗</i></a>
+  </div>
+  <figure class="mk-fr mk-real-c" data-r><figcaption>Principales preocupaciones de la población adulta, 2026</figcaption>{{REAL_NACIONAL}}<p class="mk-hall"><b>{{REAL_HALLAZGO}}</b></p><p class="mk-nota is-real">Fuente: INEGI, ENVIPE 2026. Procesamiento de Sin Sesgo.</p></figure>
+ </div>
+</section>
+
+<section class="mk-modos" aria-labelledby="mo-t">
  <div class="wrap">
+  <div class="mk-sh"><p class="mk-kick">Modalidades de investigación y levantamiento</p><h2 id="mo-t">¿A quién necesitas escuchar?</h2></div>
+  <ol class="mk-tree" data-stagger>
+{{MODOS}}  </ol>
+ </div>
+</section>
+
+<section class="mk-metodo" id="metodologia-mercados" aria-labelledby="q-t">
+ <div class="wrap">
+  <div class="mk-sh"><p class="mk-kick">Metodología y control de calidad</p><h2 id="q-t">Calidad que se puede revisar.</h2></div>
+  <ol class="mk-proc" data-stagger>
+{{CALIDAD}}  </ol>
   <div class="mk-mgrid">
-   <figure class="sv-photo" data-r>
-    <picture><source type="image/avif" srcset="/assets/img/opt/entrevista-vivienda-885.0a54ca89.avif 885w, /assets/img/opt/entrevista-vivienda-1320.c32a59b1.avif 1320w" sizes="(max-width:960px) 92vw, 40vw"><img src="/assets/img/opt/entrevista-vivienda-885.5162bd64.webp" srcset="/assets/img/opt/entrevista-vivienda-885.5162bd64.webp 885w, /assets/img/opt/entrevista-vivienda-1320.96a49644.webp 1320w" sizes="(max-width:960px) 92vw, 40vw" alt="Una encuestadora de Sin Sesgo, con tableta, entrevista a una mujer en la puerta de su vivienda" loading="lazy" width="885" height="846"></picture>
-    <figcaption>Entrevista en vivienda · Fotografía ilustrativa</figcaption>
-   </figure>
-   <div class="mk-mtext">
-    <span class="kicker" data-r>Modalidades de investigación y levantamiento</span>
-    <h2 data-split id="mo-t">Donde está <em>tu consumidor.</em></h2>
-    <p class="lede" data-r>Elegimos la modalidad de levantamiento de encuestas según a quién hay que entrevistar, el plazo y el tipo de pregunta.</p>
-    <div class="mk-mlist">
-{{MODOS}}    </div>
-   </div>
-   <ol class="sv-steps" data-stagger><li><strong>Definimos la decisión</strong> de negocio que el estudio debe resolver</li><li><strong>Diseñamos</strong> muestra y cuestionario</li><li><strong>Levantamos</strong> con supervisión y control de cuotas</li><li><strong>Analizamos</strong> y presentamos hallazgos accionables</li></ol>
+   <figure class="mk-fr" data-r><figcaption>Más muestra, menos error</figcaption>{{MARGEN}}<p class="mk-nota is-real">Margen de error teórico al 95 %, en puntos: 1.96 × √(0.25 / n). El efectivo depende del diseño.</p></figure>
+   <figure class="mk-fr" data-r><figcaption>Cada cifra, con su margen</figcaption>{{INTERVALOS}}<p class="mk-nota is-real">ENVIPE 2026, nacional. Intervalos al 95 % calculados por Sin Sesgo; no son cifras oficiales del INEGI.</p></figure>
   </div>
  </div>
 </section>
 
-<section class="mk-qa" id="metodologia-mercados" aria-labelledby="q-t">
+<section class="mk-entrega" aria-labelledby="d-t">
  <div class="wrap">
-  <div class="mk-head">
-   <span class="kicker" data-r>Metodología y control de calidad</span>
-   <h2 data-split id="q-t">Calidad que se puede <em>revisar.</em></h2>
-   <p class="lede" data-r>Cada estudio deja constancia de cómo se diseñó, cómo se levantó y cómo se procesó. Así puedes revisar el método, no solo los resultados.</p>
+  <div class="mk-sh"><p class="mk-kick">Entregables</p><h2 id="d-t">Qué recibes.</h2></div>
+  <div class="mk-docs" data-stagger>
+   <div class="mk-doc is-cover"><span class="mk-dn">1</span><p class="mk-dk">Informe ejecutivo</p><p class="mk-dt">Estudio de hábitos de consumo</p><p class="mk-dd">Hallazgos y recomendaciones</p></div>
+   <div class="mk-doc"><span class="mk-dn">2</span><p class="mk-dk">Gráficas</p>{{DOC_GRAF}}</div>
+   <div class="mk-doc"><span class="mk-dn">3</span><p class="mk-dk">Tabulados por segmento</p><table><thead><tr><th></th><th>18–29</th><th>30–49</th><th>50+</th></tr></thead><tbody><tr><td>Satisfecho</td><td>68%</td><td>72%</td><td>79%</td></tr><tr><td>Neutral</td><td>19%</td><td>17%</td><td>13%</td></tr><tr><td>Insatisfecho</td><td>13%</td><td>11%</td><td>8%</td></tr></tbody></table></div>
+   <div class="mk-doc"><span class="mk-dn">4</span><p class="mk-dk">Ficha metodológica</p><dl class="mk-ficha"><div><dt>Muestra</dt><dd>1,000</dd></div><div><dt>Margen</dt><dd>±3.1</dd></div><div><dt>Confianza</dt><dd>95%</dd></div><div><dt>Ponderación</dt><dd>Edad y sexo</dd></div></dl></div>
+   <div class="mk-doc is-base"><span class="mk-dn">5</span><p class="mk-dk">Base de datos anonimizada</p>{{DOC_BASE}}</div>
   </div>
-  <div class="mk-qgrid">
-   <ol class="mk-qlist" data-stagger>
-{{CALIDAD}}   </ol>
-   <div class="mk-qviz" data-r>{{MARGEN}}</div>
-  </div>
- </div>
-</section>
-
-<section class="sv-deliver" aria-labelledby="d-t">
- <div class="wrap">
-  <div class="sv-dgrid">
-   <div class="sv-dtext">
-    <span class="kicker" data-r>Entregables</span>
-    <h2 data-split id="d-t">Qué recibes.</h2>
-    <p class="lede" data-r>Resultados que se pueden explicar, defender y usar en la siguiente reunión de decisión.</p>
-    <h3>Incluido en cada estudio</h3><ul class="chk">{{INC}}</ul>
-    <h3>Según el alcance</h3><ul class="plus">{{OPT}}</ul>
-   </div>
-   <div class="sv-docs">
-    <div class="doc cover" data-r><div class="hd"><span>Informe ejecutivo</span><span>Sin Sesgo</span></div><p class="t">Estudio de hábitos de consumo</p><p class="s">Objetivos, metodología, hallazgos y recomendaciones</p><div class="dots" aria-hidden="true">{{DOTS}}</div></div>
-    <div class="doc" data-r><div class="hd"><span>Gráficas</span><span class="sv-ill">Ilustrativo</span></div><p style="font:700 13px var(--sans);margin:0 0 8px">Canal de compra principal</p><div class="bars">{{CANAL}}</div></div>
-    <div class="doc" data-r><div class="hd"><span>Satisfacción</span><span class="sv-ill">Ilustrativo</span></div><p style="font:700 13px var(--sans);margin:0 0 12px">¿Recomendarías la marca?</p>{{NPS}}</div>
-    <div class="doc tab" data-r><div class="hd"><span>Tabulados</span><span class="sv-ill">Ilustrativo</span></div><table><thead><tr><th>Satisfacción</th><th>18–29</th><th>30–49</th><th>50+</th></tr></thead><tbody><tr><td>Satisfecho</td><td>68%</td><td>72%</td><td>79%</td></tr><tr class="mk"><td>Neutral</td><td>19%</td><td>17%</td><td>13%</td></tr><tr><td>Insatisfecho</td><td>13%</td><td>11%</td><td>8%</td></tr></tbody></table></div>
-    <p class="sv-cap" style="grid-column:1/-1">Ejemplos ilustrativos con datos ficticios; no corresponden a ningún estudio real.</p>
-   </div>
-  </div>
+  <p class="mk-nota">Ejemplos ilustrativos con datos ficticios.</p>
+  <p class="mk-chips"><span>Según el alcance:</span>{{ALCANCE}}</p>
  </div>
 </section>
 
 <section class="mk-sol" aria-labelledby="so-t">
  <div class="wrap">
-  <div class="mk-head">
-   <span class="kicker" data-r>Soluciones</span>
-   <h2 data-split id="so-t">Para empresas, instituciones <em>y agencias.</em></h2>
-   <p class="lede" data-r>Trabajamos como agencia de investigación de mercados en México para empresas e instituciones, y como proveedor de campo y análisis para otras empresas de estudios de mercado.</p>
-  </div>
+  <div class="mk-sh"><p class="mk-kick">Soluciones</p><h2 id="so-t">Para empresas, instituciones y agencias.</h2><p class="mk-lede">Trabajamos como agencia de investigación de mercados en México y como aliado de campo y análisis de otras empresas de estudios de mercado.</p></div>
   <div class="mk-solg" data-stagger>
 {{SOLUCIONES}}  </div>
  </div>
 </section>
 
-<section class="sv-cases mk-xp" aria-labelledby="x-t">
- <div class="wrap">
-  <div class="mk-head">
-   <span class="kicker" data-r>Experiencia institucional</span>
-   <h2 data-split id="x-t">Experiencia que se puede <em>comprobar.</em></h2>
-   <p class="lede" data-r>Proyectos de investigación electoral y de opinión pública de Sin Sesgo. Los mostramos como evidencia de nuestra capacidad de diseño, campo y análisis; no son estudios de mercado.</p>
+<section class="mk-xp" aria-labelledby="x-t">
+ <div class="wrap mk-xp-g">
+  <div class="mk-xp-h"><p class="mk-kick">Experiencia institucional</p><h2 id="x-t">Experiencia que se puede comprobar.</h2><p class="mk-lede">Proyectos electorales y de opinión pública de Sin Sesgo: evidencia de diseño, campo y análisis. No son estudios de mercado.</p>
+   <dl class="mk-xk"><div><dt>5k+</dt><dd>personas en campo</dd></div><div><dt>{{N_PUBS}}</dt><dd>investigaciones públicas en <a href="/publicaciones">México, en datos</a></dd></div></dl>
   </div>
-  <div class="mk-xpg">
-   <figure class="mk-chart mk-xpc" data-r><figcaption><b>Proyectos destacados</b><span>Entrevistas o cuestionarios levantados por estudio</span></figcaption>
-    <ol class="mk-xpl">{{EXPERIENCIA}}</ol>
-    <p class="mk-src"><span>Fuente: Sin Sesgo. Estudio de salida estimado con remuestreo bootstrap; encuestas municipales con muestreo polietápico estratificado.</span><span class="mk-mark">Sin Sesgo</span></p>
-   </figure>
-   <div class="mk-xps">
-    <div class="mk-k" data-r><p class="mk-kk">Equipo de campo</p><p class="mk-kf">5k+</p><p class="mk-kl">personas en campo en proyectos de Sin Sesgo en México</p></div>
-    <div class="mk-k is-ink" data-r><p class="mk-kk">Investigación pública</p><p class="mk-kf">{{N_PUBS}}</p><p class="mk-kl">investigaciones en <a href="/publicaciones">México, en datos</a>, con datos oficiales y metodología abierta</p></div>
-   </div>
-  </div>
+  <figure class="mk-fr" data-r><figcaption>Entrevistas o cuestionarios por estudio</figcaption>{{EXPERIENCIA}}<p class="mk-nota is-real">Fuente: Sin Sesgo. Encuesta de salida con remuestreo bootstrap; municipales con muestreo polietápico estratificado.</p></figure>
  </div>
 </section>
 
-<section id="preguntas" aria-labelledby="f-t">
- <div class="wrap grid svc-grid">
-  <div class="svc-intro"><span class="kicker" data-r>Preguntas frecuentes</span><h2 data-split id="f-t">Antes de contratar</h2><p style="margin-top:32px" data-r>{{COT_FAQ}}</p></div>
-  <div class="svc-list" data-stagger>
+<section class="mk-faqs" id="preguntas" aria-labelledby="f-t">
+ <div class="wrap">
+  <div class="mk-sh"><p class="mk-kick">Preguntas frecuentes</p><h2 id="f-t">Antes de contratar.</h2></div>
+  <div class="mk-faqg">
 {{FAQ}}  </div>
  </div>
 </section>
 
 <section class="mk-pubs" aria-labelledby="p-t">
  <div class="wrap">
-  <div class="mk-head mk-head-row">
-   <div><span class="kicker" data-r>México, en datos</span>
-   <h2 data-split id="p-t">Así trabajamos <em>los datos.</em></h2></div>
-   <a class="mk-more" href="/publicaciones">Ver todas las publicaciones <i>→</i></a>
-  </div>
+  <div class="mk-sh mk-sh-row"><div><p class="mk-kick">México, en datos</p><h2 id="p-t">Así trabajamos los datos.</h2></div><a class="mk-link" href="/publicaciones">Ver todas las publicaciones <i>↗</i></a></div>
   <div class="mk-pubg" data-stagger style="--n:{{N_PUBG}}">
 {{PUBS}}  </div>
  </div>
 </section>
 
-<section class="cta sv-cta" id="contacto" aria-labelledby="ct-t">
+<section class="mk-cierre" id="contacto" aria-labelledby="ct-t">
  <div class="wrap">
-  <h2 data-split id="ct-t">Cotiza tu <span class="l2">investigación.</span></h2>
-  <p class="lede" data-r style="margin-top:28px">Cuéntanos qué decisión necesitas tomar, a quién quieres entender y para cuándo necesitas los resultados. Te respondemos con una propuesta a la medida.</p>
-  <div class="ctas" data-r>{{COT_END}}{{WA_END}}</div>
+  <div class="mk-cierre-b">
+   <h2 id="ct-t">Cotiza tu investigación.</h2>
+   <p class="mk-lede">Cuéntanos qué decisión necesitas tomar, a quién quieres entender y para cuándo.</p>
+   <div class="mk-ctas">{{COT_END}}{{WA_END}}</div>
+  </div>
  </div>
 </section>
 </main>
@@ -220,6 +184,5 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 {{DIALOGS}}
 <script src="/assets/js/main.js"></script>
-<script src="/assets/js/servicios.js" defer></script>
 </body>
 </html>

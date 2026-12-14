@@ -12,16 +12,28 @@ Rama `feat/investigacion-de-mercados`. Estado: **propuesta en revisión; no publ
 - **Complementarias:** agencia de investigación de mercados en México, empresas de estudios de mercado, perfil del consumidor, comportamiento del consumidor, hábitos de consumo, encuestas de satisfacción al cliente, investigación cuantitativa, levantamiento de encuestas.
 - Las pruebas verifican que todas aparezcan en el texto y ponen un tope a las repeticiones, para evitar el relleno de palabras clave.
 
-## Identidad visual
+## Identidad visual (segunda dirección: periodismo de datos)
 
-- Misma identidad comercial que `/encuestas-electorales`: papel `#F8F9FA`, tinta, azul mineral, azul claro, coral solo en conversión (botón «Cotiza», franja de cierre y una línea de tendencia) y verde de WhatsApp.
-- No usa el sistema editorial marfil de las publicaciones.
-- Dirección «periodismo de datos» (referencia: Latinometrics): tarjetas de gráfica con título, subtítulo, etiquetas directas, una sola serie destacada en mineral y nota de fuente con la marca «Sin Sesgo».
-- Las gráficas de servicios, héroe y entregables son **ilustrativas, con datos ficticios** y están rotuladas así.
-- La gráfica de margen de error usa la fórmula real (1.96·√(0.25/n)).
-- La gráfica de experiencia usa los proyectos ya publicados en `/encuestas-electorales`.
-- **Componentes** (prefijo `mk-`, en `assets/css/mercados.css`, que solo carga esta página): `mk-chart`, `mk-hero-viz` (gráfica de cuadros), `mk-svc` (servicio con micrográfica), `mk-modes`, `mk-qa` (calidad), `mk-solc`, `mk-xpl` (experiencia), `mk-k`, `mk-pub`.
-- **Componentes reutilizados** de `servicios.css`: `sv-hero`, `sv-stats`, `sv-modes`, `sv-photo`, `sv-steps`, `sv-mid`, `sv-deliver`, `doc`, `sv-cases` y `sv-cta`.
+La página se construye desde el lenguaje visual del periodismo de datos, con Latinometrics como referencia (inicio, servicios, artículos y guía de gráficas). Esa referencia rige toda la composición, no solo las gráficas. **Los cambios aplican solo a esta página** (`body.mk` y `assets/css/mercados.css`): las demás páginas conservan su diseño.
+
+- **Fondo:** marfil `#F3F0E9` (el de la identidad editorial) y banda `#EAE5DA` en los pies de pieza. Bordes finos en tinta o arena (`#B8B0A1`).
+- **Tipografía:**
+  - titulares en Instrument Serif, en azul mineral y a menor escala (H1 hasta 104 px; H2 de 32 a 50 px);
+  - textos de lectura en Source Serif 4;
+  - interfaz, datos y etiquetas en Manrope.
+- **Paleta de visualización complementaria** (solo en gráficas): petróleo `#377D86`, jade `#82AD9A`, ámbar `#E2AD73`, lavanda `#9989B5` y terracota `#BF7563`, junto con mineral, celeste y tinta. El coral queda reservado para «Cotiza» y el verde para WhatsApp (ícono y estado activo).
+- **Héroe:** composición centrada con H1, una línea de subtítulo, Cotiza y WhatsApp, y dos gráficas protagonistas ilustrativas (factores de compra y canal de compra).
+- **Servicios:** galería de seis piezas gráficas, cada una con título, una línea y el desplegable accesible «Qué resuelve» (`<details>`) con «Decide» y «Mide». Cinco piezas son ilustrativas; la de análisis estadístico usa datos reales (matriz ENVIPE 2026 con los tramos de la matriz publicada).
+- **Modalidades:** árbol de decisión que responde a «¿A quién necesitas escuchar?» y lleva a cada una de las cuatro modalidades.
+- **Metodología:** proceso de seis controles y dos gráficas reales: margen de error teórico (fórmula) e intervalos de confianza de la ENVIPE 2026 (calculados por Sin Sesgo, no oficiales).
+- **Entregables:** composición de cinco piezas numeradas (informe, gráficas, tabulados, ficha metodológica y base anonimizada), todas ilustrativas.
+- **Ejemplo real:** principales preocupaciones nacionales de la ENVIPE 2026, con enlace a la investigación.
+- **Sin fotografías.** Se retiró la de la encuestadora con chaleco de Sin Sesgo y no se sustituyó.
+- **Rotulado de datos:**
+  - todo dato ficticio lleva «Ilustrativo · datos ficticios»;
+  - todo dato real cita su fuente;
+  - cada gráfica tiene `role="img"` y una descripción con sus cifras clave.
+- La página no carga `servicios.css`: los componentes `mk-` son propios.
 
 ## Archivos
 
@@ -29,7 +41,7 @@ Rama `feat/investigacion-de-mercados`. Estado: **propuesta en revisión; no publ
 - `tools/mercados.py`: contenido comercial (servicios, modalidades, calidad, entregables, soluciones, preguntas frecuentes) y gráficas SVG.
 - `tools/build_paginas.py`: genera `investigacion-de-mercados.html` con la cabecera, el pie, la barra móvil y el modal de `index.html`. Las investigaciones de «México, en datos» se toman de `tools/publicaciones/registro.json` (solo las publicadas).
 - `assets/css/mercados.css`: estilos `mk-`.
-- `tests/mercados.test.mjs`: pruebas estáticas.
+- `tests/mercados.test.mjs`: pruebas estáticas (estructura, SEO, datos reales sin modificar, dirección visual aislada en esta página).
 - `tests/mercados_navegador.py`: prueba funcional en navegador (con `AXE=<ruta a axe.min.js>` añade la revisión de accesibilidad).
 
 ## Conversión y analítica
@@ -65,7 +77,8 @@ Rama `feat/investigacion-de-mercados`. Estado: **propuesta en revisión; no publ
 | 11 | Atención a instituciones (gobiernos, universidades, organizaciones) y a agencias como proveedor de campo y análisis, con confidencialidad frente al cliente final | Nueva | Que sea una línea comercial deseada |
 | 12 | Respuesta sobre encuestar a bases de clientes («siempre que tu organización pueda contactarlos conforme a su aviso de privacidad») | Nueva | Revisión legal de la redacción en materia de protección de datos |
 | 13 | Ficha metodológica, base de datos anonimizada y tabulados en cada estudio | Adaptada de `/encuestas-electorales` | Que apliquen igual a estudios de mercado |
-| 14 | Fotografía «Entrevista en vivienda» (encuestadora con uniforme de Sin Sesgo), rotulada «Fotografía ilustrativa» | Ya publicada | Que su uso en mercados sea adecuado |
+| 14 | Uso de datos de la ENVIPE 2026 (INEGI) procesados por Sin Sesgo como ejemplo comercial, con intervalos de confianza propios rotulados como no oficiales | Investigación 002 publicada | Que se acepte usarla como demostración comercial |
+| 15 | Ficha metodológica ilustrativa («Ponderación: edad y sexo») | Nueva, ficticia | Que represente la práctica habitual |
 
 La página no menciona clientes, casos de éxito de mercados, certificaciones, cobertura operativa, precios ni plazos. Las pruebas lo verifican.
 
@@ -81,400 +94,325 @@ AXE=/ruta/axe.min.js python3 tests/mercados_navegador.py
 
 Inicio›Servicios›Investigación de mercados
 
-**Servicio · Investigación de mercados** ·
+**Investigación · Estrategia · Datos** ·
 
 # Investigación de mercados en México
 
-Estudios de mercado y encuestas a la medida para conocer a tus consumidores, medir la satisfacción de tus clientes y evaluar tu marca. Diseño muestral, levantamiento supervisado y análisis estadístico para decidir con datos.
+Entiende a tu consumidor. Decide con evidencia.
 
 [Botón: Cotiza][Botón: WhatsApp]
 
-_[Visualización ilustrativa del héroe: segmentos de consumidores, gráfica de cuadros]_
+¿Qué determina una compra?
+_[Gráfica: Gráfica ilustrativa: factores que determinan una compra. Precio 76 %, calidad 65 %, marca 49 %, servicio 31 % y ubicación 21 %.]_
+
+Ilustrativo · datos ficticios · % que menciona cada factor
+
+Un consumidor, distintos hábitos.
+_[Gráfica: Gráfica ilustrativa: canal de compra principal. Supermercado 40 %, tienda de conveniencia 25 %, en línea 20 % y tianguis 15 %.]_
+
+Ilustrativo · datos ficticios · canal de compra principal
 
 **Trayectoria** ·
 
 ## Veinte años midiendo a México.
 
-Sin Sesgo nació en la investigación electoral y de opinión pública: diseñar muestras, levantar entrevistas en vivienda y por teléfono y analizar resultados que deben resistir el escrutinio público. Ese mismo método es la base de nuestra investigación de mercado.
+Nacimos en la investigación electoral y de opinión pública. El mismo método sostiene nuestros estudios de mercado.
 
-Cifras acumuladas de Sin Sesgo en México, en proyectos de investigación electoral y de opinión pública. Detalle en encuestas electorales.
+- **20+:** años de investigación electoral y de opinión pública
 
-- **20+** Años de investigación electoral y de opinión pública
+- **18k+:** entrevistas presenciales en vivienda
 
-- **18k+** Entrevistas presenciales en vivienda
+- **21k+:** entrevistas telefónicas automatizadas
 
-- **21k+** Entrevistas telefónicas automatizadas
+- **5k+:** personas en campo
 
-- **5k+** Personas en campo
+Cifras acumuladas de Sin Sesgo en proyectos electorales y de opinión pública, no de mercados. Detalle en encuestas electorales.
 
 **Servicios** ·
 
-## Seis formas de investigar tu mercado.
+## ¿Qué necesitas conocer?
 
-Cada estudio parte de una decisión de negocio. Estas son nuestras líneas de investigación; muchas se combinan en un mismo proyecto.
+Seis líneas de investigación de mercado. Cada pieza muestra un resultado tipo.
 
-_[Gráfica ilustrativa: Intención de compra según precio — % que compraría el producto a cada precio]_
+_[Gráfica: Ejemplo ilustrativo: intención de compra por región, de 62 % en el Centro a 38 % en el Sur-sureste.]_
 
-01
 ### Estudios de mercado
 
-Un estudio de mercado estima cuántas personas podrían comprar tu producto o servicio, a qué precio, en qué canales y frente a qué competidores.
+Demanda, precio y oportunidades.
+_Desplegable «Qué resuelve»:_
 
-**Decisiones que apoya**
+- **Decide:** Si entrar a una región o categoría, qué producto lanzar y a qué precio.
 
-- Si conviene entrar a una ciudad, región o categoría
-- Qué producto, presentación o paquete lanzar
-- En qué rango de precio competir
+- **Mide:** Intención de compra, disposición a pagar, competencia y canales.Ilustrativo · datos ficticios
 
-**Cómo lo medimos**
+_[Gráfica: Ejemplo ilustrativo: frecuencia de compra por grupo de edad; la compra semanal baja de 38 % entre jóvenes a 22 % entre mayores de 45.]_
 
-- Encuesta a la población objetivo, con muestra diseñada para el mercado que se evalúa
-- Intención de compra y disposición a pagar
-- Competencia, canales y motivos de compra
-
-_[Gráfica ilustrativa: Frecuencia de compra por edad — Distribución de cada grupo, en %]_
-
-02
 ### Perfil y comportamiento del consumidor
 
-Construimos el perfil del consumidor: quién es, qué compra, con qué frecuencia, dónde y por qué. Describimos sus hábitos de consumo y lo que motiva cada decisión.
+Hábitos de consumo y preferencias.
+_Desplegable «Qué resuelve»:_
 
-**Decisiones que apoya**
+- **Decide:** A qué segmentos dirigirte y con qué mensajes y canales.
 
-- A qué segmentos dirigirte primero
-- Qué mensajes y canales usar con cada perfil
-- Cómo adaptar la oferta a cada segmento
+- **Mide:** Perfil del consumidor por edad, sexo, nivel socioeconómico y región; segmentación.Ilustrativo · datos ficticios
 
-**Cómo lo medimos**
+_[Gráfica: Ejemplo ilustrativo: la satisfacción sube de 64 % a 83 % y la recomendación de 41 % a 64 % en ocho trimestres.]_
 
-- Hábitos, frecuencia, gasto y canales de compra
-- Cruces por edad, sexo, nivel socioeconómico y región
-- Segmentación de consumidores con análisis estadístico
-
-_[Gráfica ilustrativa: Satisfacción por atributo — % de clientes; sin respuestas neutrales]_
-
-03
 ### Encuestas de satisfacción al cliente
 
-Medimos la experiencia de tus clientes y encontramos qué la mejora o la deteriora: atención, tiempos, precio o producto.
+Experiencia y lealtad.
+_Desplegable «Qué resuelve»:_
 
-**Decisiones que apoya**
+- **Decide:** Qué procesos corregir primero y si la experiencia mejora entre mediciones.
 
-- Qué procesos corregir primero
-- Dónde invertir en servicio y atención
-- Si la satisfacción mejora entre una medición y otra
+- **Mide:** Escalas de satisfacción, índice de recomendación (NPS) y factores que la explican.Ilustrativo · datos ficticios
 
-**Cómo lo medimos**
+_[Gráfica: Ejemplo ilustrativo: mapa perceptual en el que «Tu marca» combina calidad alta y precio accesible frente a cuatro competidores.]_
 
-- Escalas de satisfacción e índice de recomendación (NPS)
-- Análisis de los factores que explican la satisfacción
-- Mediciones periódicas comparables entre sí
-
-_[Gráfica ilustrativa: Mapa de posicionamiento — Cómo percibe el consumidor a cada marca]_
-
-04
 ### Estudios de posicionamiento de marca
 
-Qué tan conocida es tu marca, cómo la perciben frente a la competencia y qué atributos la distinguen en la mente del consumidor.
+Percepción y competencia.
+_Desplegable «Qué resuelve»:_
 
-**Decisiones que apoya**
+- **Decide:** Cómo diferenciarte y qué atributos comunicar.
 
-- Cómo diferenciarte de cada competidor
-- Qué atributos comunicar
-- Si una campaña movió el conocimiento o la preferencia
+- **Mide:** Conocimiento espontáneo y asistido, embudo de marca y mapa perceptual.Ilustrativo · datos ficticios
 
-**Cómo lo medimos**
+_[Gráfica: Ejemplo ilustrativo: avance de levantamiento por cuota de edad; 84 de 100 entrevistas completas y 16 pendientes.]_
 
-- Conocimiento espontáneo (top of mind) y asistido
-- Embudo de conocimiento, consideración y preferencia
-- Mapa perceptual de marcas y atributos
-
-_[Gráfica ilustrativa: Avance de campo frente a la cuota — Entrevistas completas acumuladas, % de la meta]_
-
-05
 ### Levantamiento de encuestas
 
-Hacemos el trabajo de campo de tu estudio: entrevistas en vivienda, en puntos de afluencia o por teléfono, con supervisión y control de cuotas.
+Trabajo de campo con control de cuotas.
+_Desplegable «Qué resuelve»:_
 
-**Decisiones que apoya**
+- **Decide:** Alimentar con datos de campo un estudio que tu equipo ya diseñó.
 
-- Alimentar con datos de campo un estudio que tu equipo ya diseñó
-- Avanzar un proyecto sin formar un equipo de encuestadores
-- Comparar regiones o segmentos con la misma calidad de campo
+- **Mide:** Encuestadores capacitados, supervisión, cuotas y base validada.Ilustrativo · datos ficticios
 
-**Cómo lo medimos**
+_[Gráfica: Ejemplo real, ENVIPE 2026: porcentaje de la población adulta que menciona seis preocupaciones en ocho entidades.]_
 
-- Capacitación y supervisión de encuestadores
-- Control de cuotas y registro de rechazos
-- Base de datos validada y documentada
-
-_[Gráfica ilustrativa: Qué explica la recomendación — Calificación del servicio frente a probabilidad de recomendar]_
-
-06
 ### Investigación cuantitativa y análisis estadístico
 
-Convertimos encuestas y bases de datos en conclusiones medibles: qué variables pesan, qué diferencias son reales y qué segmentos existen.
+Datos, modelos e interpretación.
+_Desplegable «Qué resuelve»:_
 
-**Decisiones que apoya**
+- **Decide:** Qué factores priorizar y si una diferencia entre grupos es real.
 
-- Qué factores priorizar
-- Si una diferencia entre grupos es real o es ruido
-- Cómo segmentar a tus clientes
+- **Mide:** Ponderación, regresión, conglomerados y pruebas de significancia.Datos reales · ENVIPE 2026, INEGI
 
-**Cómo lo medimos**
+¿Tu pregunta no está aquí? La diseñamos contigo.[Botón: Cotiza][Botón: WhatsApp]
 
-- Diseño muestral y ponderación
-- Modelos de regresión y análisis de conglomerados
-- Pruebas de significancia y márgenes de error
+**Un resultado real** ·
 
-Las gráficas de esta sección son ilustrativas, con datos ficticios: muestran el tipo de resultado de cada estudio, no a un cliente real.
+## ¿Qué preocupa a México?
 
-¿Tienes una decisión de negocio que necesita datos? Cotizamos según objetivo, población, cobertura y plazo. Cuéntanos qué necesitas investigar.
-[Botón: Cotiza][Botón: WhatsApp]
+Así entregamos un hallazgo: dato, contexto y fuente. Esta es una de nuestras investigaciones públicas.
+Ver la investigación completa ↗
 
-Entrevista en vivienda · Fotografía ilustrativa
+Principales preocupaciones de la población adulta, 2026
+_[Gráfica: Datos reales, ENVIPE 2026: principales preocupaciones de la población adulta en México. Inseguridad 60.7 %, salud 36.7 % y aumento de precios 33.8 %.]_
+
+Uno de cada tres adultos menciona el aumento de precios entre sus preocupaciones (33.8%).
+Fuente: INEGI, ENVIPE 2026. Procesamiento de Sin Sesgo.
 
 **Modalidades de investigación y levantamiento** ·
 
-## Donde está tu consumidor.
+## ¿A quién necesitas escuchar?
 
-Elegimos la modalidad de levantamiento de encuestas según a quién hay que entrevistar, el plazo y el tipo de pregunta.
+- 
+Población general
 
 ### Presencial en vivienda
 
-Entrevista cara a cara en el hogar, con selección aleatoria de manzanas y viviendas. Para estudios de población general y zonas con poca conectividad.
-- Muestra probabilística
-- Supervisión en campo
-- Registro de rechazos
+Muestra probabilística de manzanas y viviendas
+
+- 
+Quien ya compra la categoría
 
 ### En puntos de afluencia
 
-Entrevistas en la salida de tiendas, plazas o puntos de servicio, para llegar a quien ya compra o usa una categoría.
-- Cuotas por perfil
-- Rotación de puntos y horarios
-- Supervisión en campo
+Tiendas, plazas y puntos de servicio, por cuotas
+
+- 
+Respuestas rápidas y breves
 
 ### Telefónica automatizada
 
-Marcación automatizada con preguntas grabadas. La opción más rápida para mediciones breves y frecuentes.
-- Números al azar
-- Filtrado de contestadoras
-- Cuestionarios breves
+Números al azar y preguntas grabadas
 
-### En línea a tus clientes
+- 
+Tus propios clientes
 
-Cuestionarios en línea para la base de clientes de tu organización; útil en encuestas de satisfacción y seguimiento.
-- Envío a bases propias
-- Seguimiento de la tasa de respuesta
-- Mediciones comparables
+### En línea
 
-- Definimos la decisión de negocio que el estudio debe resolver
-- Diseñamos muestra y cuestionario
-- Levantamos con supervisión y control de cuotas
-- Analizamos y presentamos hallazgos accionables
+Envío a las bases de tu organización
 
 **Metodología y control de calidad** ·
 
 ## Calidad que se puede revisar.
 
-Cada estudio deja constancia de cómo se diseñó, cómo se levantó y cómo se procesó. Así puedes revisar el método, no solo los resultados.
+- 
+### Diseño muestral
+
+Probabilístico o por cuotas, según el objetivo
 
 - 
-### Diseño muestral documentado
+### Cuestionario probado
 
-Probabilístico cuando se necesita inferir a una población; por cuotas cuando el objetivo es un perfil específico. Siempre explicamos cuál usamos y por qué.
-
-- 
-### Cuestionario revisado y probado
-
-Cuidamos la redacción, el orden y las escalas para no inducir respuestas, y probamos el cuestionario antes de salir a campo.
+Sin preguntas que induzcan respuestas
 
 - 
-### Supervisión en campo
+### Campo supervisado
 
-Encuestadores capacitados, supervisión directa y registro de rechazos y de no respuesta.
+Registro de rechazos y no respuesta
 
 - 
-### Verificación de entrevistas
+### Verificación
 
-Revisamos una parte de las entrevistas para confirmar que se hicieron conforme al protocolo.
+Revisión de una parte de las entrevistas
 
 - 
 ### Validación de la base
 
-Pruebas de consistencia, rangos y duplicados antes del análisis.
+Consistencia, rangos y duplicados
 
 - 
 ### Ponderación y precisión
 
-Ajustamos la muestra a la población, por ejemplo por edad y sexo, y reportamos márgenes de error e intervalos de confianza.
+Márgenes de error e intervalos
 
-_[Gráfica ilustrativa: Más muestra, menos error, pero cada vez menos — Margen de error teórico al 95 % de confianza, en puntos porcentuales]_
+Más muestra, menos error
+_[Gráfica: Margen de error teórico al 95 % de confianza según el tamaño de muestra: ±4.9 puntos con 400 entrevistas, ±3.1 con 1,000 y ±2.2 con 2,000.]_
+
+Margen de error teórico al 95 %, en puntos: 1.96 × √(0.25 / n). El efectivo depende del diseño.
+
+Cada cifra, con su margen
+_[Gráfica: Datos reales, ENVIPE 2026: estimaciones nacionales con su intervalo de confianza al 95 %; por ejemplo, inseguridad 60.7 % (de 60.2 a 61.2).]_
+
+ENVIPE 2026, nacional. Intervalos al 95 % calculados por Sin Sesgo; no son cifras oficiales del INEGI.
 
 **Entregables** ·
 
 ## Qué recibes.
 
-Resultados que se pueden explicar, defender y usar en la siguiente reunión de decisión.
-
-### Incluido en cada estudio
-
-- Diseño metodológico y muestral
-- Cuestionario a la medida
-- Levantamiento y supervisión
-- Procesamiento y ponderación
-- Informe ejecutivo con hallazgos
-- Tabulados por segmento
-- Ficha metodológica
-- Base de datos anonimizada
-
-### Según el alcance
-
-- Presentación de resultados
-- Tablero interactivo
-- Segmentación de consumidores
-- Modelos de factores de compra o satisfacción
-- Comparación entre mediciones
-- Seguimiento periódico
-
-Informe ejecutivoSin Sesgo
+1
+Informe ejecutivo
 Estudio de hábitos de consumo
-Objetivos, metodología, hallazgos y recomendaciones
+Hallazgos y recomendaciones
 
-GráficasIlustrativo
-Canal de compra principal
-
+2
+Gráficas
 Supermercado41%
-Tienda de conveniencia24%
+Conveniencia24%
 En línea19%
-Mercado o tianguis11%
-Otro5%
+Tianguis11%
 
-SatisfacciónIlustrativo
-¿Recomendarías la marca?
-
-- 52%Promotores
-- 31%Neutros
-- 17%Detractores
-+35índice de recomendación
-
-TabuladosIlustrativo
-| Satisfacción | 18–29 | 30–49 | 50+
+3
+Tabulados por segmento
+| | 18–29 | 30–49 | 50+
 | Satisfecho | 68% | 72% | 79%
 | Neutral | 19% | 17% | 13%
 | Insatisfecho | 13% | 11% | 8%
 
-Ejemplos ilustrativos con datos ficticios; no corresponden a ningún estudio real.
+4
+Ficha metodológica
+
+- **Muestra:** 1,000
+
+- **Margen:** ±3.1
+
+- **Confianza:** 95%
+
+- **Ponderación:** Edad y sexo
+
+5
+Base de datos anonimizada
+| id | edad | p1 | p2 | pond
+| 0001 | 34 | 4 | 2 | 0.97
+| 0002 | 52 | 5 | 1 | 1.12
+| 0003 | 27 | 3 | 3 | 0.88
+| 0004 | 61 | 4 | 2 | 1.05
+
+Ejemplos ilustrativos con datos ficticios.
+
+Según el alcance:Presentación de resultadosTablero interactivoSegmentaciónModelos de factoresComparación entre medicionesSeguimiento periódico
 
 **Soluciones** ·
 
 ## Para empresas, instituciones y agencias.
 
-Trabajamos como agencia de investigación de mercados en México para empresas e instituciones, y como proveedor de campo y análisis para otras empresas de estudios de mercado.
+Trabajamos como agencia de investigación de mercados en México y como aliado de campo y análisis de otras empresas de estudios de mercado.
 
 ### Empresas
 
-Estudio completo, de la pregunta de negocio a la presentación de resultados ante tu equipo directivo.
-- Lanzamientos y expansión a nuevos mercados
-- Experiencia y satisfacción de clientes
-- Marca, comunicación y competencia
+Del problema de negocio a la presentación ante tu equipo directivo.
+LanzamientosExperiencia de clienteMarca
 
 ### Instituciones
 
-Gobiernos, universidades y organizaciones que necesitan encuestas a población o a usuarios de sus servicios, con documentación metodológica completa.
-- Satisfacción de usuarios de servicios
-- Diagnósticos de población
-- Mediciones periódicas comparables
+Encuestas a población y a usuarios de servicios, con documentación metodológica.
+Satisfacción de usuariosDiagnósticos
 
 ### Agencias y consultoras
 
-Levantamiento, procesamiento o análisis como parte de tu proyecto, con la confidencialidad que exige tu cliente final.
-- Solo campo o estudio completo
-- Bases y tabulados listos para tu análisis
-- Confidencialidad frente a tu cliente
+Campo, procesamiento o análisis para otras empresas de estudios de mercado, con confidencialidad.
+Solo campoEstudio completo
 
 **Experiencia institucional** ·
 
 ## Experiencia que se puede comprobar.
 
-Proyectos de investigación electoral y de opinión pública de Sin Sesgo. Los mostramos como evidencia de nuestra capacidad de diseño, campo y análisis; no son estudios de mercado.
+Proyectos electorales y de opinión pública de Sin Sesgo: evidencia de diseño, campo y análisis. No son estudios de mercado.
 
-Proyectos destacadosEntrevistas o cuestionarios levantados por estudio
+- **5k+:** personas en campo
 
-- 
-Encuesta de salida · Gubernatura de Zacatecas2021 · cuestionarios en 120 casillas
-7,200
-- 
-Encuesta municipal · Fresnillo, Zacatecas2024 · entrevistas en vivienda
-600
-- 
-Encuesta municipal · Villanueva, Zacatecas2024 · entrevistas en vivienda
-600
-- 
-Encuesta municipal · Zacatecas (capital)2024 · entrevistas telefónicas
-600
+- **2:** investigaciones públicas en México, en datos
 
-Fuente: Sin Sesgo. Estudio de salida estimado con remuestreo bootstrap; encuestas municipales con muestreo polietápico estratificado.Sin Sesgo
+Entrevistas o cuestionarios por estudio
+_[Gráfica: Proyectos de Sin Sesgo: encuesta de salida de 2021 en Zacatecas con 7,200 cuestionarios y tres encuestas municipales de 2024 con 600 entrevistas cada una.]_
 
-Equipo de campo
-5k+
-personas en campo en proyectos de Sin Sesgo en México
-
-Investigación pública
-2
-investigaciones en México, en datos, con datos oficiales y metodología abierta
+Fuente: Sin Sesgo. Encuesta de salida con remuestreo bootstrap; municipales con muestreo polietápico estratificado.
 
 **Preguntas frecuentes** ·
 
-## Antes de contratar
-
-[Botón: Cotiza]
+## Antes de contratar.
 
 ### ¿Cuánto cuesta un estudio de mercado?
-+
 
-Depende del objetivo, de la población que hay que entrevistar, la cobertura, el tamaño de muestra, la modalidad y el plazo. Con esa información te enviamos una propuesta con alcance y costo detallados.
+Depende del objetivo, la población que hay que entrevistar, la cobertura, el tamaño de muestra, la modalidad y el plazo. Con esa información te enviamos una propuesta con alcance y costo detallados.
 
 ### ¿Cuánto tarda una investigación de mercados?
-+
 
-El plazo se define en cada propuesta según el tamaño de muestra, la modalidad y la cobertura. Si tienes una fecha límite, cuéntanos desde el principio para diseñar un estudio que la cumpla.
+El plazo se define en cada propuesta según el tamaño de muestra, la modalidad y la cobertura. Si tienes una fecha límite, cuéntanos desde el principio.
 
 ### ¿Qué tamaño de muestra necesito?
-+
 
 El que te dé la precisión suficiente para tu decisión. Si quieres comparar segmentos, regiones o marcas, la muestra debe crecer. Lo definimos contigo en el diseño.
 
-### ¿Qué diferencia hay entre un estudio de mercado y una encuesta de satisfacción?
-+
+### ¿Estudio de mercado o encuesta de satisfacción?
 
-El estudio de mercado mira hacia fuera: demanda, consumidores y competencia. La encuesta de satisfacción mira hacia dentro: la experiencia de quienes ya son tus clientes. Muchas empresas combinan ambos.
+El estudio de mercado mira hacia fuera: demanda, consumidores y competencia. La encuesta de satisfacción mira hacia dentro: la experiencia de quienes ya son tus clientes.
 
 ### ¿Pueden encuestar a mis propios clientes?
-+
 
 Sí, siempre que tu organización pueda contactarlos conforme a su aviso de privacidad. Acordamos contigo el envío, el uso de los datos y la confidencialidad.
 
 ### ¿Trabajan con agencias de investigación?
-+
 
 Sí. Podemos hacer solo el levantamiento, el procesamiento y análisis o el estudio completo, con la confidencialidad que tu proyecto requiera.
 
 ### ¿Dónde pueden levantar encuestas?
-+
 
-La cobertura se define en cada propuesta según dónde está la población que necesitas entrevistar. Indícanos las ciudades, estados o regiones de tu interés y te confirmamos cómo cubrirlos.
+La cobertura se define en cada propuesta según dónde está la población que necesitas entrevistar. Indícanos las ciudades, estados o regiones de tu interés.
 
 ### ¿Los resultados son confidenciales?
-+
 
 Sí. El estudio es tuyo: no publicamos resultados ni mencionamos a quien nos contrata sin autorización.
 
 **México, en datos** ·
 
 ## Así trabajamos los datos.
-
-Ver todas las publicaciones →
+Ver todas las publicaciones ↗
 
 México, en datos · Economía y sociedad
 ### ¿Qué preocupa a México?
@@ -488,7 +426,7 @@ México, en datos · Electoral
 
 ## Cotiza tu investigación.
 
-Cuéntanos qué decisión necesitas tomar, a quién quieres entender y para cuándo necesitas los resultados. Te respondemos con una propuesta a la medida.
+Cuéntanos qué decisión necesitas tomar, a quién quieres entender y para cuándo.
 
 [Botón: Cotiza][Botón: WhatsApp]
 

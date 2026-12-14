@@ -61,22 +61,52 @@ test('Datos estructurados: Service con catálogo de las seis líneas y Breadcrum
   assert.equal(ld['@graph'][1].itemListElement[1].item, U);
 });
 
-test('Estructura: secciones pedidas, seis servicios con decisiones y método, y gráficas rotuladas', () => {
-  for (const id of ['h-t', 'tr-t', 's-t', 'mo-t', 'q-t', 'd-t', 'so-t', 'x-t', 'f-t', 'p-t', 'ct-t']) assert.ok(p.includes(`id="${id}"`), id);
-  const svcs = [...p.matchAll(/<article class="mk-svc" id="([^"]+)"[\s\S]*?<\/article>/g)];
+test('Estructura: secciones pedidas, galería de seis servicios con desplegables y gráficas accesibles y rotuladas', () => {
+  for (const id of ['h-t', 'tr-t', 's-t', 're-t', 'mo-t', 'q-t', 'd-t', 'so-t', 'x-t', 'f-t', 'p-t', 'ct-t']) assert.ok(p.includes(`id="${id}"`), id);
+  const svcs = [...p.matchAll(/<article class="mk-g" id="([^"]+)"[\s\S]*?<\/article>/g)];
   assert.equal(svcs.length, 6);
   for (const s of svcs) {
-    assert.match(s[0], /<h4>Decisiones que apoya<\/h4><ul>(<li>[^<]+<\/li>){3}<\/ul>/, s[1]);
-    assert.match(s[0], /<h4>Cómo lo medimos<\/h4><ul>(<li>[^<]+<\/li>){3}<\/ul>/, s[1]);
-    assert.match(s[0], /<figure class="mk-chart" aria-hidden="true">/, s[1]);
-    assert.match(s[0], /Ilustrativo · datos ficticios/, s[1]);
+    assert.match(s[0], /<svg viewBox="[^"]+" role="img" aria-label="[^"]{30,}"/, s[1]);
+    assert.match(s[0], /<details><summary>Qué resuelve<\/summary><dl><div><dt>Decide<\/dt><dd>[^<]+<\/dd><\/div><div><dt>Mide<\/dt><dd>[^<]+<\/dd><\/div><\/dl><\/details>/, s[1]);
+    assert.match(s[0], /<span class="mk-tag( is-real)?">(Ilustrativo · datos ficticios|Datos reales · ENVIPE 2026, INEGI)<\/span>/, s[1]);
   }
-  // seis micrográficas distintas (títulos únicos)
-  const titulos = svcs.map((s) => s[0].match(/<figcaption><b>([^<]+)<\/b>/)[1]);
-  assert.equal(new Set(titulos).size, 6);
-  assert.match(p, /Visualización ilustrativa · datos ficticios/);
+  assert.equal(svcs.filter((s) => s[0].includes('mk-tag is-real')).length, 1, 'una pieza de la galería con datos reales');
+  // cada gráfica del contenido tiene descripción accesible y nota de fuente o de carácter ilustrativo
+  const main = p.slice(p.indexOf('<main'), p.indexOf('</main>'));
+  for (const m of main.matchAll(/<svg viewBox[^>]*>/g)) if (!/aria-hidden="true"/.test(m[0])) assert.match(m[0], /role="img" aria-label="[^"]+"/);
+  for (const f of main.matchAll(/<figure class="mk-fr[^"]*"[\s\S]*?<\/figure>/g)) assert.match(f[0], /<p class="mk-nota( is-real)?">(Ilustrativo · datos ficticios|Fuente:|Margen de error teórico|ENVIPE 2026)/);
   assert.match(p, /Ejemplos ilustrativos con datos ficticios/);
-  assert.equal((p.match(/<div class="svc" data-open=/g) || []).length, 8, 'ocho preguntas frecuentes');
+  assert.equal((p.match(/<details class="mk-faq"/g) || []).length, 8, 'ocho preguntas frecuentes');
+  assert.ok(!/entrevista-vivienda|<picture|<img [^>]*opt\//.test(main), 'sin fotografías');
+  assert.ok(!/<ul|<ol class="(?!mk-tree|mk-proc)/.test(main.replace(/<ol class="mk-(tree|proc)"/g, '')), 'sin listas de texto repetitivas');
+});
+
+test('Datos reales: ENVIPE 2026 sin modificar y margen de error calculado', () => {
+  const X = JSON.parse(read('tools/publicaciones/que-preocupa-a-mexico/explorador.json'));
+  const nac = X.data.Nacional;
+  for (const t of X.topics) assert.ok(p.includes(`>${nac[t].toFixed(1)}%</text>`), t);
+  for (const t of X.topics.slice(0, 6)) {
+    const [a, b] = X.precision.Nacional[t].ic;
+    assert.ok(p.includes(`>${a.toFixed(1)}–${b.toFixed(1)}</text>`), 'IC ' + t);
+  }
+  assert.match(p, /no son cifras oficiales del INEGI/);
+  assert.match(p, /Fuente: INEGI, ENVIPE 2026/);
+  for (const [n, v] of [[400, 4.9], [1000, 3.1], [2000, 2.2]]) assert.ok(p.includes(`>${n.toLocaleString('en-US')}: ±${v}</text>`), 'margen ' + n);
+  assert.ok(Math.abs(1.96 * Math.sqrt(0.25 / 1000) * 100 - 3.1) < 0.05);
+  assert.match(p, /href="\/publicaciones\/que-preocupa-a-mexico" data-ev="servicio" data-loc="im-ejemplo"/);
+});
+
+test('Dirección visual: marfil, Source Serif 4, paleta complementaria solo en gráficas y solo en esta página', () => {
+  const css = read('assets/css/mercados.css');
+  assert.match(css, /body\.mk\{--mk-bg:#F3F0E9/);
+  assert.match(css, /@font-face\{font-family:'Source Serif 4'[^}]*source-serif-4-latin-400-normal\.woff2/);
+  assert.match(css, /\.mk h1,\.mk h2\{color:var\(--mineral\)/);
+  const py = read('tools/mercados.py');
+  for (const c of ['#377D86', '#82AD9A', '#E2AD73', '#9989B5', '#BF7563']) assert.ok(py.includes(c), c);
+  assert.match(p, /<body class="pg mk">/);
+  for (const f of ['index.html', 'encuestas-electorales.html', 'publicaciones.html', '404.html', 'aviso-de-privacidad.html', 'publicaciones/que-preocupa-a-mexico.html'])
+    assert.ok(!read(f).includes('mercados.css'), 'mercados.css solo en esta página: ' + f);
+  assert.ok(!/servicios\.css/.test(p), 'no depende de los estilos de /encuestas-electorales');
 });
 
 test('Sin afirmaciones inventadas: ni precios, ni plazos, ni clientes, ni certificaciones', () => {
@@ -87,14 +117,14 @@ test('Sin afirmaciones inventadas: ni precios, ni plazos, ni clientes, ni certif
   const ee = read('encuestas-electorales.html');
   for (const c of ['18', '21', '5']) assert.match(ee, new RegExp(`data-count="${c}"`));
   for (const c of ['7,200', '600']) assert.ok(ee.includes(c), c);
-  assert.match(texto, /no son estudios de mercado/);
+  assert.match(texto, /No son estudios de mercado/);
 });
 
 test('Conversión: Cotiza con el servicio preseleccionado, WhatsApp con código IM y barra móvil', () => {
   const cot = [...p.matchAll(/<a [^>]*data-modal[^>]*>/g)].map((m) => m[0]);
-  assert.ok(cot.length >= 6);
+  assert.ok(cot.length >= 5);
   for (const a of cot) { assert.match(a, /data-servicio="Investigación de mercados"/, a); assert.match(a, /data-ev="cotiza"/); assert.match(a, /data-loc="[a-z-]+"/); }
-  for (const loc of ['im-hero', 'im-medio', 'im-faq', 'im-cierre']) assert.ok(p.includes(`data-loc="${loc}"`), loc);
+  for (const loc of ['im-hero', 'im-medio', 'im-cierre']) assert.ok(p.includes(`data-loc="${loc}"`), loc);
   const wa = [...p.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map((m) => m[1]);
   assert.ok(wa.length >= 6);
   for (const u of wa) assert.match(decodeURIComponent(u), /^https:\/\/wa\.me\/971528903027\?text=.*\[IM-[A-Z]+\]$/);
@@ -132,6 +162,5 @@ test('Enlaces internos: inicio, pie, publicaciones y recursos locales existentes
   assert.match(p, /href="\/publicaciones"/); assert.match(p, /href="\/encuestas-electorales"/);
   for (const m of p.matchAll(/(?:src|href|srcset)="(\/assets\/[^" ]+)"/g)) assert.ok(fs.existsSync(path.join(root, m[1])), m[1]);
   assert.match(p, /<link rel="stylesheet" href="\/assets\/css\/mercados\.css">/);
-  assert.ok(!/class="[^"]*pub-lectura|--marfil|#F3F0E9/.test(p + read('assets/css/mercados.css')), 'sin el sistema editorial marfil');
   assert.match(read('sitemap.xml'), /<loc>https:\/\/sinsesgo\.com\/investigacion-de-mercados<\/loc>/);
 });

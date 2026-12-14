@@ -55,5 +55,5 @@ En GA4 (Administrar): registrar como dimensiones personalizadas de evento `cta_l
 
 ## Investigación de mercados (`/investigacion-de-mercados`)
 
-- No añade eventos: usa `quote_start`, `quote_step`, `generate_lead`, `whatsapp_click`, `email_click` y `service_link_click`, con `cta_location` `im-hero`, `im-medio`, `im-faq`, `im-cierre` e `im-publicaciones`. WhatsApp lleva el código de origen `[IM-…]`.
+- No añade eventos: usa `quote_start`, `quote_step`, `generate_lead`, `whatsapp_click`, `email_click` y `service_link_click`, con `cta_location` `im-hero`, `im-medio`, `im-cierre`, `im-ejemplo` e `im-publicaciones`. WhatsApp lleva el código de origen `[IM-…]`.
 - Los botones «Cotiza» de la página llevan `data-servicio="Investigación de mercados"`. Ese atributo solo preselecciona la opción en el modal y **no** se envía a la capa de datos.
