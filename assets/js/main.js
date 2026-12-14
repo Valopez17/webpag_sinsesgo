@@ -18,7 +18,7 @@
   else if(a.dataset.ev==='servicio')window.SSTrack('service_link_click',{cta_location:loc,link_url:h})},true);
  // ubicación (y entidad, si la hay) del último CTA «Cotiza» usado, para atribuir quote_start y generate_lead
  window.SSLoc='';window.SSEnt='';
- document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-modal]');if(a){window.SSLoc=a.dataset.loc||'sin-ubicacion';window.SSEnt=a.dataset.entidad||''}},true);
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-modal]');if(a){window.SSLoc=a.dataset.loc||'sin-ubicacion';window.SSEnt=a.dataset.entidad||'';window.SSSvc=a.dataset.servicio||''}},true);
 })();
 
 // 1) Entradas animadas (titulares por palabra, bloques y grupos en cascada)
@@ -157,18 +157,23 @@
  if(!d||typeof d.showModal!=='function')return;
  var f=document.getElementById('mf'),panes=[].slice.call(d.querySelectorAll('.mdl-pane')),n=document.getElementById('mdl-n'),
   q=document.getElementById('mdl-q'),sub=document.getElementById('mdl-sub'),nx=document.getElementById('mdl-next'),bk=document.getElementById('mdl-back'),ok=document.getElementById('mdl-ok'),
-  Q=['¿Qué quieres entender?','¿Para qué ámbito?','¿Cómo te contactamos?'],step=0,last=null,busy=false,mw=window.SSForm?new window.SSForm.Widget(document.getElementById('ts-mf')):null;
+  Q=['¿Qué quieres entender?','¿Para qué ámbito?','¿Cómo te contactamos?'],QM='¿Qué cobertura necesitas?',step=0,last=null,busy=false,mw=window.SSForm?new window.SSForm.Widget(document.getElementById('ts-mf')):null;
  function valid(){
   if(step<2)return !!f.querySelector('.mdl-pane[data-step="'+(step+1)+'"] input:checked');
   return !!f.n.value.trim()&&/\S+@\S+\.\S+/.test(f.e.value)}
  // Entidad elegida en el formulario (opcional): clave para medición agregada, nombre para el correo
  function ent(){var o=f.ent&&f.ent.options[f.ent.selectedIndex];return o&&o.getAttribute('data-c')||''}
- function show(i,focus){step=i;if(i===2&&mw)mw.ensure().catch(function(){});panes.forEach(function(p,k){p.hidden=k!==i});
-  n.textContent=(i+1)+' DE 3';q.textContent=Q[i];sub.hidden=i>0;ok.textContent='';
+ // Investigación de mercados: el paso 2 pregunta por cobertura (nacional, regional, estatal, ciudad) en lugar de ámbito electoral
+ function mk(){var c=f.querySelector('input[name=s]:checked');return !!c&&c.value==='Investigación de mercados'}
+ function scopes(){var m=mk();[].forEach.call(f.querySelectorAll('.mdl-pane[data-step="2"] .opts[data-set]'),function(g){var on=(g.getAttribute('data-set')==='im')===m;
+   if(!on)[].forEach.call(g.querySelectorAll('input:checked'),function(x){x.checked=false});g.hidden=!on})}
+ function show(i,focus){step=i;scopes();if(i===2&&mw)mw.ensure().catch(function(){});panes.forEach(function(p,k){p.hidden=k!==i});
+  n.textContent=(i+1)+' DE 3';q.textContent=i===1&&mk()?QM:Q[i];sub.hidden=i>0;ok.textContent='';
   bk.hidden=i===0;nx.firstChild.nodeValue=i===2?'Enviar ':'Continuar ';nx.disabled=!valid();
   if(focus)q.focus()}
  function open(){last=document.activeElement;f.reset();if(mw)mw.reset();
   if(f.ent&&window.SSEnt){var op=f.ent.querySelector('option[data-c="'+window.SSEnt+'"]');if(op)f.ent.value=op.value}
+  if(window.SSSvc){var sv0=f.querySelector('input[name=s][value="'+window.SSSvc+'"]');if(sv0)sv0.checked=true}
   show(0,false);window.SSTrack('quote_start',{form_id:'modal',cta_location:window.SSLoc||'sin-ubicacion',state_code:window.SSEnt});d.showModal();document.documentElement.classList.add('mdl-open');q.focus()}
  function close(){d.close()}
  d.addEventListener('close',function(){if(!document.querySelector('dialog[open]'))document.documentElement.classList.remove('mdl-open');if(last&&last.focus)last.focus()});

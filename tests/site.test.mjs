@@ -100,7 +100,7 @@ test('sitemap.xml y robots.txt', () => {
   assert.match(sm, /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
   const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   // páginas fijas + publicaciones (las agrega tools/build_publicaciones.py; ver tests/publicaciones.test.mjs)
-  assert.deepEqual(locs.filter((u) => !u.startsWith('https://sinsesgo.com/publicaciones')), ['https://sinsesgo.com/', 'https://sinsesgo.com/encuestas-electorales', 'https://sinsesgo.com/aviso-de-privacidad']);
+  assert.deepEqual(locs.filter((u) => !u.startsWith('https://sinsesgo.com/publicaciones')), ['https://sinsesgo.com/', 'https://sinsesgo.com/encuestas-electorales', 'https://sinsesgo.com/investigacion-de-mercados', 'https://sinsesgo.com/aviso-de-privacidad']);
   const file = (u) => { const p = new URL(u).pathname; return p === '/' ? 'index.html' : p.slice(1) + '.html'; }; // html_handling por defecto: foo.html -> /foo
   for (const u of locs) assert.ok(fs.existsSync(path.join(root, file(u))), u);
   const rb = read('robots.txt');

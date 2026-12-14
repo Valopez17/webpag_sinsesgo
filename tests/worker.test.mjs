@@ -222,3 +222,16 @@ test('Entidad opcional: se acepta una de las 32 (o «Varias entidades o nacional
   await call(req(good()), env);
   assert.ok(!/Entidad/.test(sent[0].text), 'sin entidad no aparece la fila');
 });
+
+test('Investigación de mercados: interés y cobertura propios se aceptan y llegan en el correo; valores ajenos no', async () => {
+  for (const scope of ['Nacional', 'Varias entidades o regional', 'Estatal', 'Ciudad o municipio', 'Aún no lo sé']) {
+    __test.hits.clear();
+    const { env, sent } = mkEnv();
+    const { res } = await call(req({ ...good(), interest: 'Investigación de mercados', scope }), env);
+    assert.equal(res.status, 200, scope);
+    assert.ok(sent[0].text.includes('Investigación de mercados') && sent[0].text.includes(scope), scope);
+  }
+  const { env } = mkEnv();
+  const { res } = await call(req({ ...good(), interest: 'Estudio de mercado' }), env);
+  assert.equal(res.status, 422);
+});

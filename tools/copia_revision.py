@@ -2,6 +2,7 @@
 """Copia de revisión autocontenida de una publicación (un solo archivo .html).
 
 Uso: python3 tools/copia_revision.py <slug> <salida.html>
+     python3 tools/copia_revision.py investigacion-de-mercados.html <salida.html>   (otra página del sitio, por ruta)
 
 Incluye en el propio archivo todo lo que la página necesita para verse sin conexión:
 hojas de estilo, scripts, tipografías (Manrope e Instrument Serif, OFL, de tools/fonts),
@@ -31,7 +32,8 @@ def leer(ruta):
 
 
 def main(slug, salida):
-    s = leer('publicaciones/%s.html' % slug)
+    pagina = slug if slug.endswith('.html') else 'publicaciones/%s.html' % slug
+    s = leer(pagina)
     fuentes = os.path.join(ROOT, 'tools', 'fonts')
     fontface = ''.join("@font-face{font-family:%s;src:url(%s) format('truetype');%s}" % (fam, data_uri('tools/fonts/' + f), extra)
                        for fam, f, extra in [("'Manrope'", 'Manrope-wght.ttf', 'font-weight:200 800'),
@@ -40,11 +42,13 @@ def main(slug, salida):
                        if os.path.exists(os.path.join(fuentes, f)))
     def css_local(texto):
         # tipografías propias referidas desde la hoja de estilos (p. ej., Source Serif 4)
-        return re.sub(r'url\((/assets/fonts/[^)]+)\)', lambda m: 'url(%s)' % data_uri(m.group(1)), texto)
-    for css in ['styles.css', 'publicaciones.css']:
+        texto = re.sub(r'url\((/assets/fonts/[^)]+)\)', lambda m: 'url(%s)' % data_uri(m.group(1)), texto)
+        # fotografías de fondo del sitio (solo las usa el inicio): se cargan de sinsesgo.com
+        return re.sub(r'url\("?\.\./(img/[^")]+)"?\)', lambda m: 'url("https://sinsesgo.com/assets/%s")' % m.group(1), texto)
+    for css in ['styles.css', 'publicaciones.css', 'servicios.css', 'mercados.css']:
         s = s.replace('<link rel="stylesheet" href="/assets/css/%s">' % css, '<style>%s</style>' % css_local(leer('assets/css/' + css)))
     s = s.replace('</head>', '<style>%s</style>\n</head>' % fontface, 1)
-    for js in ['main.js', 'publicaciones.js']:
+    for js in ['main.js', 'publicaciones.js', 'servicios.js']:
         s = re.sub(r'<script src="/assets/js/%s"[^>]*></script>' % re.escape(js), lambda m: '<script>%s</script>' % leer('assets/js/' + js), s)
     # sin medición en la copia de revisión
     s = re.sub(r'<!-- Google Tag Manager -->.*?<!-- End Google Tag Manager -->', '', s, flags=re.S)
@@ -58,10 +62,13 @@ def main(slug, salida):
         if ruta.startswith('/assets/') and ext in MIME and os.path.isfile(local):
             return '%s"%s"' % (attr, data_uri(ruta))
         return '%s"https://sinsesgo.com%s"' % (attr, ruta)
+    # <picture>: se conserva solo la imagen principal (incrustada); las variantes srcset no hacen falta sin conexión
+    s = re.sub(r'<source [^>]*srcset="/assets/[^>]*>', '', s)
+    s = re.sub(r' srcset="/assets/[^"]*"', '', s)
     s = re.sub(r'((?:href|src)=)"(/[^"/][^"]*)"', recurso, s)
     s = s.replace('href="/"', 'href="https://sinsesgo.com/"')
     s = s.replace('loading="lazy"', '')  # todo está incrustado: nada que diferir
-    s = s.replace('<meta charset="utf-8">', '<!-- Copia de revisión de /publicaciones/%s: estilos, scripts, tipografías, imágenes y descargas incluidos; sin GTM -->\n<meta charset="utf-8">' % slug, 1)
+    s = s.replace('<meta charset="utf-8">', '<!-- Copia de revisión de /%s: estilos, scripts, tipografías, imágenes y descargas incluidos; sin GTM -->\n<meta charset="utf-8">' % pagina[:-5], 1)
     with open(salida, 'w', encoding='utf-8') as f:
         f.write(s)
     print(salida, len(s))
