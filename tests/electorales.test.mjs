@@ -14,7 +14,7 @@ const sec = (id) => { const i = main.indexOf(id); return main.slice(i, main.inde
 test('Estructura aprobada: once bloques en orden, un solo H1 visible', () => {
   assert.equal((p.match(/<h1[\s>]/g) || []).length, 1);
   assert.match(p, /<h1 id="h-t">Encuestas electorales en México<\/h1>/);
-  const orden = ['class="ee-hero"', 'class="ee-cifras"', 'id="estudios"', 'id="que-medimos"', 'class="sv-specs"', 'class="sv-map"', 'id="experiencia"', 'id="metodologia-electoral"', 'id="md-t"', 'id="preguntas"', 'id="contacto"'];
+  const orden = ['class="ee-hero"', 'class="ee-cifras"', 'id="estudios"', 'id="que-medimos"', 'class="sv-specs"', 'class="sv-map"', 'id="experiencia"', 'id="metodologia-electoral"', 'id="que-recibes"', 'id="md-t"', 'id="preguntas"', 'id="contacto"'];
   const pos = orden.map((s) => main.indexOf(s));
   assert.ok(pos.every((n, i) => n > -1 && (i === 0 || n > pos[i - 1])), 'orden: ' + pos.join(','));
   assert.match(p, /<body class="pg ee">/);
@@ -62,14 +62,35 @@ test('Tabla de muestras y márgenes: se conserva íntegra (rangos, leyenda y not
   assert.match(s, /<p class="note">También hacemos seguimiento periódico con diseños comparables entre mediciones\. Márgenes bajo muestreo aleatorio simple y máxima variabilidad; cada ficha metodológica reporta el margen efectivo de su diseño\.<\/p>/);
 });
 
-test('Experiencia: solo proyectos documentados', () => {
+test('Experiencia: composición de producción (7,200 en 120 casillas y 18k+, 21k+, 5k+) y municipales 2024 sin duplicar', () => {
   const s = sec('id="experiencia"');
-  assert.match(s, /<p class="ee-xp-n">7,200<\/p>/);
-  assert.match(s, /120 casillas · Gubernatura de Zacatecas/);
-  assert.equal((s.match(/<rect /g) || []).length, 120, 'una marca por casilla');
-  assert.deepEqual([...s.matchAll(/<h3>([^<]+)<\/h3>/g)].map((m) => m[1]), ['Fresnillo, Zacatecas', 'Villanueva, Zacatecas', 'Zacatecas (capital)']);
-  assert.equal((s.match(/<b>600<\/b> entrevistas/g) || []).length, 3);
+  const prod = read('tools/plantillas/encuestas-electorales.html');
+  assert.match(s, /class="sv-cgrid"/);
+  assert.match(s, /<article class="case hero" data-r>[\s\S]*?<p class="fig" data-count="7200">7,200<\/p><p class="lbl">cuestionarios en 120 casillas electorales<\/p>/);
+  assert.match(s, /<div id="sv-casillas" aria-hidden="true"><\/div>/);
+  for (const [c, n, l] of [['c2', 18, 'entrevistas presenciales en vivienda'], ['c3', 21, 'entrevistas telefónicas automatizadas'], ['c4', 5, 'personas en campo']])
+    assert.match(s, new RegExp(`<article class="case ${c} agg" data-r>[\\s\\S]*?data-count="${n}">${n}</span><span class="u">k\\+</span></p><p class="lbl">${l}</p>`));
+  const mun = s.match(/<div class="ee-mun">[\s\S]*?<\/div>/)[0];
+  assert.deepEqual([...mun.matchAll(/<b>([^<]+)<\/b>/g)].map((m) => m[1]), ['Fresnillo, Zacatecas', 'Villanueva, Zacatecas', 'Zacatecas (capital)']);
+  assert.equal((mun.match(/600 entrevistas/g) || []).length, 3);
+  assert.ok(!/7,200|18k|21k/.test(mun), 'los municipales no repiten cifras');
   assert.ok(!/clientes|casos de éxito|certificad|aciert/i.test(s));
+  assert.ok(prod.includes('{{MUNICIPALES}}'));
+});
+
+test('Metodología: tres modalidades con «Ideal para»; Qué recibes: portada y cuatro visualizaciones ilustrativas', () => {
+  const m = sec('id="metodologia-electoral"');
+  const modos = [...m.matchAll(/<article class="ee-modo ee-modo-([a-z]+)">[\s\S]*?<h3>([^<]+)<\/h3>[\s\S]*?<p class="ee-ideal"><b>Ideal para:<\/b>/g)].map((x) => x[2]);
+  assert.deepEqual(modos, ['Presencial en vivienda', 'Telefónica automatizada', 'Electrónica / WhatsApp']);
+  const r = sec('id="que-recibes"');
+  assert.match(r, /<h2 id="qr-t">Qué recibes\.<\/h2>/);
+  assert.match(r, /<figure class="ee-qr-cov">[\s\S]*?Informe ejecutivo/);
+  const paneles = [...r.matchAll(/<figure class="ee-qr-p"><figcaption><span>(\d\d) \/ ([^<]+)<\/span><\/figcaption>[\s\S]*?<p class="ee-qr-ilu">(Ilustrativo[^<]*)<\/p><\/figure>/g)].map((x) => x[2]);
+  assert.deepEqual(paneles, ['Gráficas de resultados', 'Ficha metodológica', 'Tabulados', 'Base de datos anonimizada']);
+  assert.match(r, /<h3>Entregables adicionales<\/h3>/);
+  assert.match(r, /Análisis territorial y cartografía/);
+  assert.equal((r.match(/<ul class="ee-inc">[\s\S]*?<\/ul>/)[0].match(/<li>/g) || []).length, 7);
+  assert.match(r, /data-modal data-ev="cotiza" data-loc="ee-entregables"/);
 });
 
 test('México, en datos: enlaces a las dos investigaciones con sus gráficas originales', () => {

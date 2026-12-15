@@ -136,8 +136,8 @@ def cot_ee(loc):
 page = open(os.path.join(TPL, 'encuestas-electorales.html'), encoding='utf-8').read()
 for k, v in {'{{HEADER}}': header, '{{FOOTER}}': footer, '{{MBAR}}': mbar, '{{DIALOGS}}': dialogs, '{{ROWS}}': ROWS, '{{FAQ}}': faqh,
              '{{TILEMAP_SVG}}': TILEMAP_SVG, '{{TILEMAP_JSON}}': TILEMAP_JSON, '{{TILEMAP_LEGEND}}': LEGEND, '{{CTA_MAPA}}': CTA_MAPA, '{{DIRECTORIO}}': DIRECTORIO,
-             '{{HERO_VIZ}}': EE.heroe(), '{{ESTUDIOS}}': EE.estudios(), '{{MEDIMOS}}': EE.medimos(), '{{EXPERIENCIA}}': EE.experiencia(),
-             '{{METODO}}': EE.metodo(INC_EE, OPT_EE), '{{DATOS}}': EE.mexico_en_datos(root),
+             '{{HERO_VIZ}}': EE.heroe(), '{{ESTUDIOS}}': EE.estudios(), '{{MEDIMOS}}': EE.medimos(), 
+             '{{METODO}}': EE.metodo(), '{{RECIBES}}': EE.recibes(INC_EE, OPT_EE), '{{MUNICIPALES}}': EE.municipales(), '{{DATOS}}': EE.mexico_en_datos(root),
              '{{COT_HERO}}': cot_ee('hero'), '{{COT_END}}': cot_ee('cierre'), '{{WA_END}}': wa('CIERRE', 'btn ee-wa')}.items():
     assert k in page, k
     page = page.replace(k, v)

@@ -225,24 +225,13 @@ def medimos():
 
 
 # ------------------------------------------------------------------ experiencia documentada
-def casillas():
-    b = ''.join('<rect x="%d" y="%d" width="14" height="14" rx="2" fill="%s"/>' % ((i % 20) * 19, (i // 20) * 19, MINERAL) for i in range(120))
-    return svg(20 * 19 - 5, 6 * 19 - 5, b, '120 casillas en la muestra de la encuesta de salida de 2021 en Zacatecas.', 'ee-cas')
-
-
 PROYECTOS = [('Fresnillo, Zacatecas', 'Presencial en vivienda'), ('Villanueva, Zacatecas', 'Presencial en vivienda'), ('Zacatecas (capital)', 'Telefónica automatizada')]
 
 
-def experiencia():
-    rows = ''.join(('<li><div><h3>%s</h3><p>%s</p></div>'
-                    '<span class="ee-pj-n"><b>600</b> entrevistas</span><span class="ee-pj-b" aria-hidden="true"><i style="--w:%.2f%%"></i></span></li>') % (esc(l), esc(m), 600 / 7200 * 100)
-                   for l, m in PROYECTOS)
-    return ('<div class="ee-xp">'
-            '<article class="ee-xp-f"><p class="ee-k2">2021 · Encuesta de salida</p><p class="ee-xp-n">7,200</p>'
-            '<p class="ee-xp-l">cuestionarios en 120 casillas · Gubernatura de Zacatecas</p>' + casillas() +
-            '<p class="ee-xp-s">Cada cuadro, una casilla. Remuestreo bootstrap.</p></article>'
-            '<div class="ee-xp-r"><p class="ee-k2">2024 · Encuestas municipales</p><ol class="ee-pj">' + rows + '</ol>'
-            '<p class="ee-xp-s">Presenciales: muestreo polietápico estratificado.</p></div></div>')
+def municipales():
+    return ('<div class="ee-mun"><p class="ee-mun-k">Estudios municipales · 2024</p><ul>'
+            + ''.join('<li><b>%s</b><span>600 entrevistas · %s</span></li>' % (esc(l), esc(m.lower())) for l, m in PROYECTOS)
+            + '</ul><p class="ee-mun-n">Presenciales: muestreo polietápico estratificado.</p></div>')
 
 
 # ------------------------------------------------------------------ metodología y entregables
@@ -254,48 +243,99 @@ MODOS = [
     ('telefono', 'Telefónica automatizada', 'Marcación automatizada a fijos y móviles, con preguntas grabadas en voz sintética.',
      ['Números al azar', 'Filtrado de contestadoras', 'Verificación de residencia'],
      'mediciones frecuentes y resultados rápidos.'),
+    # NUEVA (indicada por Sin Sesgo el 15 dic 2026): textos pendientes de validación; no es una muestra probabilística
+    ('electronica', 'Electrónica / WhatsApp', 'Cuestionario en línea que se responde desde el celular, con enlace enviado por WhatsApp.',
+     ['Enlace directo al cuestionario', 'Respuesta desde cualquier dispositivo', 'Seguimiento de la tasa de respuesta'],
+     'consultas ágiles a poblaciones conectadas.'),
 ]
 
 ICONO_MODO = {
     'vivienda': '<path d="M5 15 16 6l11 9"/><path d="M8 13v13h16V13"/><path d="M13.5 26v-7h5v7"/>',
     'telefono': '<rect x="10" y="4" width="12" height="24" rx="2.5"/><path d="M14 23.5h4"/><path d="M25 10a6 6 0 0 1 0 8M28 7a10 10 0 0 1 0 14"/>',
+    'electronica': '<path d="M16 5a11 11 0 0 0-9.6 16.4L5 27l5.8-1.4A11 11 0 1 0 16 5z"/><path d="M11 14h10M11 18h6"/>',
 }
 
 # Entregables adicionales: pictograma y color de acento (paleta de visualización, sobre fondo tinta)
 EXTRA = {
-    'Presentación de resultados': ('#E89A86', '<rect x="5" y="7" width="26" height="17" rx="1.5"/><path d="M18 24v5M13 29h10"/><path d="M11 19v-3M16 19v-6M21 19v-4M26 19v-8"/>'),
-    'Cruces avanzados': ('#6CC1BB', '<rect x="5" y="6" width="26" height="24" rx="1.5"/><path d="M5 14h26M5 22h26M14 6v24M23 6v24"/><rect x="14" y="14" width="9" height="8" fill="currentColor" stroke="none" opacity=".55"/>'),
-    'Análisis territorial y cartografía': ('#D9B34C', '<path d="M12 6l6 3.5v7L12 20l-6-3.5v-7z"/><path d="M24 6l6 3.5v7L24 20l-6-3.5"/><path d="M18 16.5l6 3.5v7L18 30.5l-6-3.5v-7"/>'),
-    'Tablero interactivo': ('#B1C8DB', '<rect x="4" y="6" width="28" height="24" rx="1.5"/><path d="M4 12h28"/><path d="M9 25l5-6 4 3 6-7 4 4"/><circle cx="8" cy="9" r=".9" fill="currentColor"/>'),
-    'Comparación entre mediciones': ('#D8A8B5', '<path d="M5 29h26"/><rect x="8" y="15" width="6" height="14"/><rect x="15" y="9" width="6" height="20" fill="currentColor" stroke="none" opacity=".55"/><rect x="24" y="12" width="5" height="17"/>'),
+    'Presentación de resultados': (MINERAL, '<rect x="5" y="7" width="26" height="17" rx="1.5"/><path d="M18 24v5M13 29h10"/><path d="M11 19v-3M16 19v-6M21 19v-4M26 19v-8"/>'),
+    'Cruces avanzados': (PETROLEO, '<rect x="5" y="6" width="26" height="24" rx="1.5"/><path d="M5 14h26M5 22h26M14 6v24M23 6v24"/><rect x="14" y="14" width="9" height="8" fill="currentColor" stroke="none" opacity=".55"/>'),
+    'Análisis territorial y cartografía': ('#B08A22', '<path d="M12 6l6 3.5v7L12 20l-6-3.5v-7z"/><path d="M24 6l6 3.5v7L24 20l-6-3.5"/><path d="M18 16.5l6 3.5v7L18 30.5l-6-3.5v-7"/>'),
+    'Tablero interactivo': ('#B4644A', '<rect x="4" y="6" width="28" height="24" rx="1.5"/><path d="M4 12h28"/><path d="M9 25l5-6 4 3 6-7 4 4"/><circle cx="8" cy="9" r=".9" fill="currentColor"/>'),
+    'Comparación entre mediciones': ('#22407E', '<path d="M5 29h26"/><rect x="8" y="15" width="6" height="14"/><rect x="15" y="9" width="6" height="20" fill="currentColor" stroke="none" opacity=".55"/><rect x="24" y="12" width="5" height="17"/>'),
 }
 
 
-def metodo(inc, opt):
-    def bloque(n, titulo, cuerpo, cls=''):
-        return ('<div class="ee-mb%s"><div class="ee-mb-h"><span class="ee-mb-n">%s</span><h3>%s</h3></div>%s</div>' % (cls, n, esc(titulo), cuerpo))
-
+def metodo():
     modos = ''
     for k, nombre, desc, xs, ideal in MODOS:
         modos += ('<article class="ee-modo ee-modo-%s">'
                   '<svg class="ee-modo-i" viewBox="0 0 32 32" aria-hidden="true" focusable="false">%s</svg>'
-                  '<h4>%s</h4><p>%s</p><ul>%s</ul>'
+                  '<h3>%s</h3><p>%s</p><ul>%s</ul>'
                   '<p class="ee-ideal"><b>Ideal para:</b> %s</p></article>') % (
             k, ICONO_MODO[k], esc(nombre), esc(desc), ''.join('<li>%s</li>' % esc(x) for x in xs), esc(ideal))
-    incl = ''.join('<li>%s</li>' % esc(x) for x in inc)
+    return '<div class="ee-modos">' + modos + '</div>'
+
+
+def _portada():
+    # Matriz 8 × 6 con un grupo resaltado en mostaza (motivo gráfico, sin datos)
+    hi = {2, 9, 10, 17, 18, 19, 26, 27, 35}
+    pts = ''.join('<circle cx="%d" cy="%d" r="9" fill="%s"/>' % ((i % 8) * 30 + 10, (i // 8) * 26 + 10, MOSTAZA if i in hi else '#5E6B78') for i in range(48))
+    return ('<figure class="ee-qr-cov"><div class="ee-qr-ch"><span>Informe ejecutivo</span><span>Sin Sesgo</span></div>'
+            '<p class="ee-qr-ct">Encuesta municipal de opinión.</p>'
+            '<svg viewBox="0 0 230 150" aria-hidden="true" focusable="false">' + pts + '</svg>'
+            '<figcaption>Resultados, interpretación y análisis estadístico.</figcaption></figure>')
+
+
+def _panel(n, titulo, cuerpo, etiqueta):
+    return ('<figure class="ee-qr-p"><figcaption><span>%s / %s</span></figcaption>%s<p class="ee-qr-ilu">%s</p></figure>' % (n, esc(titulo), cuerpo, etiqueta))
+
+
+def _graficas():
+    filas = [('A', 100, MINERAL), ('B', 71, '#C3CAD2'), ('C', 52, '#C3CAD2'), ('D', 30, '#C3CAD2')]
+    b = ''.join(t(0, 26 + i * 30, l, 14, INK, 500) + '<rect x="28" y="%d" width="%.1f" height="18" fill="%s"/>' % (12 + i * 30, w * 1.9, c) for i, (l, w, c) in enumerate(filas))
+    return ('<p class="ee-qr-pt">Distribución de respuestas</p>'
+            '<svg class="ee-qr-svg" viewBox="0 0 230 130" role="img" aria-label="Gráfica ilustrativa: barras de distribución de respuestas, sin datos reales." focusable="false">' + b + '</svg>')
+
+
+def _ficha():
+    filas = ['Universo de estudio', 'Diseño muestral', 'Levantamiento', 'Margen de error']
+    return ('<ul class="ee-qr-fi">' + ''.join('<li><span>%s</span><i%s></i></li>' % (esc(f), ' class="is-hi"' if f == 'Margen de error' else '') for f in filas) + '</ul>')
+
+
+def _tabulados():
+    th = ''.join('<th scope="col">%s</th>' % h for h in ('18–29', '30–49', '50+'))
+    rows = [('Aprueba', (41, 46, 52)), ('Desaprueba', (47, 44, 39)), ('No sabe', (12, 10, 9))]
+    tb = ''.join('<tr><th scope="row">%s</th>%s</tr>' % (r, ''.join('<td%s>%d%%</td>' % (' class="is-hi"' if (r, j) == ('Aprueba', 2) else '', v) for j, v in enumerate(vs))) for r, vs in rows)
+    return '<table class="ee-qr-tb"><thead><tr><th scope="col"><span class="vh">Respuesta</span></th>' + th + '</tr></thead><tbody>' + tb + '</tbody></table>'
+
+
+def _base():
+    cab = ('id', 'edad', 'p1', 'p2', 'pond')
+    filas = [('0001', 34, 4, 2, '0.97'), ('0002', 52, 5, 1, '1.12'), ('0003', 27, 3, 3, '0.88'), ('0004', 61, 4, 2, '1.05')]
+    return ('<table class="ee-qr-db"><thead><tr>' + ''.join('<th scope="col">%s</th>' % c for c in cab) + '</tr></thead><tbody>'
+            + ''.join('<tr>' + ''.join('<td>%s</td>' % v for v in f) + '</tr>' for f in filas) + '</tbody></table>'
+            '<p class="ee-qr-pn">Sin nombres, teléfonos ni domicilios.</p>')
+
+
+def recibes(inc, opt):
+    ilu = 'Ilustrativo · datos ficticios'
+    comp = ('<div class="ee-qr">' + _portada()
+            + '<div class="ee-qr-g">'
+            + _panel('01', 'Gráficas de resultados', _graficas(), ilu)
+            + _panel('02', 'Ficha metodológica', _ficha(), 'Ilustrativo')
+            + _panel('03', 'Tabulados', _tabulados(), ilu)
+            + _panel('04', 'Base de datos anonimizada', _base(), ilu)
+            + '</div></div>')
+    incl = '<div class="ee-inc-w"><h3>Incluido en cada estudio</h3><ul class="ee-inc">' + ''.join('<li>%s</li>' % esc(x) for x in inc) + '</ul></div>'
     extra = ''
     for x in opt:
         col, ic = EXTRA[x]
         extra += ('<li style="--ac:%s"><svg viewBox="0 0 36 36" aria-hidden="true" focusable="false">%s</svg><span>%s</span></li>' % (col, ic, esc(x)))
-    return ('<div class="ee-met">'
-            + bloque('01', 'Cómo levantamos la información', '<div class="ee-modos">' + modos + '</div>')
-            + bloque('02', 'Incluido en cada estudio', '<ul class="ee-inc">' + incl + '</ul>')
-            + bloque('03', 'Entregables adicionales',
-                     '<div class="ee-extra"><ul>' + extra + '</ul>'
-                     '<div class="ee-extra-f"><p>Se suman según el alcance de tu estudio.</p>'
-                     '<a class="ee-extra-a" href="/#contacto" data-modal data-ev="cotiza" data-loc="ee-entregables" data-servicio="Encuestas preelectorales">'
-                     'Cotizar con entregables <i aria-hidden="true">→</i></a></div></div>', ' ee-mb-x')
-            + '</div>')
+    adic = ('<div class="ee-extra"><h3>Entregables adicionales</h3><ul>' + extra + '</ul>'
+            '<div class="ee-extra-f"><p>Se suman según el alcance de tu estudio.</p>'
+            '<a class="ee-extra-a" href="/#contacto" data-modal data-ev="cotiza" data-loc="ee-entregables" data-servicio="Encuestas preelectorales">'
+            'Cotizar con entregables <i aria-hidden="true">→</i></a></div></div>')
+    return comp + '<div class="ee-qr-b">' + incl + adic + '</div>'
 
 
 # ------------------------------------------------------------------ México, en datos
