@@ -128,6 +128,36 @@ def kicker(p, enlace=True, borrador=True):
     return '<p class="pub-k"><span class="serie">México, en datos</span>%s%s</p>' % (cat, d)
 
 
+def autores(p):
+    """Autoría de una publicación: un objeto o una lista de objetos {tipo, nombre, foto?}."""
+    a = p['autor']
+    return a if isinstance(a, list) else [a]
+
+
+def firma(p):
+    """Firma del artículo (encima del cuerpo): fotos, «Por …», fecha y botones de «me gusta» y compartir.
+    Los contadores los carga publicaciones.js desde /api/reacciones; sin JavaScript solo se ve la firma."""
+    A = autores(p)
+    fotos = ''.join(('<picture><source type="image/webp" srcset="/assets/img/autores/{f}-96.webp 1x, /assets/img/autores/{f}-192.webp 2x">'
+                     '<img src="/assets/img/autores/{f}-96.jpg" srcset="/assets/img/autores/{f}-192.jpg 2x" width="56" height="56" alt="" decoding="async"></picture>').format(f=a['foto'])
+                    for a in A if a.get('foto'))
+    nombres = [esc(a['nombre']) for a in A]
+    quien = nombres[0] if len(nombres) == 1 else ', '.join(nombres[:-1]) + ' y ' + nombres[-1]
+    f = p.get('fecha_publicacion')
+    fecha = ('<time datetime="%s">%s</time>' % (f, fecha_larga(f))) if publicada(p) else 'Borrador para revisión'
+    corazon = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3 4.4 13a4.9 4.9 0 0 1 0-7 4.8 4.8 0 0 1 6.9 0l.7.7.7-.7a4.8 4.8 0 0 1 6.9 0 '
+               '4.9 4.9 0 0 1 0 7z"/></svg>')
+    compartir = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/>'
+                 '<path d="m8.3 10.8 7.4-4.1M8.3 13.2l7.4 4.1"/></svg>')
+    return ('<div class="firma" data-firma="%s">'
+            '<div class="firma-a">%s<p><span class="firma-por">Por %s</span><span class="firma-fecha">%s</span></p></div>'
+            '<div class="firma-acc">'
+            '<button type="button" class="firma-b is-like" data-firma-like aria-pressed="false">%s<span class="firma-vh">Me gusta</span><span class="firma-n" data-firma-n="likes" hidden></span></button>'
+            '<button type="button" class="firma-b" data-firma-share>%s<span class="firma-vh">Compartir</span><span class="firma-n" data-firma-n="shares" hidden></span></button>'
+            '<span class="firma-msg" role="status" aria-live="polite"></span>'
+            '</div></div>') % (esc(p['slug']), ('<span class="firma-fotos">%s</span>' % fotos) if fotos else '', quien, fecha, corazon, compartir)
+
+
 def img_social(p):
     return '/assets/publicaciones/%s/portada.jpg' % p['slug']
 
@@ -207,7 +237,7 @@ for p in REG['publicaciones']:
     ARCH += [(s['id'] + '-redes.png', 'Gráfica %d para redes (PNG)' % s['n'], s['titulo']) for s in sociales if s['social']]
     files = ''.join('<li><a href="/%s%s" download data-ev="descarga" data-loc="pub-archivos"><b>%s</b><span>%s</span></a></li>' % (assets_rel, f, esc(t), esc(d)) for f, t, d in ARCH)
 
-    autor = p['autor']['nombre']
+    autor = ' y '.join(a['nombre'] for a in autores(p))
     hoy = D['corte']
     fpub = p.get('fecha_publicacion')
     cita = 'Sin Sesgo (%s). <em>%s</em>. México, en datos. %s. Consultado el [fecha].' % (fpub[:4] if fpub else 's. f.', esc(p['titulo']), url)
@@ -242,7 +272,8 @@ for p in REG['publicaciones']:
         ORG,
         {'@type': 'Article', '@id': url + '#article', 'headline': p['titulo'], 'description': p['descripcion'], 'inLanguage': 'es-MX',
          'mainEntityOfPage': url, 'url': url, 'image': {'@type': 'ImageObject', 'url': SITE + img_social(p), 'width': 1200, 'height': 630},
-         'author': {'@type': p['autor']['tipo'], 'name': autor, **({'url': SITE + '/'} if p['autor']['tipo'] == 'Organization' else {})},
+         'author': [{'@type': a['tipo'], 'name': a['nombre'], **({'url': SITE + '/'} if a['tipo'] == 'Organization' else {}),
+                     **({'image': SITE + '/assets/img/autores/%s-192.jpg' % a['foto']} if a.get('foto') else {})} for a in autores(p)],
          'publisher': {'@id': SITE + '/#organization'}, 'articleSection': CATS[p['categoria']]['nombre'], 'keywords': ', '.join(p['etiquetas']),
          'isPartOf': {'@type': 'CreativeWorkSeries', 'name': REG['serie'], 'url': SITE + '/publicaciones'},
          'isAccessibleForFree': True, 'citation': [f['url'] for f in fuentes],
@@ -256,14 +287,14 @@ for p in REG['publicaciones']:
         extra = '<meta property="article:published_time" content="%s">\n<meta property="article:modified_time" content="%s">\n<meta property="article:section" content="%s">\n' % (
             fpub, p['fecha_actualizacion'], CATS[p['categoria']]['nombre'])
     H, F, M, DG = chrome('PUB', 'false')
-    meta = ('<ul class="pub-meta"><li>Por <b>%s</b></li><li>%s</li><li>Fuentes consultadas al <time datetime="%s">%s</time></li><li>%d min de lectura</li>'
-            '<li><a href="#descargas">Datos y gráficas descargables</a></li></ul>') % (
-        esc(autor), ('Publicado el <time datetime="%s">%s</time>' % (fpub, fecha_larga(fpub))) if fpub else 'Borrador para revisión', hoy, fecha_larga(hoy), p['lectura_min'])
+    # Autoría y fecha de publicación van en la firma, encima del cuerpo del artículo
+    meta = ('<ul class="pub-meta"><li>Fuentes consultadas al <time datetime="%s">%s</time></li><li>%d min de lectura</li>'
+            '<li><a href="#descargas">Datos y gráficas descargables</a></li></ul>') % (hoy, fecha_larga(hoy), p['lectura_min'])
     page = TPL_ART
     for k, v in {'{{HEAD}}': head(p['titulo_seo'], p['descripcion'], url, SITE + img_social(p), p['imagen_alt'], ld, robots=None if publicada(p) else 'noindex, nofollow', extra=extra),
                  '{{GTM_NS}}': GTM_NS, '{{HEADER}}': H, '{{FOOTER}}': F, '{{MBAR}}': M, '{{DIALOGS}}': DG,
                  '{{CAT_URL}}': '/publicaciones#' + p['categoria'], '{{CAT}}': esc(CATS[p['categoria']]['nombre']), '{{TITULO_CORTO}}': esc(p['titulo'].split(':')[0]),
-                 '{{KICKER}}': kicker(p), '{{H1}}': esc(p['titulo']), '{{DEK}}': esc(p['entradilla']), '{{META}}': meta, '{{TOC}}': toc, '{{BODY}}': body,
+                 '{{KICKER}}': kicker(p), '{{H1}}': esc(p['titulo']), '{{DEK}}': esc(p['entradilla']), '{{META}}': meta, '{{TOC}}': toc, '{{FIRMA}}': firma(p), '{{BODY}}': body,
                  '{{HERO}}': figs.get('HERO', ''), '{{HERO_CAP}}': esc(p.get('hero_pie', '')), '{{CIFRAS}}': CIFRAS,
                  '{{SERVICIOS}}': SERVICIOS, '{{CONTINUIDAD}}': CONTINUIDAD}.items():
         assert k in page, k

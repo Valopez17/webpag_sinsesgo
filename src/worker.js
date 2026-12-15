@@ -7,6 +7,12 @@
  *
  * Secretos (solo en Cloudflare, nunca en el repositorio): TURNSTILE_SECRET_KEY.
  * Binding: EMAIL (send_email, restringido en wrangler.jsonc).
+ *
+ * /api/reacciones (contadores de «me gusta» y compartir de cada publicación):
+ *   GET ?slug=…  -> { ok, likes, shares }
+ *   POST { slug, accion: 'like' | 'unlike' | 'share' } (mismo origen, JSON, ≤ 256 bytes, límite por IP)
+ *   El slug debe corresponder a una publicación existente. Los contadores viven en el Durable Object
+ *   «Reacciones» (binding REACCIONES); no se guarda la IP ni ningún dato de la persona.
  */
 
 const FROM = { email: 'notificaciones@notify.sinsesgo.com', name: 'Sin Sesgo (sitio web)' };
@@ -268,6 +274,65 @@ async function handleContact(request, env) {
   return json({ ok: true });
 }
 
+// ---------- /api/reacciones ----------
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ACCIONES = ['like', 'unlike', 'share'];
+const RATE_R = { max: 30, windowMs: 10 * 60 * 1000, maxKeys: 5000 };
+const hitsR = new Map();
+function rateLimitedR(ip, now = Date.now()) {
+  if (hitsR.size > RATE_R.maxKeys) hitsR.clear();
+  const h = hitsR.get(ip);
+  if (!h || h.reset <= now) { hitsR.set(ip, { n: 1, reset: now + RATE_R.windowMs }); return false; }
+  h.n += 1;
+  return h.n > RATE_R.max;
+}
+
+async function handleReacciones(request, env) {
+  const url = new URL(request.url);
+  if (request.method !== 'GET' && request.method !== 'POST') return fail(405, 'method', {}, { Allow: 'GET, POST' });
+  if (!env.REACCIONES) return fail(503, 'unavailable');
+  let slug, accion = null;
+  if (request.method === 'GET') {
+    slug = url.searchParams.get('slug') || '';
+  } else {
+    if (!originAllowed(request, allowedHostnames(env))) return fail(403, 'origin');
+    if (!(request.headers.get('Content-Type') || '').toLowerCase().startsWith('application/json')) return fail(415, 'media');
+    const ip = request.headers.get('CF-Connecting-IP') || 'desconocida';
+    if (rateLimitedR(ip)) return fail(429, 'rate', {}, { 'Retry-After': '600' });
+    const raw = await readLimited(request, 256);
+    if (raw === null) return fail(413, 'bad');
+    let b; try { b = JSON.parse(raw); } catch { return fail(400, 'bad'); }
+    if (!b || typeof b !== 'object') return fail(400, 'bad');
+    slug = b.slug; accion = b.accion;
+    if (!ACCIONES.includes(accion)) return fail(400, 'bad');
+  }
+  if (typeof slug !== 'string' || slug.length > 80 || !SLUG_RE.test(slug)) return fail(400, 'bad');
+  // Solo publicaciones existentes: se comprueba contra los assets publicados
+  const pag = await env.ASSETS.fetch(new Request(url.origin + '/publicaciones/' + slug, { method: 'GET' }));
+  if (pag.status !== 200) return fail(404, 'notfound');
+  const stub = env.REACCIONES.get(env.REACCIONES.idFromName('publicaciones'));
+  const r = await stub.fetch('https://reacciones/', { method: 'POST', body: JSON.stringify({ slug, accion }) });
+  if (!r.ok) return fail(503, 'unavailable');
+  const d = await r.json();
+  return json({ ok: true, likes: d.likes, shares: d.shares });
+}
+
+/** Durable Object con los contadores (almacenamiento SQLite; una sola instancia para todas las publicaciones). */
+export class Reacciones {
+  constructor(state) { this.storage = state.storage; }
+  async fetch(request) {
+    const { slug, accion } = await request.json();
+    const kl = 'l:' + slug, ks = 's:' + slug;
+    let likes = (await this.storage.get(kl)) || 0;
+    let shares = (await this.storage.get(ks)) || 0;
+    if (accion === 'like') likes += 1;
+    else if (accion === 'unlike') likes = Math.max(0, likes - 1);
+    else if (accion === 'share') shares += 1;
+    if (accion) await this.storage.put({ [kl]: likes, [ks]: shares });
+    return new Response(JSON.stringify({ likes, shares }), { headers: { 'Content-Type': 'application/json' } });
+  }
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
@@ -275,10 +340,14 @@ export default {
       try { return await handleContact(request, env); }
       catch (err) { console.error('unhandled', err && err.name); return fail(500, 'config'); }
     }
+    if (pathname === '/api/reacciones') {
+      try { return await handleReacciones(request, env); }
+      catch (err) { console.error('reacciones', err && err.name); return fail(503, 'unavailable'); }
+    }
     if (pathname.startsWith('/api/')) return fail(404, 'notfound');
     return env.ASSETS.fetch(request);
   },
 };
 
 // Exportado solo para las pruebas.
-export const __test = { hits, RATE };
+export const __test = { hits, RATE, hitsR, RATE_R };

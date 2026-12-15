@@ -235,3 +235,64 @@ test('Investigación de mercados: interés y cobertura propios se aceptan y lleg
   const { res } = await call(req({ ...good(), interest: 'Estudio de mercado' }), env);
   assert.equal(res.status, 422);
 });
+
+// ---------- /api/reacciones ----------
+import { Reacciones } from '../src/worker.js';
+function mkReacciones({ existe = (p) => p === '/publicaciones/que-preocupa-a-mexico' } = {}) {
+  const mem = new Map();
+  const storage = { get: async (k) => mem.get(k), put: async (o) => { for (const [k, v] of Object.entries(o)) mem.set(k, v); } };
+  const obj = new Reacciones({ storage });
+  return {
+    mem,
+    env: {
+      ALLOWED_HOSTNAMES: 'sinsesgo.com,www.sinsesgo.com',
+      ASSETS: { fetch: async (req) => new Response('', { status: existe(new URL(req.url).pathname) ? 200 : 404 }) },
+      REACCIONES: { idFromName: (n) => n, get: () => ({ fetch: (u, init) => obj.fetch(new Request(u, init)) }) },
+    },
+  };
+}
+const reac = (env, { method = 'POST', body, origin = ORIGIN, ip = '203.0.113.9', qs = '', ct = 'application/json' } = {}) =>
+  worker.fetch(new Request('https://sinsesgo.com/api/reacciones' + qs, {
+    method, headers: { ...(origin ? { Origin: origin } : {}), 'Content-Type': ct, 'CF-Connecting-IP': ip },
+    ...(method === 'POST' ? { body: typeof body === 'string' ? body : JSON.stringify(body) } : {}),
+  }), env);
+
+test('reacciones: contar, quitar «me gusta» sin bajar de cero y compartir', async () => {
+  __test.hitsR.clear();
+  const { env, mem } = mkReacciones();
+  const s = 'que-preocupa-a-mexico';
+  let r = await (await reac(env, { method: 'GET', qs: '?slug=' + s })).json();
+  assert.deepEqual(r, { ok: true, likes: 0, shares: 0 });
+  await reac(env, { body: { slug: s, accion: 'like' } });
+  await reac(env, { body: { slug: s, accion: 'like' } });
+  await reac(env, { body: { slug: s, accion: 'share' } });
+  r = await (await reac(env, { body: { slug: s, accion: 'unlike' } })).json();
+  assert.deepEqual(r, { ok: true, likes: 1, shares: 1 });
+  await reac(env, { body: { slug: s, accion: 'unlike' } });
+  r = await (await reac(env, { body: { slug: s, accion: 'unlike' } })).json();
+  assert.equal(r.likes, 0);
+  // solo se guardan contadores por publicación: ni IP ni otros datos
+  assert.deepEqual([...mem.keys()].sort(), ['l:' + s, 's:' + s]);
+});
+
+test('reacciones: validación de origen, formato, publicación y límite por IP', async () => {
+  __test.hitsR.clear();
+  const { env } = mkReacciones();
+  const s = 'que-preocupa-a-mexico';
+  assert.equal((await reac(env, { body: { slug: s, accion: 'like' }, origin: 'https://otro.com' })).status, 403);
+  assert.equal((await reac(env, { body: { slug: s, accion: 'like' }, origin: null })).status, 403);
+  assert.equal((await reac(env, { body: { slug: s, accion: 'like' }, ct: 'text/plain' })).status, 415);
+  assert.equal((await reac(env, { body: { slug: s, accion: 'borrar' } })).status, 400);
+  assert.equal((await reac(env, { body: '{malo' })).status, 400);
+  assert.equal((await reac(env, { body: { slug: '../x', accion: 'like' } })).status, 400);
+  assert.equal((await reac(env, { body: { slug: 'no-existe', accion: 'like' } })).status, 404);
+  assert.equal((await reac(env, { method: 'GET', qs: '?slug=no-existe' })).status, 404);
+  assert.equal((await reac(env, { body: { slug: s, accion: 'like', x: 'y'.repeat(400) } })).status, 413);
+  assert.equal((await reac(env, { method: 'PUT' })).status, 405);
+  assert.equal((await reac({ ...env, REACCIONES: undefined }, { method: 'GET', qs: '?slug=' + s })).status, 503);
+  __test.hitsR.clear();
+  let ultimo;
+  for (let i = 0; i <= __test.RATE_R.max; i++) ultimo = await reac(env, { body: { slug: s, accion: 'share' }, ip: '198.51.100.7' });
+  assert.equal(ultimo.status, 429);
+  assert.equal((await reac(env, { body: { slug: s, accion: 'share' }, ip: '198.51.100.8' })).status, 200);
+});

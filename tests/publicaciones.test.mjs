@@ -73,7 +73,7 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     const art = ld(html)[0]['@graph'].find((n) => n['@type'] === 'Article');
     assert.equal(art.headline, p.titulo);
     assert.equal(art.mainEntityOfPage, url);
-    assert.ok(art.author?.name && art.publisher && art.image?.url && art.citation.length >= 2);
+    assert.ok(art.author?.[0]?.name && art.publisher && art.image?.url && art.citation.length >= 2);
     const conFiguras = /<figure class="pub-fig/.test(html);
     assert.ok(exists(art.image.url.replace('https://sinsesgo.com/', '')), 'falta la imagen social');
     if (publicada(p)) {
@@ -195,7 +195,7 @@ test('Ajustes finales: precisión editorial, tabla desplegable y consistencia CS
   // la fecha original de publicación no cambia con los ajustes de presentación
   const pe = reg.publicaciones.find((q) => q.slug === 'elecciones-mexico-2027');
   assert.equal(pe.fecha_publicacion, '2026-12-12');
-  assert.match(html, /Publicado el <time datetime="2026-12-12">12 de diciembre de 2026<\/time>/);
+  assert.match(html, /<span class="firma-fecha"><time datetime="2026-12-12">12 de diciembre de 2026<\/time><\/span>/);
   // 73.3 % se refiere solo a cargos locales
   assert.match(html, /de los cargos locales/);
   assert.match(html, /no incluye las 500 diputaciones federales/);
@@ -338,4 +338,27 @@ test('Encabezado compartido y color de portada por investigación', () => {
   const fig = read('tools/publicaciones/que-preocupa-a-mexico/figuras.py');
   assert.match(fig, /PORTADA_CORAL = \{'texto': INK, 'barra': MARFIL, 'enfasis': INK\}/);
   assert.match(fig, /'HERO_PORTADA': ranking_svg\(data, temas, colores=PORTADA_CORAL\)/);
+});
+
+test('Firma: autoría con foto, fecha y botones de «me gusta» y compartir en cada publicación', () => {
+  for (const p of reg.publicaciones) {
+    const html = read(`publicaciones/${p.slug}.html`);
+    const A = Array.isArray(p.autor) ? p.autor : [p.autor];
+    const firma = (html.match(/<div class="firma" data-firma="([^"]+)">[\s\S]*?<\/div><\/div>/) || []);
+    assert.equal(firma[1], p.slug, p.slug);
+    for (const a of A) {
+      assert.match(firma[0], new RegExp('Por [^<]*' + a.nombre));
+      if (a.foto) for (const f of [`${a.foto}-96.webp`, `${a.foto}-192.webp`, `${a.foto}-96.jpg`, `${a.foto}-192.jpg`]) {
+        assert.ok(firma[0].includes('/assets/img/autores/' + f) && exists('assets/img/autores/' + f), f);
+      }
+    }
+    if (publicada(p)) assert.match(firma[0], new RegExp(`<time datetime="${p.fecha_publicacion}">`));
+    assert.match(firma[0], /<button type="button" class="firma-b is-like" data-firma-like aria-pressed="false">[\s\S]*?<span class="firma-vh">Me gusta<\/span>/);
+    assert.match(firma[0], /<button type="button" class="firma-b" data-firma-share>[\s\S]*?<span class="firma-vh">Compartir<\/span>/);
+    // la firma va al inicio del cuerpo, no en el encabezado; el encabezado ya no repite «Por …»
+    assert.match(html, /<div class="pub-body">\s*<div class="firma"/);
+    assert.doesNotMatch((html.match(/<ul class="pub-meta">[\s\S]*?<\/ul>/) || [''])[0], /Por <b>/);
+    const art = ld(html)[0]['@graph'].find((n) => n['@type'] === 'Article');
+    assert.deepEqual(art.author.map((x) => x.name), A.map((a) => a.nombre));
+  }
 });

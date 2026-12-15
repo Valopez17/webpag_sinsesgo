@@ -203,3 +203,48 @@
   ancho();window.addEventListener('resize',ancho);
  });
 })();
+
+/* 8) Firma del artículo: «me gusta» y compartir con contador.
+   Contadores en /api/reacciones (Durable Object del Worker). El «me gusta» de cada navegador se recuerda en
+   localStorage (ss_like:<slug>) para poder quitarlo; no se guarda ni se envía ningún dato personal.
+   Si la API no responde, los botones siguen funcionando y los contadores no se muestran. */
+(function(){
+ var box=document.querySelector('[data-firma]');if(!box)return;
+ var slug=box.getAttribute('data-firma'),like=box.querySelector('[data-firma-like]'),share=box.querySelector('[data-firma-share]'),msg=box.querySelector('.firma-msg');
+ var key='ss_like:'+slug,track=function(n,p){if(window.SSTrack)window.SSTrack(n,p||{})};
+ var get=function(){try{return localStorage.getItem(key)==='1'}catch(e){return false}};
+ var set=function(v){try{v?localStorage.setItem(key,'1'):localStorage.removeItem(key)}catch(e){}};
+ var cuenta={likes:null,shares:null};
+ var pinta=function(){
+  // nombre accesible: texto oculto («Me gusta», «Compartir») + contador visible
+  ['likes','shares'].forEach(function(k){
+   var n=cuenta[k],b=box.querySelector('[data-firma-n="'+k+'"]');
+   if(typeof n==='number'&&n>0){b.textContent=n>999?(Math.floor(n/100)/10)+'k':String(n);b.hidden=false}else b.hidden=true;
+  });
+  like.setAttribute('aria-pressed',get()?'true':'false');
+ };
+ var api=function(accion){
+  return fetch('/api/reacciones'+(accion?'':'?slug='+encodeURIComponent(slug)),accion?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slug:slug,accion:accion})}:{})
+   .then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.ok){cuenta.likes=d.likes;cuenta.shares=d.shares;pinta()}}).catch(function(){});
+ };
+ var aviso=function(t){msg.textContent=t;clearTimeout(aviso.t);aviso.t=setTimeout(function(){msg.textContent=''},2600)};
+ pinta();api();
+ like.addEventListener('click',function(){
+  var on=!get();set(on);
+  if(typeof cuenta.likes==='number')cuenta.likes=Math.max(0,cuenta.likes+(on?1:-1));
+  pinta();
+  if(on){like.classList.remove('is-pop');void like.offsetWidth;like.classList.add('is-pop');track('article_like',{item_id:slug})}
+  api(on?'like':'unlike');
+ });
+ share.addEventListener('click',function(){
+  var url=location.origin+location.pathname,titulo=document.title;
+  var hecho=function(metodo){
+   if(typeof cuenta.shares==='number'){cuenta.shares++;pinta()}
+   track('share',{method:metodo,content_type:'article',item_id:slug});api('share');
+  };
+  if(navigator.share){navigator.share({title:titulo,url:url}).then(function(){hecho('nativo')},function(){});return}
+  var copiado=function(){aviso('Enlace copiado');hecho('copiar_enlace')};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(url).then(copiado,function(){window.prompt('Copia el enlace:',url)})}
+  else window.prompt('Copia el enlace:',url);
+ });
+})();
