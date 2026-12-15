@@ -15,6 +15,8 @@
 | `generate_lead` | Solo cuando `/api/contact` responde `ok:true` | `page_path`, `form_id`, `cta_location`, `state_code` (entidad elegida, si la hay) |
 | `map_interaction` | Mapa y directorio por entidad (`assets/js/tilemap.js`): primer uso (`first_use`), selección en el mapa o el buscador (`select`), apertura de una entidad en el directorio (`directory_open`), llegada con ancla `#entidad` (`anchor`) y apertura de una página estatal (`open`). El paso del cursor no se mide. | `page_path`, `map_id`, `interaction`, `state_code` (clave de entidad, p. ej. `ZAC`) |
 | `service_link_click` | Clic en un enlace editorial a una página de servicio (`data-ev="servicio"`, p. ej. el hero de inicio) | `page_path`, `cta_location`, `link_url` (ruta interna) |
+| `article_like` | Firma de una publicación (`assets/js/publicaciones.js`): marcar «me gusta». Quitarlo no se mide. | `page_path`, `item_id` (slug) |
+| `share` | Firma de una publicación: compartir con el menú del sistema o copiando el enlace (evento recomendado de GA4) | `page_path`, `method` (`nativo` / `copiar_enlace`), `content_type` (`article`), `item_id` |
 
 Nunca se envían nombre, correo, teléfono, mensaje ni respuestas del formulario (servicio, ámbito). La entidad (`state_code`) es una clave geográfica agregada para medir interés comercial por territorio; no describe preferencias políticas.
 
@@ -57,3 +59,9 @@ En GA4 (Administrar): registrar como dimensiones personalizadas de evento `cta_l
 
 - No añade eventos: usa `quote_start`, `quote_step`, `generate_lead`, `whatsapp_click`, `email_click` y `service_link_click`, con `cta_location` `im-hero`, `im-medio`, `im-cierre`, `im-ejemplo` e `im-publicaciones`. WhatsApp lleva el código de origen `[IM-…]`.
 - Los botones «Cotiza» de la página llevan `data-servicio="Investigación de mercados"`. Ese atributo solo preselecciona la opción en el modal y **no** se envía a la capa de datos.
+
+## Firma de las publicaciones: «me gusta» y compartir
+
+- Los contadores públicos se guardan en el Durable Object `Reacciones` del Worker (`/api/reacciones`, binding `REACCIONES`, almacenamiento SQLite, migración `v1` en `wrangler.jsonc`). Cloudflare lo crea al desplegar; no requiere configuración en el panel.
+- Solo se guardan dos números por publicación (`l:<slug>`, `s:<slug>`). No se guarda la IP ni ningún dato de la persona; el límite por IP (30 acciones cada 10 min) vive en memoria del Worker.
+- El «me gusta» de cada navegador se recuerda en `localStorage` (`ss_like:<slug>`) para poder quitarlo. Es un contador orientativo: no impide que alguien lo infle borrando su almacenamiento.
