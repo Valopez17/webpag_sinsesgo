@@ -45,11 +45,24 @@ def main(slug, salida):
         texto = re.sub(r'url\((/assets/fonts/[^)]+)\)', lambda m: 'url(%s)' % data_uri(m.group(1)), texto)
         # fotografías de fondo del sitio (solo las usa el inicio): se cargan de sinsesgo.com
         return re.sub(r'url\("?\.\./(img/[^")]+)"?\)', lambda m: 'url("https://sinsesgo.com/assets/%s")' % m.group(1), texto)
-    for css in ['styles.css', 'publicaciones.css', 'servicios.css', 'mercados.css']:
-        s = s.replace('<link rel="stylesheet" href="/assets/css/%s">' % css, '<style>%s</style>' % css_local(leer('assets/css/' + css)))
+    # todas las hojas de estilo locales que use la página (no una lista fija: una página nueva no debe quedar sin estilos)
+    s = re.sub(r'<link rel="stylesheet" href="/assets/css/([\w.-]+\.css)">', lambda m: '<style>%s</style>' % css_local(leer('assets/css/' + m.group(1))), s)
+    assert not re.search(r'<link rel="stylesheet" href="/assets/', s), 'hoja de estilo local sin incrustar'
     s = s.replace('</head>', '<style>%s</style>\n</head>' % fontface, 1)
     for js in ['main.js', 'publicaciones.js', 'servicios.js']:
         s = re.sub(r'<script src="/assets/js/%s"[^>]*></script>' % re.escape(js), lambda m: '<script>%s</script>' % leer('assets/js/' + js), s)
+    # scripts que la página carga más tarde (p. ej., el mapa por entidad): se incrustan como data URI
+    # Se guardan inertes en el propio HTML (<script type="text/plain">) y el cargador los ejecuta como script en línea.
+    # No se usan data: URI ni URLs externas: las vistas previas aisladas (CSP sin «data:») y sin conexión los bloquean.
+    diferidos = []
+    def diferido(m):
+        nombre = m.group(1); diferidos.append(nombre)
+        return "s.text=document.getElementById('ss-js-%s').textContent" % nombre.replace('.', '-')
+    s = re.sub(r"s\.src='/assets/js/([\w.-]+\.js)'", diferido, s)
+    for nombre in diferidos:
+        js = leer('assets/js/' + nombre)
+        assert '</script' not in js.lower(), nombre
+        s = s.replace('</body>', '<script type="text/plain" id="ss-js-%s">%s</script>\n</body>' % (nombre.replace('.', '-'), js), 1)
     # sin medición en la copia de revisión
     s = re.sub(r'<!-- Google Tag Manager -->.*?<!-- End Google Tag Manager -->', '', s, flags=re.S)
     s = re.sub(r'<noscript><iframe[^>]*googletagmanager.*?</noscript>', '', s, flags=re.S)

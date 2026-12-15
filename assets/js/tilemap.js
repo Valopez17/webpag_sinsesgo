@@ -171,6 +171,13 @@
         if (fichas[c].open && !sincronizando && selected !== c) select(c, 'directory_open');
       });
     });
+    // Entidad mostrada al cargar (data-tm-default="ZAC"): solo presentación. No envía map_interaction,
+    // no abre la ficha del directorio ni cambia la URL; la primera interacción real sigue contando como first_use.
+    var def = el.getAttribute('data-tm-default');
+    if (def && byCode[def]) {
+      selected = def; byCode[def].classList.add('sel'); setActive(byCode[def]); show(def);
+      var pk0 = panel && panel.parentNode.querySelector('.tm-pick'); if (pk0) pk0.value = def;
+    }
     // Llegada con ancla (#zacatecas): abre la ficha y selecciona la entidad
     var h = decodeURIComponent((location.hash || '').slice(1));
     Object.keys(fichas).forEach(function (c) { if (fichas[c].id === h) select(c, 'anchor'); });
