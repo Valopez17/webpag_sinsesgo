@@ -104,23 +104,40 @@ body.ee{--ee-bg:#F8F9FA;--ee-marfil:#F3F0E9;--ee-rule:#D3D8DD;--ee-mute:#5E6670;
 .ee-pj-b{grid-column:1/-1;height:8px;background:var(--ee-rule)}
 .ee-pj-b i{display:block;height:100%;width:var(--w);background:#397C85}
 
-/* 8) Metodología y entregables */
-.ee-pasos{list-style:none;margin:0 0 clamp(40px,5vw,64px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.ee-pasos li{border-top:1.5px solid var(--ink);padding-top:14px}
-.ee-pasos span{font:500 13px var(--ee-it);color:var(--mineral)}
-.ee-pasos p{margin:8px 0 0;font-size:16px;line-height:1.45}
-.ee-pasos b{font-weight:700}
-.ee-mg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:start}
-.ee-mg h3{font:700 15px/1.3 var(--sans);margin:0 0 10px}
-.ee-modo+.ee-modo{margin-top:28px}
-.ee-modo ul,.ee-chk{list-style:none;margin:0;padding:0}
-.ee-modo li,.ee-chk li{font-size:15px;line-height:1.4;padding:8px 0;border-bottom:1px solid var(--ee-rule)}
-.ee-modo h3{font:400 26px/1.1 var(--serif)}
-.ee-chk{columns:2;column-gap:24px;margin-bottom:26px}
-.ee-chk li{break-inside:avoid;padding-left:22px;position:relative}
-.ee-chk li::before{content:"";position:absolute;left:2px;top:13px;width:10px;height:6px;border-left:2px solid var(--mineral);border-bottom:2px solid var(--mineral);transform:rotate(-45deg)}
-.ee-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.ee-chips li{font:500 13px/1 var(--ee-it);border:1px solid #AEB6BE;border-radius:999px;padding:8px 12px}
+/* 8) Metodología y entregables: tres bloques numerados (levantamiento, incluido, adicionales).
+   Acentos: azul profundo (presencial), petróleo (telefónica), terracota suave en detalles; panel tinta para lo adicional. */
+.ee-met{--ee-deep:#22407E;--ee-pet:#397C85;--ee-terra:#CC927A;display:grid;gap:clamp(40px,5vw,64px)}
+.ee-mb-h{display:flex;align-items:baseline;gap:14px;border-top:1.5px solid var(--ink);padding-top:14px;margin-bottom:22px}
+.ee-mb-n{font:600 13px var(--ee-it);color:#A4563D;letter-spacing:.04em}
+.ee-mb-h h3{font:400 clamp(26px,2.4vw,34px)/1.05 var(--serif);margin:0}
+.ee-modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.ee-modo{--ac:var(--ee-deep);--ac-t:var(--ee-deep);--tint:#EAF0F8;position:relative;background:#fff;border:1px solid #DDE2E7;border-top:4px solid var(--ac);border-radius:6px;padding:clamp(22px,2.4vw,32px) clamp(20px,2.4vw,32px) 0;display:flex;flex-direction:column}
+.ee-modo-telefono{--ac:var(--ee-pet);--ac-t:#2A5F66;--tint:#E6F1F0}
+.ee-modo-i{width:40px;height:40px;fill:none;stroke:var(--ac);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.ee-modo h4{font:400 clamp(26px,2.2vw,32px)/1.05 var(--serif);margin:0 0 8px}
+.ee-modo>p:not(.ee-ideal){font-size:15.5px;line-height:1.5;color:var(--ee-mute);margin:0 0 16px;max-width:30em}
+.ee-modo ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px}
+.ee-modo li{position:relative;padding-left:20px;font-size:15px;line-height:1.4}
+.ee-modo li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:2px;background:var(--ac)}
+.ee-ideal{margin:auto calc(-1 * clamp(20px,2.4vw,32px)) 0;padding:14px clamp(20px,2.4vw,32px);background:var(--tint);border-radius:0 0 5px 5px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.ee-ideal b{font-weight:700;color:var(--ac-t)}
+.ee-inc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);counter-reset:inc}
+.ee-inc li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--ee-rule);font:500 15.5px/1.35 var(--sans)}
+.ee-inc li{position:relative}
+.ee-inc li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--ee-pet)}
+.ee-inc li::after{content:"";position:absolute;left:7px;top:50%;width:8px;height:4px;margin-top:-4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
+.ee-extra{background:var(--ink);color:var(--paper);border-radius:10px;padding:clamp(22px,3vw,36px)}
+.ee-extra ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:rgba(248,249,250,.12);border:1px solid rgba(248,249,250,.12);border-radius:6px;overflow:hidden}
+.ee-extra li{background:var(--ink);padding:22px 18px 20px;display:flex;flex-direction:column;gap:16px;min-height:132px}
+.ee-extra li svg{width:36px;height:36px;color:var(--ac);fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ee-extra li span{font:600 15px/1.3 var(--sans);margin-top:auto}
+.ee-extra li::after{content:"";display:block;width:28px;height:3px;background:var(--ac);order:-1;margin-bottom:-6px}
+.ee-extra-f{display:flex;justify-content:space-between;align-items:center;gap:14px 24px;flex-wrap:wrap;margin-top:22px}
+.ee-extra-f p{margin:0;font-size:15px;color:#B9C2CB}
+.ee-extra-a{display:inline-flex;align-items:center;gap:.5em;padding:12px 22px;border-radius:999px;background:var(--coral);color:var(--ink);font:700 14.5px var(--sans);text-decoration:none;transition:background-color .2s}
+.ee-extra-a:hover{background:#F58A8A}
+.ee-extra-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ee-extra-a i{font-style:normal}
 
 /* 9) México, en datos */
 .ee-datos{background:var(--ee-marfil);border-radius:16px;padding:clamp(24px,3.4vw,44px)}
@@ -168,7 +185,8 @@ body.ee{--ee-bg:#F8F9FA;--ee-marfil:#F3F0E9;--ee-rule:#D3D8DD;--ee-mute:#5E6670;
  .ee-anat .ee-k2,.ee-anat-t,.ee-anat figcaption{flex:1 1 100%}
  .ee-m-pref,.ee-m-con,.ee-m-img,.ee-m-eval,.ee-m-prob{grid-column:span 6}
  .ee-m-pref{grid-column:1/-1}
- .ee-pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ee-extra ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ee-extra li:last-child{grid-column:1/-1;min-height:0}
 }
 /* Móvil */
 @media(max-width:640px){
@@ -188,8 +206,9 @@ body.ee{--ee-bg:#F8F9FA;--ee-marfil:#F3F0E9;--ee-rule:#D3D8DD;--ee-mute:#5E6670;
  .ee-est-a{grid-column:3;grid-row:2;padding:8px 14px}
  .ee-m-pref,.ee-m-con,.ee-m-img,.ee-m-eval,.ee-m-prob{grid-column:1/-1}
  .ee-d{display:none}.ee-mv{display:block}
- .ee-pasos,.ee-mg{grid-template-columns:1fr}
- .ee-chk{columns:1}
+ .ee-modos,.ee-inc{grid-template-columns:1fr}
+ .ee-extra li{min-height:112px;padding:18px 16px}
+ .ee-extra-a{width:100%;justify-content:center;box-sizing:border-box}
  .ee-pubs{grid-template-columns:1fr}
  .ee #preguntas .panel .in{padding-right:0}
  .ee-ctas{gap:14px}

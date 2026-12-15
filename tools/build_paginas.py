@@ -123,7 +123,7 @@ TILEMAP_JSON = ('<script type="application/json" data-tm-data>' + json.dumps(MAP
 
 # Rediseño editorial: bloques nuevos en tools/electorales.py (SVG prerenderizado)
 # «Según el alcance» sin «Seguimiento periódico» (ya es un estudio del catálogo)
-INC_EE = ["Diseño muestral", "Cuestionario a la medida", "Levantamiento supervisado", "Procesamiento estadístico", "Informe con gráficas y tabulados", "Ficha metodológica", "Base de datos anonimizada"]
+INC_EE = ["Diseño metodológico y muestral", "Cuestionario a la medida", "Levantamiento y supervisión", "Procesamiento estadístico", "Informe ejecutivo con gráficas y tabulados", "Ficha metodológica", "Base de datos anonimizada"]
 OPT_EE = ["Presentación de resultados", "Cruces avanzados", "Análisis territorial y cartografía", "Tablero interactivo", "Comparación entre mediciones"]
 sys.path.insert(0, os.path.join(root, 'tools'))
 import electorales as EE

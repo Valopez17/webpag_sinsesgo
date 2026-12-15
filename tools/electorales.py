@@ -246,17 +246,56 @@ def experiencia():
 
 
 # ------------------------------------------------------------------ metodología y entregables
-PASOS = [('Objetivo', 'de la decisión'), ('Diseño', 'de muestra y cuestionario'), ('Levantamiento', 'supervisado'), ('Análisis', 'y ponderación')]
-MODOS = [('Presencial en vivienda', ['Viviendas al azar', 'Boleta simulada']),
-         ('Telefónica automatizada', ['Fijos y móviles al azar', 'Verificación de residencia'])]
+# Textos tomados de la versión anterior de la página y de sus preguntas frecuentes (sin capacidades nuevas)
+MODOS = [
+    ('vivienda', 'Presencial en vivienda', 'Entrevista cara a cara en el domicilio, con boleta simulada para la pregunta de voto.',
+     ['Secciones electorales como unidad de muestreo', 'Manzanas y viviendas al azar', 'Supervisión en campo'],
+     'zonas con poca cobertura telefónica.'),
+    ('telefono', 'Telefónica automatizada', 'Marcación automatizada a fijos y móviles, con preguntas grabadas en voz sintética.',
+     ['Números al azar', 'Filtrado de contestadoras', 'Verificación de residencia'],
+     'mediciones frecuentes y resultados rápidos.'),
+]
+
+ICONO_MODO = {
+    'vivienda': '<path d="M5 15 16 6l11 9"/><path d="M8 13v13h16V13"/><path d="M13.5 26v-7h5v7"/>',
+    'telefono': '<rect x="10" y="4" width="12" height="24" rx="2.5"/><path d="M14 23.5h4"/><path d="M25 10a6 6 0 0 1 0 8M28 7a10 10 0 0 1 0 14"/>',
+}
+
+# Entregables adicionales: pictograma y color de acento (paleta de visualización, sobre fondo tinta)
+EXTRA = {
+    'Presentación de resultados': ('#E89A86', '<rect x="5" y="7" width="26" height="17" rx="1.5"/><path d="M18 24v5M13 29h10"/><path d="M11 19v-3M16 19v-6M21 19v-4M26 19v-8"/>'),
+    'Cruces avanzados': ('#6CC1BB', '<rect x="5" y="6" width="26" height="24" rx="1.5"/><path d="M5 14h26M5 22h26M14 6v24M23 6v24"/><rect x="14" y="14" width="9" height="8" fill="currentColor" stroke="none" opacity=".55"/>'),
+    'Análisis territorial y cartografía': ('#D9B34C', '<path d="M12 6l6 3.5v7L12 20l-6-3.5v-7z"/><path d="M24 6l6 3.5v7L24 20l-6-3.5"/><path d="M18 16.5l6 3.5v7L18 30.5l-6-3.5v-7"/>'),
+    'Tablero interactivo': ('#B1C8DB', '<rect x="4" y="6" width="28" height="24" rx="1.5"/><path d="M4 12h28"/><path d="M9 25l5-6 4 3 6-7 4 4"/><circle cx="8" cy="9" r=".9" fill="currentColor"/>'),
+    'Comparación entre mediciones': ('#D8A8B5', '<path d="M5 29h26"/><rect x="8" y="15" width="6" height="14"/><rect x="15" y="9" width="6" height="20" fill="currentColor" stroke="none" opacity=".55"/><rect x="24" y="12" width="5" height="17"/>'),
+}
 
 
 def metodo(inc, opt):
-    pasos = ''.join('<li><span>%02d</span><p><b>%s</b> %s</p></li>' % (i, esc(a), esc(b)) for i, (a, b) in enumerate(PASOS, 1))
-    modos = ''.join('<div class="ee-modo"><h3>%s</h3><ul>%s</ul></div>' % (esc(n), ''.join('<li>%s</li>' % esc(x) for x in xs)) for n, xs in MODOS)
-    return ('<div class="ee-mg"><div class="ee-modos">' + modos + '</div>'
-            '<div class="ee-ent"><h3>Incluido en cada estudio</h3><ul class="ee-chk">' + ''.join('<li>%s</li>' % esc(x) for x in inc) + '</ul>'
-            '<h3>Según el alcance</h3><ul class="ee-chips">' + ''.join('<li>%s</li>' % esc(x) for x in opt) + '</ul></div></div>')
+    def bloque(n, titulo, cuerpo, cls=''):
+        return ('<div class="ee-mb%s"><div class="ee-mb-h"><span class="ee-mb-n">%s</span><h3>%s</h3></div>%s</div>' % (cls, n, esc(titulo), cuerpo))
+
+    modos = ''
+    for k, nombre, desc, xs, ideal in MODOS:
+        modos += ('<article class="ee-modo ee-modo-%s">'
+                  '<svg class="ee-modo-i" viewBox="0 0 32 32" aria-hidden="true" focusable="false">%s</svg>'
+                  '<h4>%s</h4><p>%s</p><ul>%s</ul>'
+                  '<p class="ee-ideal"><b>Ideal para:</b> %s</p></article>') % (
+            k, ICONO_MODO[k], esc(nombre), esc(desc), ''.join('<li>%s</li>' % esc(x) for x in xs), esc(ideal))
+    incl = ''.join('<li>%s</li>' % esc(x) for x in inc)
+    extra = ''
+    for x in opt:
+        col, ic = EXTRA[x]
+        extra += ('<li style="--ac:%s"><svg viewBox="0 0 36 36" aria-hidden="true" focusable="false">%s</svg><span>%s</span></li>' % (col, ic, esc(x)))
+    return ('<div class="ee-met">'
+            + bloque('01', 'Cómo levantamos la información', '<div class="ee-modos">' + modos + '</div>')
+            + bloque('02', 'Incluido en cada estudio', '<ul class="ee-inc">' + incl + '</ul>')
+            + bloque('03', 'Entregables adicionales',
+                     '<div class="ee-extra"><ul>' + extra + '</ul>'
+                     '<div class="ee-extra-f"><p>Se suman según el alcance de tu estudio.</p>'
+                     '<a class="ee-extra-a" href="/#contacto" data-modal data-ev="cotiza" data-loc="ee-entregables" data-servicio="Encuestas preelectorales">'
+                     'Cotizar con entregables <i aria-hidden="true">→</i></a></div></div>', ' ee-mb-x')
+            + '</div>')
 
 
 # ------------------------------------------------------------------ México, en datos
