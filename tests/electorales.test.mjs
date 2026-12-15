@@ -125,3 +125,14 @@ test('Dirección visual: sin degradados, texturas ni vidrio en los estilos nuevo
   assert.ok(!/gradient\(|backdrop-filter|url\(/.test(css));
   for (const c of ['#D9B34C', '#629B91', '#A39AC5', '#CC927A', '#A6B56D', '#B1C8DB', '#D8A8B5', '#397C85']) assert.ok(read('tools/electorales.py').includes(c), c);
 });
+
+test('Mapa por entidad: Zacatecas mostrada al cargar sin evento artificial; la copia de revisión no depende de data: ni de URLs externas', () => {
+  assert.match(p, /<div class="tm" data-tilemap data-layout="hex" data-map-id="encuestas-entidades" data-tm-dir="#directorio" data-tm-default="ZAC">/);
+  const js = read('assets/js/tilemap.js');
+  const pre = js.slice(js.indexOf("var def = el.getAttribute('data-tm-default')"), js.indexOf('// Llegada con ancla'));
+  assert.ok(pre.length > 50, 'bloque de entidad por defecto');
+  assert.ok(!/track\(|SSTrack|\.open\s*=|replaceState/.test(pre), 'sin evento, sin abrir la ficha y sin cambiar la URL');
+  const copia = read('tools/copia_revision.py');
+  assert.ok(!/data:text\/javascript/.test(copia), 'sin scripts en data: URI (bloqueados por CSP en vistas previas)');
+  assert.match(copia, /type="text\/plain" id="ss-js-/);
+});

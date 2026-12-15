@@ -52,7 +52,17 @@ def main(slug, salida):
     for js in ['main.js', 'publicaciones.js', 'servicios.js']:
         s = re.sub(r'<script src="/assets/js/%s"[^>]*></script>' % re.escape(js), lambda m: '<script>%s</script>' % leer('assets/js/' + js), s)
     # scripts que la página carga más tarde (p. ej., el mapa por entidad): se incrustan como data URI
-    s = re.sub(r"s\.src='/assets/js/([\w.-]+\.js)'", lambda m: "s.src='data:text/javascript;base64,%s'" % base64.b64encode(leer('assets/js/' + m.group(1)).encode()).decode(), s)
+    # Se guardan inertes en el propio HTML (<script type="text/plain">) y el cargador los ejecuta como script en línea.
+    # No se usan data: URI ni URLs externas: las vistas previas aisladas (CSP sin «data:») y sin conexión los bloquean.
+    diferidos = []
+    def diferido(m):
+        nombre = m.group(1); diferidos.append(nombre)
+        return "s.text=document.getElementById('ss-js-%s').textContent" % nombre.replace('.', '-')
+    s = re.sub(r"s\.src='/assets/js/([\w.-]+\.js)'", diferido, s)
+    for nombre in diferidos:
+        js = leer('assets/js/' + nombre)
+        assert '</script' not in js.lower(), nombre
+        s = s.replace('</body>', '<script type="text/plain" id="ss-js-%s">%s</script>\n</body>' % (nombre.replace('.', '-'), js), 1)
     # sin medición en la copia de revisión
     s = re.sub(r'<!-- Google Tag Manager -->.*?<!-- End Google Tag Manager -->', '', s, flags=re.S)
     s = re.sub(r'<noscript><iframe[^>]*googletagmanager.*?</noscript>', '', s, flags=re.S)
