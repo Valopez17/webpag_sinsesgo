@@ -29,8 +29,9 @@
    "entradilla": "El 6 de junio de 2027 votan las 32 entidades: 500 diputaciones federales y 19,288 cargos locales, la mayoría en los ayuntamientos. Ordenamos lo que está en juego con datos oficiales del INE y del Tribunal Electoral.",
    "resumen_tarjeta": "500 diputaciones federales, 17 gubernaturas y 19,288 cargos locales: el mapa de lo que se vota el 6 de junio.",
    "autor": {
-    "tipo": "Organization",
-    "nombre": "Equipo de investigación de Sin Sesgo"
+    "tipo": "Person",
+    "nombre": "Valeria Falcón",
+    "foto": "valeria-falcon"
    },
    "fecha_publicacion": "2026-12-12",
    "fecha_actualizacion": "2026-12-12",
@@ -59,8 +60,9 @@
    "entradilla": "Los principales problemas de cada estado en 2026",
    "resumen_tarjeta": "Inseguridad, salud y precios encabezan las preocupaciones del país, pero el orden cambia de un estado a otro: 13 temas en las 32 entidades.",
    "autor": {
-    "tipo": "Organization",
-    "nombre": "Equipo de investigación de Sin Sesgo"
+    "tipo": "Person",
+    "nombre": "Valeria Falcón",
+    "foto": "valeria-falcon"
    },
    "fecha_publicacion": "2026-12-13",
    "fecha_actualizacion": "2026-12-13",

@@ -32,5 +32,12 @@
     "ALLOWED_HOSTNAMES": "sinsesgo.com,www.sinsesgo.com"
   },
 
+  // Contadores de «me gusta» y compartir de las publicaciones (/api/reacciones).
+  // Durable Object con almacenamiento SQLite: Cloudflare lo crea en el despliegue; no requiere configuración en el panel.
+  "durable_objects": {
+    "bindings": [{ "name": "REACCIONES", "class_name": "Reacciones" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Reacciones"] }],
+
   "observability": { "enabled": true }
 }
