@@ -143,7 +143,8 @@ for k, v in {'{{HEADER}}': header, '{{FOOTER}}': footer, '{{MBAR}}': mbar, '{{DI
     page = page.replace(k, v)
 # Página actual: cabecera sólida y enlace del menú marcado
 page = page.replace('<header>', '<header class="solid">', 1)
-page = page.replace('<li><a href="/encuestas-electorales">Encuestas electorales</a></li>', '<li><a href="/encuestas-electorales" aria-current="page">Encuestas electorales</a></li>', 1)
+page = page.replace('<li><a href="/encuestas-electorales" aria-label=', '<li><a href="/encuestas-electorales" aria-current="page" aria-label=', 1)
+assert 'aria-current="page" aria-label="Encuestas electorales"' in page, 'menú: página actual'
 open(os.path.join(root, 'encuestas-electorales.html'), 'w', encoding='utf-8').write(page)
 print('encuestas-electorales.html', len(page))
 
@@ -168,7 +169,8 @@ SVC_IM = ' data-servicio="Investigación de mercados"'
 def im_parte(s):
     # piezas compartidas (ya con código EE) → código de origen IM y servicio preseleccionado en el modal
     s = s.replace('%5BEE-', '%5BIM-').replace('data-modal data-ev="cotiza"', 'data-modal' + SVC_IM + ' data-ev="cotiza"')
-    return s.replace('<li><a href="/investigacion-de-mercados">', '<li><a href="/investigacion-de-mercados" aria-current="page">')
+    # menú principal y pie: «Investigación de mercados» como página actual
+    return s.replace('<li><a href="/investigacion-de-mercados"', '<li><a href="/investigacion-de-mercados" aria-current="page"')
 
 
 def im_wa(code):

@@ -408,3 +408,12 @@ a.pub-cat:hover{background:var(--mineral);color:#fff;border-color:var(--mineral)
 /* Menú con «Publicaciones»: en escritorio estrecho (861–1180 px) los enlaces no se parten y WhatsApp queda como icono */
 @media(min-width:861px) and (max-width:1180px){nav ul{gap:18px}nav a:not(.btn){font-size:14px;white-space:nowrap}.nav-wa .btn{font-size:0;gap:0;padding:10px 12px!important}.nav-wa .wa-ic{width:20px;height:20px;flex:none}}
 @media(min-width:861px) and (max-width:1023px){.nav-wa{display:none}}
+/* Menú con «Investigación de mercados»: etiqueta completa desde 1280 px y en el menú móvil; corta (Encuestas, Mercados)
+   en escritorio estrecho. El nombre accesible es siempre el completo (aria-label). */
+.nv-s{display:none}
+@media(min-width:861px) and (max-width:1279px){nav .nv-l{display:none}nav .nv-s{display:inline}nav ul{gap:16px}nav a:not(.btn){font-size:14px;white-space:nowrap}}
+@media(min-width:861px) and (max-width:959px){nav ul{gap:13px}}
+@media(min-width:1181px) and (max-width:1279px){.nav-wa .btn{font-size:0;gap:0;padding:10px 12px!important}.nav-wa .wa-ic{width:20px;height:20px;flex:none}}
+@media(min-width:1280px) and (max-width:1439px){nav ul{gap:22px}nav a:not(.btn){font-size:14.5px;white-space:nowrap}.nav-wa .btn{font-size:0;gap:0;padding:10px 12px!important}.nav-wa .wa-ic{width:20px;height:20px;flex:none}}
+@media(min-width:1440px){nav a:not(.btn){white-space:nowrap}}
+@media(min-width:1440px) and (max-width:1599px){nav ul{gap:26px}}

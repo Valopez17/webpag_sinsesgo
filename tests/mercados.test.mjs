@@ -211,3 +211,16 @@ test('Enlaces internos: inicio, pie, publicaciones y recursos locales existentes
   assert.match(p, /<link rel="stylesheet" href="\/assets\/css\/mercados\.css">/);
   assert.match(read('sitemap.xml'), /<loc>https:\/\/sinsesgo\.com\/investigacion-de-mercados<\/loc>/);
 });
+
+test('Menú principal: «Investigación de mercados» en todas las páginas, entre Encuestas y Publicaciones', () => {
+  const paginas = ['index.html', 'encuestas-electorales.html', 'investigacion-de-mercados.html', '404.html', 'publicaciones.html',
+    ...fs.readdirSync(path.join(root, 'publicaciones')).filter((f) => f.endsWith('.html')).map((f) => 'publicaciones/' + f)];
+  for (const f of paginas) {
+    const nav = (read(f).match(/<nav[\s\S]*?<\/nav>/) || [''])[0];
+    const actual = f === 'investigacion-de-mercados.html' ? ' aria-current="page"' : '';
+    assert.match(nav, new RegExp(`<li><a href="/investigacion-de-mercados"${actual} aria-label="Investigación de mercados"><span class="nv-l">Investigación de mercados</span><span class="nv-s">Mercados</span></a></li>`), f);
+    const orden = ['/encuestas-electorales', '/investigacion-de-mercados', '/publicaciones"', '#servicios', 'Cotiza'].map((s) => nav.indexOf(s));
+    assert.ok(orden.every((n, i) => n > -1 && (i === 0 || n > orden[i - 1])), f + ': orden del menú');
+    assert.match(nav, /class="nav-wa"/, f + ': WhatsApp');
+  }
+});
