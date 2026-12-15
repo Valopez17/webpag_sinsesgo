@@ -249,6 +249,9 @@ MODOS = [
      'consultas ágiles a poblaciones conectadas.'),
 ]
 
+# Nota de alcance (aprobada por Sin Sesgo el 15 dic 2026): el levantamiento por enlace no es probabilístico
+NOTA_MODO = {'electronica': 'Nota: es una muestra no probabilística; complementa, no sustituye, a la encuesta presencial o telefónica.'}
+
 ICONO_MODO = {
     'vivienda': '<path d="M5 15 16 6l11 9"/><path d="M8 13v13h16V13"/><path d="M13.5 26v-7h5v7"/>',
     'telefono': '<rect x="10" y="4" width="12" height="24" rx="2.5"/><path d="M14 23.5h4"/><path d="M25 10a6 6 0 0 1 0 8M28 7a10 10 0 0 1 0 14"/>',
@@ -270,9 +273,10 @@ def metodo():
     for k, nombre, desc, xs, ideal in MODOS:
         modos += ('<article class="ee-modo ee-modo-%s">'
                   '<svg class="ee-modo-i" viewBox="0 0 32 32" aria-hidden="true" focusable="false">%s</svg>'
-                  '<h3>%s</h3><p>%s</p><ul>%s</ul>'
+                  '<h3>%s</h3><p>%s</p><ul>%s</ul>%s'
                   '<p class="ee-ideal"><b>Ideal para:</b> %s</p></article>') % (
-            k, ICONO_MODO[k], esc(nombre), esc(desc), ''.join('<li>%s</li>' % esc(x) for x in xs), esc(ideal))
+            k, ICONO_MODO[k], esc(nombre), esc(desc), ''.join('<li>%s</li>' % esc(x) for x in xs),
+            ('<p class="ee-modo-nota">%s</p>' % esc(NOTA_MODO[k])) if k in NOTA_MODO else '', esc(ideal))
     return '<div class="ee-modos">' + modos + '</div>'
 
 
