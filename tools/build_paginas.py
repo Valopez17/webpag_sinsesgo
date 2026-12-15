@@ -49,48 +49,17 @@ faq = [("¿Cuánto cuesta una encuesta electoral?", "Cada estudio se cotiza seg�
        ("¿En qué se diferencia de una encuesta de salida?", "La encuesta electoral mide preferencias antes de la elección; la de salida pregunta por el voto ya emitido el día de la jornada.")]
 faqh = ''
 for i, (q, a) in enumerate(faq):
-    o = 'true' if i == 0 else 'false'
+    o = 'false'  # rediseño: todas cerradas al cargar; las respuestas siguen en el HTML
     faqh += ('<div class="svc" data-open="%s"><button aria-expanded="%s" aria-controls="q%d" id="qb%d"><h3>%s</h3><span class="pm" aria-hidden="true">+</span></button>'
              '<div class="panel" id="q%d" role="region" aria-labelledby="qb%d"><div><div class="in"><p>%s</p></div></div></div></div>\n') % (o, o, i, i, q, i, i, a)
-uses = [("Intención de voto", "Por partido y por candidatura, con escenarios de competencia."), ("Perfiles competitivos", "Quién es conocido, quién gusta y quién gana frente a cada rival."),
-        ("Rechazo", "Los límites de crecimiento de cada aspirante."), ("Agenda ciudadana", "Los problemas que pesan en el voto de ese territorio."),
-        ("Evaluación de gobierno", "Municipal, estatal o federal."), ("Segmentos y zonas", "Edad, sexo, zona urbana o rural y, si la muestra lo permite, por distrito.")]
-usesh = ''.join('<div><h3>%s</h3><p>%s</p></div>' % u for u in uses)
-specs = [("Municipal", "400–800", "±4.9 a ±3.5"), ("Distrital", "600–1,200", "±4.0 a ±2.8"), ("Estatal", "1,000–3,000", "±3.1 a ±1.8"), ("Gran escala", "3,000+", "±1.8 o menos")]
-specsh = ''.join('<tr><th scope="row">%s</th><td class="num">%s</td><td class="num sm">%s <span>pts</span></td></tr>' % s for s in specs)
-inc = ["Diseño metodológico y muestral", "Cuestionario a la medida", "Levantamiento y supervisión", "Procesamiento estadístico", "Informe ejecutivo con gráficas y tabulados", "Ficha metodológica", "Base de datos anonimizada"]
-opt = ["Presentación de resultados", "Cruces avanzados", "Análisis territorial y cartografía", "Tablero interactivo", "Comparación con mediciones anteriores", "Seguimiento periódico"]
-cases = [("2021", "7,200", "cuestionarios", "Encuesta de salida · Gubernatura, estado de Zacatecas", "En casilla", "120 casillas en muestra; estimación con remuestreo bootstrap."),
-         ("2024", "600", "entrevistas", "Encuesta municipal · Fresnillo, Zacatecas", "Presencial en vivienda", "Muestreo polietápico estratificado, levantado en una jornada."),
-         ("2024", "600", "entrevistas", "Encuesta municipal · Villanueva, Zacatecas", "Presencial en vivienda", "20 encuestadores y 5 supervisores en campo."),
-         ("2024", "600", "entrevistas", "Encuesta municipal · Zacatecas (capital)", "Telefónica automatizada", "Voz sintética y filtrado automático de contestadoras; dos jornadas.")]
-casesh = ''.join('<article class="case"><p class="yr">%s · %s</p><p class="fig">%s<span>%s</span></p><h3>%s</h3><p>%s</p></article>' % (c[0], c[4], c[1], c[2], c[3], c[5]) for c in cases)
 
 
-import random
-rnd = random.Random(7)
 rows_d = [("Municipal", "400–800", 4.9, 3.5), ("Distrital", "600–1,200", 4.0, 2.8), ("Estatal", "1,000–3,000", 3.1, 1.8), ("Gran escala", "3,000+", 1.8, None)]
 ROWS = ''
 for k, n, a, b in rows_d:
     w2 = '<span class="w w2" style="--a:%s"></span>' % b if b else ''
     rng = ('±%s a ±%s <span>pts</span>' % (a, b)) if b else ('±%s o menos <span>pts</span>' % a)
     ROWS += ('<div class="sv-row" data-r><span class="k">%s</span><span class="n">%s</span><span class="sv-ci" aria-hidden="true"><span class="w w1" style="--a:%s"></span>%s<span class="ax"></span></span><span class="m">%s</span></div>\n' % (k, n, a, w2, rng))
-WAVE = ''.join('<i style="--k:%d;--h:%.2f"></i>' % (i, rnd.random()) for i in range(28))
-DOTS = '<i></i>' * 36
-bars = [("Seguridad", 34), ("Empleo", 21), ("Agua", 17), ("Servicios", 12), ("Salud", 9), ("Otro", 7)]
-BARS = ''.join('<div><span>%s</span><b style="--v:%d;--j:%d"></b><span>%d%%</span></div>' % (l, v, i, v) for i, (l, v) in enumerate(bars))
-cells = ''
-shades = ['#F8F9FA', '#DDE5F2', '#8FA6D3', '#3458A4', '#17212B']
-for r in range(7):
-    for c in range(10):
-        x = c * 26 + (13 if r % 2 else 0) + 14; y = r * 22 + 14
-        if (c == 0 and r in (0, 6)) or (c == 9 and r in (0, 1, 6)):
-            continue
-        col = shades[min(4, int(rnd.random() * 3 + (c / 9) * 2.2))]
-        pts = ' '.join('%.1f,%.1f' % (x + 13 * __import__('math').cos(__import__('math').pi / 3 * k + __import__('math').pi / 6), y + 13 * __import__('math').sin(__import__('math').pi / 3 * k + __import__('math').pi / 6)) for k in range(6))
-        cells += '<polygon points="%s" fill="%s" stroke="#fff" stroke-width="2"/>' % (pts, col)
-HEX = '<svg viewBox="0 0 290 170" aria-hidden="true">%s</svg>' % cells
-PEOPLE = '<i></i>' * 20 + '<i class="s"></i>' * 5
 # ---- Mapa por entidad: datos separados de la presentación; SVG prerenderizado (rastreable y sin JS) ----
 GEO = json.load(open(os.path.join(root, 'assets/data/mx-entidades.json'), encoding='utf-8'))
 MAPDATA = json.load(open(os.path.join(root, 'assets/data/mapa-encuestas-electorales.json'), encoding='utf-8'))
@@ -152,11 +121,24 @@ CTA_MAPA = ('<a class="btn solid tm-alt" href="/#contacto" data-modal data-ev="c
             '<a class="btn wa" href="' + WA.replace('CODE', 'MAPA') + '" data-wa="' + WA_ENT + '" rel="noopener" target="_blank" data-ev="whatsapp" data-loc="ee-mapa" data-entidad="">' + IC + 'WhatsApp</a>')
 TILEMAP_JSON = ('<script type="application/json" data-tm-data>' + json.dumps(MAPDATA, ensure_ascii=False, separators=(',', ':')) + '</script>').replace('</', '<\\/').replace('<\\/script>', '</script>')
 
+# Rediseño editorial: bloques nuevos en tools/electorales.py (SVG prerenderizado)
+# «Según el alcance» sin «Seguimiento periódico» (ya es un estudio del catálogo)
+INC_EE = ["Diseño muestral", "Cuestionario a la medida", "Levantamiento supervisado", "Procesamiento estadístico", "Informe con gráficas y tabulados", "Ficha metodológica", "Base de datos anonimizada"]
+OPT_EE = ["Presentación de resultados", "Cruces avanzados", "Análisis territorial y cartografía", "Tablero interactivo", "Comparación entre mediciones"]
+sys.path.insert(0, os.path.join(root, 'tools'))
+import electorales as EE
+
+
+def cot_ee(loc):
+    return '<a class="btn primary ee-cot" href="/#contacto" data-modal data-ev="cotiza" data-loc="ee-' + loc + '" data-servicio="Encuestas preelectorales">Solicitar cotización <i aria-hidden="true">→</i></a>'
+
+
 page = open(os.path.join(TPL, 'encuestas-electorales.html'), encoding='utf-8').read()
-for k, v in {'{{HEADER}}': header, '{{FOOTER}}': footer, '{{MBAR}}': mbar, '{{DIALOGS}}': dialogs, '{{ROWS}}': ROWS, '{{WAVE}}': WAVE, '{{DOTS}}': DOTS, '{{BARS}}': BARS, '{{HEX}}': HEX, 
-             '{{INC}}': ''.join('<li>%s</li>' % x for x in inc), '{{OPT}}': ''.join('<li>%s</li>' % x for x in opt), '{{FAQ}}': faqh,
+for k, v in {'{{HEADER}}': header, '{{FOOTER}}': footer, '{{MBAR}}': mbar, '{{DIALOGS}}': dialogs, '{{ROWS}}': ROWS, '{{FAQ}}': faqh,
              '{{TILEMAP_SVG}}': TILEMAP_SVG, '{{TILEMAP_JSON}}': TILEMAP_JSON, '{{TILEMAP_LEGEND}}': LEGEND, '{{CTA_MAPA}}': CTA_MAPA, '{{DIRECTORIO}}': DIRECTORIO,
-             '{{COT_HERO}}': cot('hero'), '{{WA_HERO}}': wa('HERO'), '{{COT_FAQ}}': cot('faq', 'btn'), '{{COT_END}}': cot('cierre'), '{{COT_MID}}': cot('medio'), '{{WA_MID}}': wa('MEDIO'), '{{WA_END}}': wa('CIERRE')}.items():
+             '{{HERO_VIZ}}': EE.heroe(), '{{ESTUDIOS}}': EE.estudios(), '{{MEDIMOS}}': EE.medimos(), '{{EXPERIENCIA}}': EE.experiencia(),
+             '{{METODO}}': EE.metodo(INC_EE, OPT_EE), '{{DATOS}}': EE.mexico_en_datos(root),
+             '{{COT_HERO}}': cot_ee('hero'), '{{COT_END}}': cot_ee('cierre'), '{{WA_END}}': wa('CIERRE', 'btn ee-wa')}.items():
     assert k in page, k
     page = page.replace(k, v)
 # Página actual: cabecera sólida y enlace del menú marcado
