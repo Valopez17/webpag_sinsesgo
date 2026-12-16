@@ -75,6 +75,33 @@
     "Entidades federativas"
    ],
    "imagen_alt": "Barras con las 13 preocupaciones de la población adulta en México en 2026: inseguridad 60.7%, salud 36.7% y aumento de precios 33.8% encabezan la lista"
+  },
+  {
+   "slug": "cuanto-trabajan-los-mexicanos",
+   "numero": "003",
+   "hero_pie": "Personas ocupadas según las horas que trabajaron en la semana: los picos están en 48 y 40 horas.",
+   "estado": "borrador",
+   "categoria": "economia-y-sociedad",
+   "titulo": "¿Cuánto trabajan realmente los mexicanos?",
+   "titulo_seo": "¿Cuántas horas trabajan los mexicanos? Jornada laboral 2026 | Sin Sesgo",
+   "descripcion": "La jornada mediana en México fue de 45 horas. Horas de trabajo por ocupación, trabajo en casa, informalidad e ingresos con datos de la ENOE del INEGI.",
+   "entradilla": "Horas de trabajo en México con datos de la ENOE, julio a septiembre de 2026",
+   "resumen_tarjeta": "La persona de en medio trabajó 45 horas a la semana, cinco más que la semana de 40. Quiénes llegan a 60 horas, el trabajo en casa y el ingreso por hora.",
+   "autor": {
+    "tipo": "Person",
+    "nombre": "Valeria Falcón",
+    "foto": "valeria-falcon"
+   },
+   "fecha_actualizacion": "2026-12-16",
+   "lectura_min": 6,
+   "etiquetas": [
+    "ENOE",
+    "INEGI",
+    "Jornada laboral",
+    "Mercado laboral",
+    "Semana de 40 horas"
+   ],
+   "imagen_alt": "Histograma de las horas trabajadas en una semana por las personas ocupadas en México, julio a septiembre de 2026: los picos están en 48 y 40 horas"
   }
  ],
  "reutilizacion": {
