@@ -514,7 +514,9 @@ section.pub-mx{padding-block:0}
    cada división del SINCO conserva su color en las gráficas 3, 4 y 5. La gráfica 1 usa sus dos familias (azul / coral).
    ====================================================================== */
 .pub-fig.is-html .v-w{display:block!important}.pub-fig.is-html .v-m{display:none!important}
-.pub-fig.is-html .pub-fig-i,.pub-fig.pj-f10 .pub-fig-i,.pub-fig.pj-f6 .pub-fig-i{max-width:none}
+.pub-fig.is-html .pub-fig-i,.pub-fig.pj-f10 .pub-fig-i,.pub-fig.pj-f6 .pub-fig-i,.pub-fig.pj-f8 .pub-fig-i,.pub-fig.pj-f9 .pub-fig-i{max-width:none}
+.pj-f8 .pub-fig-c .pub-svg,.pj-f9 .pub-fig-c .pub-svg{max-height:none}
+.pj-f8 .v-w .pub-svg,.pj-f9 .v-w .pub-svg{max-width:820px;margin-inline:auto}
 .pj-f6 .pub-fig-c .v-w .pub-svg{max-width:760px;margin-inline:auto}
 .pub-body>p.pj-intro{font:400 clamp(22px,2vw,26px)/1.42 var(--lectura,var(--serif));letter-spacing:-.01em;margin-bottom:.6em}
 .pub-body>p.pj-nota{font:500 15px/1.55 var(--sans);color:#3A4651;border-left:2px solid var(--line);padding-left:14px}
@@ -623,19 +625,10 @@ section.pub-mx{padding-block:0}
 .pj-dif{margin:12px 0 0;padding:12px 14px;border-radius:6px;font:600 16px/1.35 var(--sans);text-align:center}
 .pj-dif.is-for{background:#D6ECE9;color:#0F6B65}.pj-dif.is-inf{background:#E7E1F3;color:#5E4B94}
 .pj-dif b{font-weight:800}
-.pj-f8-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
-.pj-g8 .pj-pr{grid-template-columns:64px minmax(0,1fr) 54px}
-.pj-g8{padding:12px 14px 10px;margin:-12px -14px 0;border-radius:6px}
-.pj-g8.is-hi{background:#FCF0D6}
-.pj-g8-d{margin:6px 0 0;font:500 14px/1.3 var(--sans)}.pj-g8-d b{font-weight:800}
-.pj-f9 .pj-pr{grid-template-columns:190px minmax(0,1fr) 64px;border-bottom:1px solid var(--line);padding:9px 0}
-.pj-f9 .pj-pr-b{height:18px}
-.pj-f9 .pj-pr-b i{background:#A9C5E3}
-.pj-f9 .pj-pr.is-hi .pj-pr-b i{background:#E56A59}
-.pj-f9 .pj-pr.is-hi span{font-weight:800}
-.pj-f9-n{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;font:500 14.5px/1.45 var(--sans)}
-.pj-f9-n i{width:12px;height:12px;background:#E56A59;flex:none;margin-top:4px}
-.pj-f9-n b{font-weight:800}
+.pj-f8-b{margin-top:14px;background:var(--ink);color:var(--marfil);border-radius:8px;padding:16px 20px;text-align:center}
+.pj-f8-b p{margin:0;font:500 16px/1.45 var(--sans)}
+.pj-f8-b b{display:block;font:800 clamp(28px,3vw,38px)/1.1 var(--sans);letter-spacing:-.01em;color:#F0BE5B;margin-bottom:4px}
+.pj-f9-c{margin:10px 0 0;background:#FBE3DE;color:#9B3A2F;border-radius:8px;padding:14px 18px;text-align:center;font:600 clamp(15px,1.5vw,18px)/1.4 var(--sans)}
 
 /* 10 · dispersión interactiva */
 .pj-f10 .pj-sc-ley{font-size:13px}
@@ -677,14 +670,14 @@ section.pub-mx{padding-block:0}
 .pub-hero-d .pub-hero-v:has([data-pj-hero]){display:block}
 .pub-hero-v .pub-svg[data-pj-hero]{display:block;width:100%;height:auto;max-height:none!important}
 @media(min-width:901px){.pub-hero .pub-hero-g:has([data-pj-hero]){grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
-.pub-hero-d:has([data-pj-hero]) .pub-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pub-hero-d:has([data-pj-hero]) .pub-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pub-hero .pub-stats .is-t dt{color:#7FD6CB}.pub-hero .pub-stats .is-c dt{color:#F2A497}
 
 @media(max-width:820px){
  .pj-tres{grid-template-columns:1fr}
  .pj-tres li{border-left:0;border-top:1px solid var(--line);padding:14px 0}
  .pj-tres li:first-child{border-top:0;padding-top:0}
  .pj-tres h4{min-height:0}
- .pj-f8-g{grid-template-columns:1fr}
  .pj-sc-ctl{grid-template-columns:1fr}
  .pj-sc-ctl select,.pj-read,.pj-atajos{grid-column:1;grid-row:auto}
 }
@@ -706,8 +699,5 @@ section.pub-mx{padding-block:0}
  .pj-f3 .pj-l,.pj-f5 .pj-l{grid-column:1}
  .pj-f3 .pj-r.pj-ax,.pj-f5 .pj-r.pj-ax{display:grid}
  .pj-f3 .pj-b,.pj-f5 .pj-b{grid-column:1/-1}
- .pj-f9 .pj-pr{grid-template-columns:minmax(0,1fr) 58px}
- .pj-f9 .pj-pr span{grid-column:1/-1}
- .pj-f9 .pj-pr-b{grid-column:1}
  .pj-kpi{gap:12px}
 }

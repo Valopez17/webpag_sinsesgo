@@ -326,43 +326,95 @@ def fig07(D, refs, au):
                   clase='is-marco is-html')
 
 
-# ------------------------------------------------------------------ 08 · tramos por formalidad
+# ------------------------------------------------------------------ 08 · barras agrupadas: por encima de 48 horas casi coinciden
+GRUPOS8 = [('De 41 a', '47 horas'), ('Exactamente', '48 horas'), ('49 horas', 'o más')]
+
+
+def tramos_svg(D, modo):
+    TF = D['tramos_formales_e_informales']
+    if modo == 'ancho':
+        W, H, x0, x1, y0, yt, bw, gp, fv, fl, fd, fa = 760, 420, 60, 744, 296, 48, 76, 8, 19, 16, 21, 14
+    else:
+        W, H, x0, x1, y0, yt, bw, gp, fv, fl, fd, fa = 380, 400, 38, 372, 276, 48, 44, 6, 13.5, 13, 16, 12
+    Y = lambda v: y0 - (y0 - yt) * v / .30
+    slot = (x1 - x0) / 3
+    o = ['<rect x="%.1f" y="%d" width="%.1f" height="%d" rx="14" fill="#FCF0D6"/>' % (x0 + 2 * slot + slot * .05, yt - 36, slot * .9, y0 + fd + fl * 2 + 58 - (yt - 36))]
+    for v in (0, .10, .20, .30):
+        o.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#D6D0C4" stroke-dasharray="4 5"/>' % (x0, x1, Y(v), Y(v)))
+        o.append(text(x0 - 8, Y(v) + 5, '%d%%' % round(v * 100), size=fa, fill=MUTE, anchor='end'))
+    for g in range(3):
+        fv_, iv_ = TF['2'][g], TF['1'][g]
+        cx = x0 + slot * (g + .5)
+        for val, col, ct, dx in ((fv_, TURQUESA, TURQUESA_T, -(bw + gp) / 2), (iv_, VIOLETA, VIOLETA_T, (bw + gp) / 2)):
+            x = cx + dx - bw / 2
+            o.append('<rect x="%.1f" y="%.1f" width="%d" height="%.1f" rx="4" fill="%s"/>' % (x, Y(val), bw, y0 - Y(val), col))
+            o.append(text(cx + dx, Y(val) - 9, pct(val), size=fv, weight=800, fill=ct, anchor='middle'))
+        l1, l2 = GRUPOS8[g]
+        o.append(text(cx, y0 + fl + 12, l1, size=fl, weight=600, fill=INK, anchor='middle'))
+        o.append(text(cx, y0 + fl * 2 + 16, l2, size=fl, weight=600, fill=INK, anchor='middle'))
+        o.append(text(cx, y0 + fl * 2 + fd + 34, '%s pp' % f1(abs(fv_ - iv_) * 100), size=fd, weight=800, fill=INK, anchor='middle'))
+    return ('<svg class="pub-svg" viewBox="0 0 %d %d" role="img" aria-labelledby="pj-tr-%s" xmlns="http://www.w3.org/2000/svg"><title id="pj-tr-%s">Porcentaje de personas con jornada válida '
+            'por tramo de horas, empleo formal frente a informal: de 41 a 47 horas, %s y %s; exactamente 48 horas, %s y %s; 49 horas o más, %s y %s.</title>%s</svg>') % (
+        W, H, modo, modo, pct(TF['2'][0]), pct(TF['1'][0]), pct(TF['2'][1]), pct(TF['1'][1]), pct(TF['2'][2]), pct(TF['1'][2]), ''.join(o))
+
+
 def fig08(D, refs, au):
     TF = D['tramos_formales_e_informales']
+    assert [f1(abs(TF['2'][g] - TF['1'][g]) * 100) for g in range(3)] == ['3.7', '10.7', '0.2']   # calculadas antes de redondear (25.1% − 14.5% redondeados darían 10.6)
+    assert min(TF['2'][2], TF['1'][2]) > .23 and max(TF['2'][2], TF['1'][2]) < .25   # «casi 1 de cada 4»
     grupos = ['De 41 a 47 horas', 'Exactamente 48 horas', '49 horas o más']
-    vmax = 0.30
-    out = ''
-    for i, g in enumerate(grupos):
-        fv, iv = TF['2'][i], TF['1'][i]
-        dif = '' if i < 2 else '<p class="pj-g8-d">Diferencia: <b>%s puntos</b></p>' % f1(abs(fv - iv) * 100)
-        out += ('<div class="pj-g8%s"><h4>%s</h4>'
-                '<div class="pj-pr"><span>Formal</span><div class="pj-pr-b"><i class="is-for" style="width:%.3f%%"></i></div><b>%s</b></div>'
-                '<div class="pj-pr"><span>Informal</span><div class="pj-pr-b"><i class="is-inf" style="width:%.3f%%"></i></div><b>%s</b></div>%s</div>') % (
-            ' is-hi' if i == 2 else '', g, fv / vmax * 100, pct(fv), iv / vmax * 100, pct(iv), dif)
-    html = '<div class="pub-html pj-f8"><ul class="pj-key"><li><i class="is-for"></i>Empleo formal</li><li><i class="is-inf"></i>Empleo informal</li></ul><div class="pj-f8-g">%s</div></div>' % out
-    return figura('grafica-08', 8, 'Por encima de 48 horas, las cifras se parecen', 'Personas con jornada válida, según la formalidad del empleo principal.',
-                  html, '', refs['micro'],
-                  tabla(['Horas semanales', 'Formal', 'Informal'], [[g, pct(TF['2'][i]), pct(TF['1'][i])] for i, g in enumerate(grupos)]),
+    ley = '<ul class="pj-key"><li><i class="is-for"></i>Empleo formal</li><li><i class="is-inf"></i>Empleo informal</li></ul>'
+    banda = '<div class="pj-f8-b"><p><b>Casi 1 de cada 4</b> personas trabajó más de 48 horas, tanto en el empleo formal como en el informal.</p></div>'
+    return figura('grafica-08', 8, 'Por encima de 48 horas, las cifras casi coinciden', 'Porcentaje de personas ocupadas con jornada válida, según la formalidad de su empleo.',
+                  ley + tramos_svg(D, 'ancho') + banda, ley + tramos_svg(D, 'movil') + banda, refs['micro'],
+                  tabla(['Horas semanales', 'Formal', 'Informal', 'Diferencia (pp)'], [[g, pct(TF['2'][i]), pct(TF['1'][i]), f1(abs(TF['2'][i] - TF['1'][i]) * 100)] for i, g in enumerate(grupos)]),
                   [('Datos agregados (JSON)', au + 'jornadas-003-datos.json')],
-                  nota='Los porcentajes se calculan sobre todas las personas con jornada válida de cada grupo, incluidas quienes trabajaron menos de 35 horas.',
-                  clase='is-marco is-html')
+                  nota='pp: puntos porcentuales de diferencia entre ambos grupos, calculados antes de redondear. Los porcentajes se calculan sobre todas las personas con jornada válida de cada grupo, incluidas quienes trabajaron menos de 35 horas.',
+                  clase='is-marco pj-f8')
 
 
-# ------------------------------------------------------------------ 09 · jornada por ingreso
+# ------------------------------------------------------------------ 09 · columnas: jornadas parecidas, ingresos distintos
+CORTO9 = {'6': ('Sin', 'ingresos'), '1': ('Hasta', '1 SM'), '2': ('>1 a', '2 SM'), '3': ('>2 a', '3 SM'), '4': ('>3 a', '5 SM'), '5': ('Más de', '5 SM')}
+COL9 = {'6': AZUL, '1': AMARILLO, '2': CORAL, '3': TURQUESA, '4': TURQUESA, '5': CORAL}
+
+
+def ingreso_svg(D, modo):
+    I = D['ingreso']
+    if modo == 'ancho':
+        W, H, x0, x1, y0, yt, fv, fl, fa, bwf = 760, 400, 50, 744, 316, 44, 21, 16, 14, .66
+    else:
+        W, H, x0, x1, y0, yt, fv, fl, fa, bwf = 380, 370, 28, 374, 294, 40, 14.5, 13.5, 12.5, .76
+    Y = lambda v: y0 - (y0 - yt) * v / 50
+    slot = (x1 - x0) / 6
+    bw = slot * bwf
+    o = []
+    for v in range(0, 51, 10):
+        o.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#D6D0C4" stroke-dasharray="4 5"/>' % (x0, x1, Y(v), Y(v)))
+        o.append(text(x0 - 7, Y(v) + 4, str(v), size=fa, fill=MUTE, anchor='end'))
+    for n, (k, _) in enumerate(INGRESO):
+        v = I[k]['estimacion']
+        cx = x0 + slot * (n + .5)
+        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="4" fill="%s"/>' % (cx - bw / 2, Y(v), bw, y0 - Y(v), COL9[k]))
+        o.append(text(cx, Y(v) - 9, h(v), size=fv, weight=800, fill=INK, anchor='middle'))
+        l1, l2 = CORTO9[k]
+        o.append(text(cx, y0 + fl + 10, l1, size=fl, weight=800, fill=INK, anchor='middle'))
+        o.append(text(cx, y0 + fl * 2 + 14, l2, size=fl, weight=600, fill=INK, anchor='middle'))
+    return ('<svg class="pub-svg" viewBox="0 0 %d %d" role="img" aria-labelledby="pj-in-%s" xmlns="http://www.w3.org/2000/svg"><title id="pj-in-%s">Horas semanales en promedio según el ingreso '
+            'mensual: %s.</title>%s</svg>') % (W, H, modo, modo, '; '.join('%s, %s' % (nom, h(I[k]['estimacion'])) for k, nom in INGRESO), ''.join(o))
+
+
 def fig09(D, refs, au):
     I = D['ingreso']
-    filas = ''
-    for k, nom in INGRESO:
-        v = I[k]['estimacion']
-        hi = k in ('2', '5')
-        filas += '<div class="pj-pr pj-in%s"><span>%s</span><div class="pj-pr-b"><i style="width:%.3f%%"></i></div><b>%s</b></div>' % (' is-hi' if hi else '', nom, v / 50 * 100, h(v))
-    html = ('<div class="pub-html pj-f9">%s<p class="pj-f9-n"><i></i>Más de 1 y hasta 2 SM frente a más de 5 SM: <b>0.1 horas</b> de diferencia, dentro del margen de error de la encuesta.</p></div>') % filas
-    return figura('grafica-09', 9, 'Jornadas parecidas, ingresos distintos', 'Horas de trabajo por semana según el ingreso mensual en salarios mínimos (SM).',
-                  html, '', refs['micro'],
+    sup = [I[k]['estimacion'] for k in ('2', '3', '4', '5')]
+    assert (f1(min(sup)), f1(max(sup))) == ('45.5', '46.5')
+    msg = '<p class="pj-f9-c">A partir de más de un salario mínimo, las jornadas promedio oscilan entre %s y %s horas.</p>' % (f1(min(sup)), f1(max(sup)))
+    return figura('grafica-09', 9, 'Jornadas parecidas, ingresos distintos', 'Horas semanales de trabajo en promedio, según el ingreso mensual en salarios mínimos (SM).',
+                  ingreso_svg(D, 'ancho') + msg, ingreso_svg(D, 'movil') + msg, refs['micro'],
                   tabla(['Ingreso mensual', 'Horas promedio', 'IC 95%', 'Personas'], [[nom, f1(I[k]['estimacion']), '%s–%s' % (f1(I[k]['inf']), f1(I[k]['sup'])), miles(I[k]['N'])] for k, nom in INGRESO]),
                   [('Datos agregados (JSON)', au + 'jornadas-003-datos.json')],
-                  nota='Se excluye al 8.5% de personas con jornada válida que no especificó su ingreso. La diferencia estimada entre los dos grupos comparados fue de 0.11 horas (IC del 95% de −1.3 a 1.5).',
-                  clase='is-marco is-html')
+                  nota='En coral, los dos grupos comparados en el texto: su diferencia estimada, 0.11 horas (IC del 95% de −1.3 a 1.5), no es estadísticamente significativa. '
+                       'Se excluye al 8.5% de personas con jornada válida que no especificó su ingreso.',
+                  clase='is-marco pj-f9')
 
 
 # ------------------------------------------------------------------ 10 · dispersión interactiva
@@ -472,31 +524,33 @@ def histograma(D, au):
 
 
 # ------------------------------------------------------------------ encabezado, portada y biblioteca
-def hero_svg(D, w=520, h=300, uid='hero-003', rotulo=False):
-    """Las dos jornadas más frecuentes (exactamente 40 y 48 horas): círculos con área proporcional a las personas."""
-    H = D['horas']
-    n40, n48, base = H['40'], H['48'], D['controles'][1]
-    assert mill(n40) == '8.0 millones' and mill(n48) == '11.1 millones'
-    k = math.sqrt(n40 / n48)
-    top = 44 if rotulo else 6
-    R = min((h - top - 8) / 2, (w - 12) / (2 * (1 + k) + .06))
-    r, g = R * k, R * .06
-    m = (w - (2 * r + 2 * R + g)) / 2
-    yb = h - 6
-    c40, c48 = (m + r, yb - r), (m + 2 * r + g + R, yb - R)
+def hero_svg(D, w=520, h=330, uid='hero-003', rotulo=True):
+    """La jornada mediana (45 h) frente a la semana de 40 horas, en una regla de 35 a 50 horas."""
+    assert D['mediana_horas'] == 45
+    top = sorted(D['horas'].items(), key=lambda kv: -kv[1])[0][0]
+    assert top == '48'
+    e = w / 520
+    m = 26 * e
+    X = lambda v: m + (w - 2 * m) * (v - 35) / 15
     o = []
     if rotulo:
-        o.append(text(m, max(24, yb - 2 * R - 26), 'Las dos jornadas más frecuentes en México', size=20, weight=700, fill='#F3F0E9'))
-    for (cx, cy), rad, hrs, n, fill, tc, sub in ((c40, r, 40, n40, TURQUESA, '#FFFFFF', '#E3F3F1'), (c48, R, 48, n48, CORAL, TINTA, TINTA)):
-        o.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (cx, cy, rad, fill))
-        o.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-family="%s" font-size="%.1f" fill="%s">%d<tspan font-size="%.1f"> h</tspan></text>' % (
-            cx, cy + rad * .1, SERIF.replace("'", '&#39;'), rad * .62, tc, hrs, rad * .36))
-        fm, fp = max(17, round(rad * .17)), max(14, round(rad * .13))
-        o.append(text(cx, cy + rad * .36, mill(n), size=fm, weight=800, fill=sub, anchor='middle'))
-        o.append(text(cx, cy + rad * .36 + fm * 1.1, '%s del total' % pct(n / base), size=fp, weight=600, fill=sub, anchor='middle'))
-    return ('<svg class="pub-svg" data-pj-hero viewBox="0 0 %d %d" role="img" aria-labelledby="%s" xmlns="http://www.w3.org/2000/svg"><title id="%s">Las dos jornadas más '
-            'frecuentes en México: %s trabajaron exactamente 40 horas y %s, exactamente 48 horas, en la semana de referencia</title>%s</svg>') % (
-        w, h, uid, uid, mill(n40), mill(n48), ''.join(o))
+        o.append(text(m, 22 * e, 'LA SEMANA LABORAL EN MÉXICO', size=round(13 * max(e, 1.05)), weight=700, fill='#A9B4BE', extra=' letter-spacing="1.2"'))
+    o.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-family="%s" font-size="%.1f" fill="#FBF6EE">45<tspan font-size="%.1f" dx="%.1f">h</tspan></text>' % (
+        w / 2, 168 * e, SERIF.replace("'", '&#39;'), 158 * e, 60 * e, 4 * e))
+    o.append(text(w / 2, 204 * e, 'Jornada mediana semanal', size=round(19 * max(e, .95)), weight=600, fill='#C9D1D8', anchor='middle'))
+    yl = 272 * e
+    o.append(text((X(40) + X(45)) / 2, yl - 18 * e, '+5 horas', size=round(20 * max(e, .95)), weight=800, fill='#F2A497', anchor='middle'))
+    o.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="#55626F" stroke-width="%.1f"/>' % (X(35), X(50), yl, yl, 3 * e))
+    o.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>' % (X(40), X(45), yl, yl, CORAL, 9 * e))
+    for v in (35, 40, 48, 50):
+        col = '#7FD6CB' if v == 48 else '#8E9AA6'
+        o.append('<line x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f"/>' % (X(v), X(v), yl - 12 * e, yl + 12 * e, col, 2.5 * e))
+    o.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" stroke="#1B2530" stroke-width="%.1f"/>' % (X(45), yl, 11 * e, CORAL, 2 * e))
+    for v in (35, 40, 45, 48, 50):
+        col = '#F2A497' if v == 45 else ('#7FD6CB' if v == 48 else '#A9B4BE')
+        o.append(text(X(v), yl + 40 * e, str(v), size=round(22 * max(e, .9)), weight=800 if v in (45, 48) else 600, fill=col, anchor='middle'))
+    return ('<svg class="pub-svg" data-pj-hero viewBox="0 0 %d %d" role="img" aria-labelledby="%s" xmlns="http://www.w3.org/2000/svg"><title id="%s">La jornada mediana '
+            'semanal en México fue de 45 horas: cinco más que la semana de 40 horas. La jornada más frecuente fue de 48 horas.</title>%s</svg>') % (w, round(h), uid, uid, ''.join(o))
 
 
 def construir(ctx):
@@ -509,17 +563,17 @@ def construir(ctx):
             'sinco': [(R['inegi-enoe-micro'], '#fuente-inegi-enoe-micro'), (R['inegi-enoe-sinco'], '#fuente-inegi-enoe-sinco')]}
     figs = {('fig-%02d' % i): f(D, refs, au) for i, f in enumerate([fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08, fig09, fig10], 1)}
     figs['HISTOGRAMA'] = histograma(D, au)[0]
-    figs['HERO'] = '<div class="v-w">%s</div><div class="v-m">%s</div>' % (hero_svg(D), hero_svg(D, w=380, h=230, uid='hero-003-m'))
-    figs['HERO_PORTADA'] = hero_svg(D, w=600, h=420, uid='portada-003', rotulo=True)
-    figs['HERO_BIBLIOTECA'] = hero_svg(D, w=620, h=300, uid='bib-003')
+    figs['HERO'] = '<div class="v-w">%s</div><div class="v-m">%s</div>' % (hero_svg(D), hero_svg(D, w=380, h=245, uid='hero-003-m'))
+    figs['HERO_PORTADA'] = hero_svg(D, w=600, h=385, uid='portada-003')
+    figs['HERO_BIBLIOTECA'] = hero_svg(D, w=520, h=330, uid='bib-003', rotulo=False)
     return figs, []
 
 
 def bloques(ctx):
     D = cargar()
     P, U, T = D['horas_por_ocupacion']['pais'], D['umbrales'], D['distribucion_y_top3']
-    cifras = ('<dl class="pub-stats"><div><dt>45 h</dt><dd>Jornada mediana semanal</dd></div><div><dt>42 h</dt><dd>Promedio semanal</dd></div>'
-              '<div><dt>%s</dt><dd>Trabajó más de 40 horas</dd></div></dl><p class="pub-hero-src">Fuente: ENOE, 3T 2026, INEGI.</p>') % pct(U['mas40']['estimacion'])
+    cifras = ('<dl class="pub-stats"><div class="is-t"><dt>48 h</dt><dd>Jornada más frecuente</dd></div>'
+              '<div class="is-c"><dt>%s</dt><dd>Trabajó más de 40 horas</dd></div></dl><p class="pub-hero-src">Fuente: ENOE, 3T 2026, INEGI.</p>') % pct(U['mas40']['estimacion'])
     resumen = hallazgos([
         ('45 horas', 'trabajó la persona de en medio: cinco más que la semana de 40.', 'grafica-01', 'Gráfica 1'),
         ('18.8%', 'de las jornadas de 60 horas o más correspondió a policías, vigilantes y conductores de pasajeros.', 'grafica-04', 'Gráfica 4'),
