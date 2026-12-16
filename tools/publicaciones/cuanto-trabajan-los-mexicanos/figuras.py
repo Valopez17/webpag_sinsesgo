@@ -23,6 +23,12 @@ FRIO = ['#DCE5F0', '#A9BEDA', '#3E62A8']          # menos de 45 h (de claro a az
 CALIDO = ['#F3B7A6', '#DE7560', '#9E3A2E']        # 45 h o más (de coral claro a terracota profundo)
 RAMPA = ['#F2CDA6', '#E48E66', '#C4553D', '#7E2B22']  # más de 40 h: 41–47, 48, 49–59, 60+
 NEUTRO = '#DDD8CC'
+# Paleta editorial de la serie (complementaria al coral institucional)
+CORAL, TURQUESA, VIOLETA, AZUL, AMARILLO, TINTA = '#E56A59', '#14867F', '#7864B0', '#538BC5', '#E7A632', '#202C38'
+CORAL_T, TURQUESA_T, VIOLETA_T = '#B8463A', '#0F6B65', '#5E4B94'   # versiones de texto (contraste AA sobre marfil)
+# Color propio de cada división del SINCO: se repite en las gráficas 3, 4 y 5 para que el lector la reconozca
+DIV_COL = {'8': TURQUESA, '1': CORAL, '4': AMARILLO, '5': VIOLETA, '3': AZUL, '7': '#5FB3A9', '2': '#D98B5F', '6': '#A493CF', '9': '#8DB3DD'}
+RANGOS4 = [TURQUESA, AMARILLO, CORAL, VIOLETA]   # más de 40 h: 41–47, 48, 49–59, 60+
 TERRA, PIZARRA, PIZARRA_L = '#C4553D', '#7A8A99', '#C3CAD1'
 PETROLEO, MINERAL, MOSTAZA = '#397C85', '#3458A4', '#C9962B'
 SERIF = "'Instrument Serif',Georgia,serif"
@@ -102,7 +108,7 @@ def h(n):
     return ('%.1f' % n) + ' h'
 
 
-def filas_barras(filas, vmax, linea=40, clase=''):
+def filas_barras(filas, vmax, linea=40, clase='', pre=''):
     """Barras horizontales en HTML. filas: [dict(nombre, ej, valor, color, hi)]. La línea discontinua marca 40 horas."""
     lp = linea / vmax * 100
     ax = '<div class="pj-r pj-ax" aria-hidden="true"><span></span><div class="pj-b"><s style="left:%.2f%%">%d horas</s></div><span></span></div>' % (lp, linea)
@@ -111,7 +117,7 @@ def filas_barras(filas, vmax, linea=40, clase=''):
         out.append('<div class="pj-r%s"><div class="pj-l"><b>%s</b>%s</div><div class="pj-b"><i style="width:%.2f%%;background:%s"></i><s style="left:%.2f%%"></s></div>'
                    '<span class="pj-v">%s</span></div>' % (' is-hi' if r.get('hi') else '', esc(r['nombre']), ('<small>Ej. %s.</small>' % esc(r['ej'])) if r.get('ej') else '',
                                                            r['valor'] / vmax * 100, r['color'], lp, h(r['valor'])))
-    return '<div class="pub-html pj-rows%s">%s%s</div>' % ((' ' + clase) if clase else '', ax, ''.join(out))
+    return '<div class="pub-html pj-rows%s">%s%s%s</div>' % ((' ' + clase) if clase else '', pre, ax, ''.join(out))
 
 
 def tabla(enc, filas):
@@ -159,13 +165,13 @@ def fig02(D, refs, au):
     for i in sorted(range(4), key=lambda i: -(exact[i] - n[i]))[:total - sum(n)]:
         n[i] += 1
     assert sum(n) == 54
-    colores = sum(([RAMPA[i]] * n[i] for i in range(4)), []) + [NEUTRO] * (100 - sum(n))
+    colores = sum(([RANGOS4[i]] * n[i] for i in range(4)), []) + [NEUTRO] * (100 - sum(n))
     cel, gap = 26, 6
     pts = ''.join('<circle cx="%d" cy="%d" r="%d" fill="%s"/>' % ((i % 10) * (cel + gap) + cel // 2, (i // 10) * (cel + gap) + cel // 2, cel // 2, c) for i, c in enumerate(colores))
     W = 10 * cel + 9 * gap
     svg = ('<svg class="pj-waffle" viewBox="0 0 %d %d" role="img" aria-label="De cada 100 personas ocupadas, 54 trabajaron más de 40 horas: 12.5 de 41 a 47, 18.4 exactamente 48, '
            '12.5 de 49 a 59 y 10.7 sesenta o más." xmlns="http://www.w3.org/2000/svg">%s</svg>') % (W, W, pts)
-    ley = ''.join('<li><i style="background:%s"></i><span>%s</span><b>%s</b><small>%s</small></li>' % (RAMPA[i], lab, pct(TR[k]['estimacion']), mill(TR[k]['personas']))
+    ley = ''.join('<li><i style="background:%s"></i><span>%s</span><b>%s</b><small>%s</small></li>' % (RANGOS4[i], lab, pct(TR[k]['estimacion']), mill(TR[k]['personas']))
                   for i, (k, lab) in enumerate(claves))
     html = ('<div class="pub-html pj-f2"><div class="pj-f2-w">%s</div><div class="pj-f2-t">'
             '<p class="pj-big"><b>%s</b> trabajó más de 40 horas</p><ul class="pj-ley">%s</ul>'
@@ -185,10 +191,10 @@ def fig02(D, refs, au):
 # ------------------------------------------------------------------ 03 · nueve divisiones
 def fig03(D, refs, au):
     dv = sorted(D['divisiones'].items(), key=lambda kv: -kv[1]['estimacion'])
-    filas = [dict(nombre=DIVISIONES[k][0], ej=DIVISIONES[k][1], valor=v['estimacion'], color=TERRA if i == 0 else (PIZARRA if v['estimacion'] >= 40 else PIZARRA_L), hi=i == 0)
+    filas = [dict(nombre=DIVISIONES[k][0], ej=DIVISIONES[k][1], valor=v['estimacion'], color=DIV_COL[k], hi=i == 0)
              for i, (k, v) in enumerate(dv)]
     return figura('grafica-03', 3, 'Las nueve divisiones del trabajo en México', 'Horas semanales en promedio por división ocupacional del SINCO. La línea punteada marca 40 horas.',
-                  filas_barras(filas, 60), '', refs['sinco'],
+                  filas_barras(filas, 60, clase='pj-f3'), '', refs['sinco'],
                   tabla(['División SINCO', 'Horas promedio', 'IC 95%'], [['%s · %s' % (k, DIVISIONES[k][0]), f1(v['estimacion']), '%s–%s' % (f1(v['inf']), f1(v['sup']))] for k, v in dv]),
                   [('Datos agregados (JSON)', au + 'jornadas-003-datos.json')], clase='is-marco is-html')
 
@@ -200,9 +206,9 @@ def fig04(D, refs, au):
     cols = ''
     for i, (k, nom) in enumerate(tres):
         s = HO[k]['share60']
-        cols += ('<li><span class="pj-rank">%d</span><h4>%s</h4><small>SINCO %s</small><p class="pj-h">%s<span>h por semana en promedio</span></p>'
+        cols += ('<li style="--c:%s"><span class="pj-rank">%d</span><h4>%s</h4><small>SINCO %s</small><p class="pj-h">%s<span>h por semana en promedio</span></p>'
                  '<div class="pj-mini" role="img" aria-label="%s llegó a 60 horas o más"><i style="width:%.2f%%"></i></div><p class="pj-mini-t"><b>%s</b> llegó a 60 horas o más</p></li>') % (
-            i + 1, esc(nom), k, f1(R[k]['estimacion']), pct(s), s * 100, pct(s))
+            DIV_COL[k[0]], i + 1, esc(nom), k, f1(R[k]['estimacion']), pct(s), s * 100, pct(s))
     t60 = T['tres_60']['estimacion']
     html = ('<div class="pub-html pj-f4"><ol class="pj-tres">%s</ol>'
             '<div class="pj-f4-b"><p><b>%s</b> de todas las jornadas de 60 horas o más correspondió a estas tres ocupaciones: <b class="pj-strong">casi 1 de cada 5</b>.</p>'
@@ -218,35 +224,79 @@ def fig04(D, refs, au):
 # ------------------------------------------------------------------ 05 · diez ocupaciones
 def fig05(D, refs, au):
     top = sorted(D['ranking'].items(), key=lambda kv: -kv[1]['estimacion'])[:10]
-    filas = [dict(nombre=v['nombre'], ej=EJEMPLOS_TOP[i], valor=v['estimacion'], color=TERRA if i < 3 else PIZARRA, hi=i < 3) for i, (k, v) in enumerate(top)]
+    filas = [dict(nombre=v['nombre'], ej=EJEMPLOS_TOP[i], valor=v['estimacion'], color=DIV_COL[k[0]], hi=i < 3) for i, (k, v) in enumerate(top)]
+    presentes = []
+    for k, _ in top:
+        if k[0] not in presentes:
+            presentes.append(k[0])
+    cuenta = {d: sum(1 for k, _ in top if k[0] == d) for d in presentes}
+    presentes.sort(key=lambda d: -cuenta[d])
+    corto = {'5': 'Servicios personales y vigilancia', '8': 'Operadores y conductores de transporte', '1': 'Funcionarios, directores y jefes',
+             '4': 'Comerciantes y ventas', '7': 'Artesanos, construcción y oficios', '2': 'Profesionistas y técnicos', '3': 'Auxiliares administrativos',
+             '6': 'Actividades agropecuarias', '9': 'Actividades elementales'}
+    pre = '<ul class="pj-key pj-f5-key">%s</ul>' % ''.join('<li><i style="background:%s"></i>%s <b>%d</b></li>' % (DIV_COL[d], corto[d], cuenta[d]) for d in presentes)
     return figura('grafica-05', 5, 'Diez ocupaciones con jornadas largas',
                   'Los diez promedios más altos de 171 ocupaciones con al menos 150 casos válidos cada una. La línea punteada marca 40 horas.',
-                  filas_barras(filas, 70), '', refs['sinco'],
+                  filas_barras(filas, 70, clase='pj-f5', pre=pre), '', refs['sinco'],
                   tabla(['Grupo SINCO', 'Casos', 'Horas promedio', 'IC 95%'], [['%s · %s' % (k, v['nombre']), miles(v['n']), f1(v['estimacion']), '%s–%s' % (f1(v['inf']), f1(v['sup']))] for k, v in top]),
                   [('Datos agregados (JSON)', au + 'jornadas-003-datos.json')],
-                  nota='Los ejemplos ilustran cada categoría; el promedio corresponde al grupo completo. Las posiciones cercanas pueden variar por el error muestral: '
+                  nota='El color indica la división ocupacional, como en la gráfica 3; el número, cuántas de las diez ocupaciones pertenecen a ella. Los ejemplos ilustran cada categoría; el promedio corresponde al grupo completo. Las posiciones cercanas pueden variar por el error muestral: '
                        'los intervalos de confianza al 95% están en «Datos».', clase='is-marco is-html')
 
 
-# ------------------------------------------------------------------ 06 · trabajo económico + hogar
+# ------------------------------------------------------------------ 06 · líneas cruzadas: la brecha se invierte
+def cruce_svg(D, modo):
+    C = D['completa']
+    if modo == 'ancho':
+        W, H, xa, xb, yt, yb, fn, fv, fh, fd = 760, 400, 240, 530, 78, 340, 16, 30, 15, 15
+    else:
+        W, H, xa, xb, yt, yb, fn, fv, fh, fd = 380, 420, 112, 268, 86, 360, 14, 26, 13, 13
+    Y = lambda v: yb - (yb - yt) * (v - 35) / 30
+    o = []
+    for x in (xa, xb):
+        o.append('<line x1="%d" x2="%d" y1="%d" y2="%d" stroke="#D6D0C4" stroke-width="2"/>' % (x, x, yt - 10, yb + 8))
+    cab = [('Solo trabajo', 'económico'), ('Trabajo económico más', 'hogar y cuidados')] if modo == 'ancho' else [('Solo trabajo', 'económico'), ('Económico más', 'hogar y cuidados')]
+    for x, (l1, l2) in zip((xa, xb), cab):
+        o.append(text(x, 22, l1, size=fh, weight=600, fill='#3A4651', anchor='middle'))
+        o.append(text(x, 22 + fh + 4, l2, size=fh, weight=600, fill='#3A4651', anchor='middle'))
+    ser = [('1', 'Hombres', VIOLETA, VIOLETA_T), ('2', 'Mujeres', TURQUESA, TURQUESA_T)]
+    a = {k: Y(C[k]['economico']) for k, *_ in ser}
+    b = {k: Y(C[k]['media']['estimacion']) for k, *_ in ser}
+    for k, nom, col, ct in ser:
+        o.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="%s" stroke-width="%d" stroke-linecap="round"/>' % (xa, xb, a[k], b[k], col, 7 if modo == 'ancho' else 6))
+    for k, nom, col, ct in ser:
+        for x, y in ((xa, a[k]), (xb, b[k])):
+            o.append('<circle cx="%d" cy="%.1f" r="%d" fill="%s" stroke="#FBF9F4" stroke-width="3"/>' % (x, y, 10 if modo == 'ancho' else 8, col))
+    # Rótulos: a la izquierda (valor económico) y a la derecha (total), nombre arriba del valor
+    for k, nom, col, ct in ser:
+        ya, yb2 = a[k], b[k]
+        o.append(text(xa - 18, ya - fv * .55, nom, size=fn, weight=800, fill=ct, anchor='end'))
+        o.append(text(xa - 18, ya + fv * .42, h(C[k]['economico']), size=fv, weight=800, fill=ct, anchor='end'))
+        o.append(text(xb + 18, yb2 - fv * .55, nom, size=fn, weight=800, fill=ct, anchor='start'))
+        o.append(text(xb + 18, yb2 + fv * .42, h(C[k]['media']['estimacion']), size=fv, weight=800, fill=ct, anchor='start'))
+    # Diferencias dentro de cada cuña: antes y después del cruce
+    d1 = f1(C['1']['economico'] - C['2']['economico'])
+    d2 = f1(C['2']['media']['estimacion'] - C['1']['media']['estimacion'])
+    # Diferencias al pie de cada columna: quién trabajó más en cada comparación
+    for x, txt, col in ((xa, '+%s h para ellos' % d1, VIOLETA_T), (xb, '+%s h para ellas' % d2, TURQUESA_T)):
+        o.append('<rect x="%.1f" y="%d" width="%.1f" height="%d" rx="%d" fill="%s"/>' % (x - len(txt) * fd * .29, yb + 18, len(txt) * fd * .58, fd + 14, (fd + 14) // 2, '#EDE8F6' if col == VIOLETA_T else '#DCEFEC'))
+        o.append(text(x, yb + 18 + fd + 3, txt, size=fd, weight=800, fill=col, anchor='middle'))
+    return ('<svg class="pub-svg" viewBox="0 0 %d %d" role="img" aria-labelledby="pj-cruce-%s" xmlns="http://www.w3.org/2000/svg"><title id="pj-cruce-%s">'
+            'Solo con trabajo económico, los hombres sumaron %s y las mujeres %s: %s horas más para ellos. Al sumar el trabajo doméstico y de cuidados sin pago, '
+            'las mujeres llegaron a %s y los hombres a %s: %s horas más para ellas.</title>%s</svg>') % (
+        W, H, modo, modo, h(C['1']['economico']), h(C['2']['economico']), d1, h(C['2']['media']['estimacion']), h(C['1']['media']['estimacion']), d2, ''.join(o))
+
+
 def fig06(D, refs, au):
     C = D['completa']
-    vmax = 65
-    filas = ''
-    for k, nom in (('1', 'Hombres'), ('2', 'Mujeres')):
-        c = C[k]
-        filas += ('<div class="pj-st"><p class="pj-st-n"><b>%s</b><span>%s en total</span></p><div class="pj-st-b">'
-                  '<i class="is-eco" style="width:%.3f%%"><span>%s</span></i><i class="is-hog" style="width:%.3f%%"><span>%s</span></i></div></div>') % (
-            nom, h(c['media']['estimacion']), c['economico'] / vmax * 100, f1(c['economico']), c['hogar'] / vmax * 100, f1(c['hogar']))
-    html = ('<div class="pub-html pj-f6"><ul class="pj-key"><li><i class="is-eco"></i>Trabajo económico</li><li><i class="is-hog"></i>Trabajo doméstico y cuidados sin pago</li></ul>%s'
-            '<div class="pj-f6-d"><p><b>+%s h</b> de trabajo económico para los hombres</p><p><b>+%s h</b> de trabajo total para las mujeres</p></div></div>') % (
-        filas, f1(C['1']['economico'] - C['2']['economico']), f1(C['2']['media']['estimacion'] - C['1']['media']['estimacion']))
+    banda = ('<div class="pj-f6-b"><p>Trabajo doméstico y de cuidados sin pago, por semana</p>'
+             '<dl><div><dt>Hombres</dt><dd class="is-h">%s</dd></div><div><dt>Mujeres</dt><dd class="is-m">%s</dd></div></dl></div>') % (h(C['1']['hogar']), h(C['2']['hogar']))
     return figura('grafica-06', 6, 'Al sumar el trabajo en casa, la brecha se invierte', 'Horas semanales en México entre quienes reportaron ambos tiempos.',
-                  html, '', refs['micro'],
+                  cruce_svg(D, 'ancho') + banda, cruce_svg(D, 'movil') + banda, refs['micro'],
                   tabla(['Grupo', 'Trabajo económico (h)', 'Hogar y cuidados (h)', 'Total (h)', 'IC 95% del total'],
                         [[nom, f1(C[k]['economico']), f1(C[k]['hogar']), f1(C[k]['media']['estimacion']), '%s–%s' % (f1(C[k]['media']['inf']), f1(C[k]['media']['sup']))] for k, nom in (('1', 'Hombres'), ('2', 'Mujeres'))]),
                   [('Datos agregados (JSON)', au + 'jornadas-003-datos.json')],
-                  nota='Solo se consideran cuidados exclusivos. Las cifras se redondean por separado y los totales se calculan antes de redondear.', clase='is-marco is-html')
+                  nota='Solo se consideran cuidados exclusivos. Las cifras se redondean por separado y los totales se calculan antes de redondear.', clase='is-marco pj-f6')
 
 
 # ------------------------------------------------------------------ 07 · formalidad, dos cortes
@@ -284,10 +334,11 @@ def fig08(D, refs, au):
     out = ''
     for i, g in enumerate(grupos):
         fv, iv = TF['2'][i], TF['1'][i]
-        out += ('<div class="pj-g8"><h4>%s</h4>'
+        dif = '' if i < 2 else '<p class="pj-g8-d">Diferencia: <b>%s puntos</b></p>' % f1(abs(fv - iv) * 100)
+        out += ('<div class="pj-g8%s"><h4>%s</h4>'
                 '<div class="pj-pr"><span>Formal</span><div class="pj-pr-b"><i class="is-for" style="width:%.3f%%"></i></div><b>%s</b></div>'
-                '<div class="pj-pr"><span>Informal</span><div class="pj-pr-b"><i class="is-inf" style="width:%.3f%%"></i></div><b>%s</b></div></div>') % (
-            g, fv / vmax * 100, pct(fv), iv / vmax * 100, pct(iv))
+                '<div class="pj-pr"><span>Informal</span><div class="pj-pr-b"><i class="is-inf" style="width:%.3f%%"></i></div><b>%s</b></div>%s</div>') % (
+            ' is-hi' if i == 2 else '', g, fv / vmax * 100, pct(fv), iv / vmax * 100, pct(iv), dif)
     html = '<div class="pub-html pj-f8"><ul class="pj-key"><li><i class="is-for"></i>Empleo formal</li><li><i class="is-inf"></i>Empleo informal</li></ul><div class="pj-f8-g">%s</div></div>' % out
     return figura('grafica-08', 8, 'Por encima de 48 horas, las cifras se parecen', 'Personas con jornada válida, según la formalidad del empleo principal.',
                   html, '', refs['micro'],
@@ -320,7 +371,7 @@ def dispersion_svg(D, modo, sel='8342'):
     W, H, x0, x1, y0, y1, fs, r1, r2 = (760, 470, 56, 740, 430, 34, 13, 4.6, 6.2) if modo == 'ancho' else (380, 470, 40, 370, 430, 30, 11, 4, 5.4)
     X = lambda v: x0 + (x1 - x0) * (v - 10) / 60
     Y = lambda v: y0 - (y0 - y1) * v / 125
-    o = ['<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#F6E1DA"/>' % (X(40), Y(ref), X(70) - X(40), y0 - Y(ref))]
+    o = ['<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#FBE3DE"/>' % (X(40), Y(ref), X(70) - X(40), y0 - Y(ref))]
     for p in (0, 25, 50, 75, 100, 125):
         o.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" stroke="#DAD5CB"/>' % (x0, x1, Y(p), Y(p)))
         o.append(text(x0 - 6, Y(p) + 4, '$%d' % p, size=fs, fill=MUTE, anchor='end'))
@@ -335,7 +386,7 @@ def dispersion_svg(D, modo, sel='8342'):
     claves = [k for k, _, _ in DESTACADAS]
     for k in [k for k in sorted(Q) if k not in claves] + claves:
         d = Q[k]
-        col = (TERRA if d['mediana'] < ref else PETROLEO) if d['horas'] > 40 else '#A7B1BB'
+        col = (CORAL if d['mediana'] < ref else TURQUESA) if d['horas'] > 40 else '#B5C3D3'
         es = k in claves
         o.append('<circle class="pj-pt" data-k="%s" cx="%.1f" cy="%.1f" r="%.1f" fill="%s" stroke="#fff" stroke-width=".8"><title>%s · %s · %s por hora</title></circle>' % (
             k, X(d['horas']), Y(d['mediana']), r2 if es else r1, col, esc(d['nombre']), h(d['horas']), pesos(d['mediana'])))
@@ -356,7 +407,7 @@ def fig10(D, refs, au):
     opts = ''.join('<option value="%s"%s>%s</option>' % (k, ' selected' if k == '8342' else '', esc(Q[k]['nombre'])) for k in sorted(Q, key=lambda k: Q[k]['nombre'].lower()))
     atajos = ''.join('<button type="button" data-pj-elige="%s"><b>%s</b>%s</button>' % (k, L, esc(c)) for k, L, c in DESTACADAS)
     ley = ('<ul class="pj-key pj-sc-ley"><li><i style="background:%s"></i>Más de 40 horas y menos de %s por hora</li><li><i style="background:%s"></i>Más de 40 horas y %s por hora o más</li>'
-           '<li><i style="background:#A7B1BB"></i>Hasta 40 horas</li></ul>') % (TERRA, pesos(ref), PETROLEO, pesos(ref))
+           '<li><i style="background:#B5C3D3"></i>Hasta 40 horas</li></ul>') % (CORAL, pesos(ref), TURQUESA, pesos(ref))
     ctl = ('<div class="pj-sc-ctl"><label for="pj-pick">Elige una ocupación o selecciona un punto</label><select id="pj-pick" data-pj-pick>%s</select>'
            '<div class="pj-read" aria-live="polite" data-pj-read><b>%s</b>%s semanales en promedio · %s por hora de mediana'
            '<small>IC 95%% de la mediana de %s a %s · %s casos · Cobertura de %s</small></div>'
@@ -388,7 +439,7 @@ def hist_svg(D, modo):
     for i, n in enumerate(vals):
         p = n * 100 / base
         hrs = i + 1
-        col = (MINERAL if hrs == 40 else '#9DB2D3') if hrs < 45 else (TERRA if hrs == 48 else '#E8A08C')
+        col = (AZUL if hrs == 40 else '#A9C5E3') if hrs < 45 else (CORAL if hrs == 48 else '#F2B1A7')
         o.append('<rect class="pj-hb" data-i="%d" x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="%s"/>' % (i, x0 + i * step + step * .08, Y(p), step * .84, y0 - Y(p), col))
     for i in (9, 19, 29, 39, 47, 59, 69, 84):
         o.append(text(x0 + (i + .5) * step, y0 + 18, '85+' if i == 84 else str(i + 1), size=fs, fill=INK if i in (39, 47) else MUTE, weight=700 if i in (39, 47) else 500, anchor='middle'))
@@ -421,23 +472,31 @@ def histograma(D, au):
 
 
 # ------------------------------------------------------------------ encabezado, portada y biblioteca
-def hero_svg(D, w=520, h=170, oscuro=True, uid='hero-003'):
-    horas = D['horas']
-    vals = [horas.get(str(i), 0) for i in range(1, 85)] + [sum(v for k, v in horas.items() if int(k) >= 85)]
-    vmax = max(vals)
-    step = w / 85
-    fr, ca = ('#8FA6D3', '#F09A84') if oscuro else ('#9DB2D3', '#E8A08C')
+def hero_svg(D, w=520, h=300, uid='hero-003', rotulo=False):
+    """Las dos jornadas más frecuentes (exactamente 40 y 48 horas): círculos con área proporcional a las personas."""
+    H = D['horas']
+    n40, n48, base = H['40'], H['48'], D['controles'][1]
+    assert mill(n40) == '8.0 millones' and mill(n48) == '11.1 millones'
+    k = math.sqrt(n40 / n48)
+    top = 44 if rotulo else 6
+    R = min((h - top - 8) / 2, (w - 12) / (2 * (1 + k) + .06))
+    r, g = R * k, R * .06
+    m = (w - (2 * r + 2 * R + g)) / 2
+    yb = h - 6
+    c40, c48 = (m + r, yb - r), (m + 2 * r + g + R, yb - R)
     o = []
-    for i, n in enumerate(vals):
-        bh = n / vmax * (h - 28)
-        hrs = i + 1
-        col = ('#DDE5F2' if hrs == 40 else fr) if hrs < 45 else ('#F26D6D' if hrs == 48 else ca)
-        o.append('<rect x="%.2f" y="%.2f" width="%.2f" height="%.2f" fill="%s"/>' % (i * step, h - 18 - bh, step * .8, bh, col))
-    tc = '#F3F0E9' if oscuro else INK
-    o.append(text(39.5 * step, h - 4, '40 h', size=12, weight=700, fill=tc, anchor='middle'))
-    o.append(text(47.5 * step, h - 4, '48 h', size=12, weight=700, fill=tc, anchor='middle'))
-    return ('<svg class="pub-svg" viewBox="0 0 %d %d" role="img" aria-labelledby="%s" xmlns="http://www.w3.org/2000/svg"><title id="%s">Personas ocupadas según las horas '
-            'trabajadas en la semana: los picos están en 48 y 40 horas</title>%s</svg>') % (w, h, uid, uid, ''.join(o))
+    if rotulo:
+        o.append(text(m, max(24, yb - 2 * R - 26), 'Las dos jornadas más frecuentes en México', size=20, weight=700, fill='#F3F0E9'))
+    for (cx, cy), rad, hrs, n, fill, tc, sub in ((c40, r, 40, n40, TURQUESA, '#FFFFFF', '#E3F3F1'), (c48, R, 48, n48, CORAL, TINTA, TINTA)):
+        o.append('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (cx, cy, rad, fill))
+        o.append('<text x="%.1f" y="%.1f" text-anchor="middle" font-family="%s" font-size="%.1f" fill="%s">%d<tspan font-size="%.1f"> h</tspan></text>' % (
+            cx, cy + rad * .1, SERIF.replace("'", '&#39;'), rad * .62, tc, hrs, rad * .36))
+        fm, fp = max(17, round(rad * .17)), max(14, round(rad * .13))
+        o.append(text(cx, cy + rad * .36, mill(n), size=fm, weight=800, fill=sub, anchor='middle'))
+        o.append(text(cx, cy + rad * .36 + fm * 1.1, '%s del total' % pct(n / base), size=fp, weight=600, fill=sub, anchor='middle'))
+    return ('<svg class="pub-svg" data-pj-hero viewBox="0 0 %d %d" role="img" aria-labelledby="%s" xmlns="http://www.w3.org/2000/svg"><title id="%s">Las dos jornadas más '
+            'frecuentes en México: %s trabajaron exactamente 40 horas y %s, exactamente 48 horas, en la semana de referencia</title>%s</svg>') % (
+        w, h, uid, uid, mill(n40), mill(n48), ''.join(o))
 
 
 def construir(ctx):
@@ -450,9 +509,9 @@ def construir(ctx):
             'sinco': [(R['inegi-enoe-micro'], '#fuente-inegi-enoe-micro'), (R['inegi-enoe-sinco'], '#fuente-inegi-enoe-sinco')]}
     figs = {('fig-%02d' % i): f(D, refs, au) for i, f in enumerate([fig01, fig02, fig03, fig04, fig05, fig06, fig07, fig08, fig09, fig10], 1)}
     figs['HISTOGRAMA'] = histograma(D, au)[0]
-    figs['HERO'] = '<div class="v-w">%s</div><div class="v-m">%s</div>' % (hero_svg(D), hero_svg(D, uid='hero-003-m'))
-    figs['HERO_PORTADA'] = hero_svg(D, w=620, h=300, uid='portada-003')
-    figs['HERO_BIBLIOTECA'] = hero_svg(D, w=620, h=260, uid='bib-003')
+    figs['HERO'] = '<div class="v-w">%s</div><div class="v-m">%s</div>' % (hero_svg(D), hero_svg(D, w=380, h=230, uid='hero-003-m'))
+    figs['HERO_PORTADA'] = hero_svg(D, w=600, h=420, uid='portada-003', rotulo=True)
+    figs['HERO_BIBLIOTECA'] = hero_svg(D, w=620, h=300, uid='bib-003')
     return figs, []
 
 

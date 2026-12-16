@@ -79,7 +79,7 @@
   {
    "slug": "cuanto-trabajan-los-mexicanos",
    "numero": "003",
-   "hero_pie": "Personas ocupadas según las horas que trabajaron en la semana: los picos están en 48 y 40 horas.",
+   "hero_pie": "Las dos jornadas más frecuentes: exactamente 40 y exactamente 48 horas a la semana. El área de cada círculo es proporcional al número de personas.",
    "estado": "borrador",
    "categoria": "economia-y-sociedad",
    "titulo": "¿Cuánto trabajan realmente los mexicanos?",
@@ -101,7 +101,7 @@
     "Mercado laboral",
     "Semana de 40 horas"
    ],
-   "imagen_alt": "Histograma de las horas trabajadas en una semana por las personas ocupadas en México, julio a septiembre de 2026: los picos están en 48 y 40 horas"
+   "imagen_alt": "Las dos jornadas más frecuentes en México, julio a septiembre de 2026: 8.0 millones de personas trabajaron exactamente 40 horas y 11.1 millones, exactamente 48"
   }
  ],
  "reutilizacion": {
