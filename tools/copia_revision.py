@@ -49,8 +49,9 @@ def main(slug, salida):
     s = re.sub(r'<link rel="stylesheet" href="/assets/css/([\w.-]+\.css)">', lambda m: '<style>%s</style>' % css_local(leer('assets/css/' + m.group(1))), s)
     assert not re.search(r'<link rel="stylesheet" href="/assets/', s), 'hoja de estilo local sin incrustar'
     s = s.replace('</head>', '<style>%s</style>\n</head>' % fontface, 1)
-    for js in ['main.js', 'publicaciones.js', 'servicios.js']:
-        s = re.sub(r'<script src="/assets/js/%s"[^>]*></script>' % re.escape(js), lambda m: '<script>%s</script>' % leer('assets/js/' + js), s)
+    # todos los scripts locales de la página (no una lista fija: una publicación nueva puede traer el suyo)
+    s = re.sub(r'<script src="/assets/js/([\w.-]+\.js)"[^>]*></script>', lambda m: '<script>%s</script>' % leer('assets/js/' + m.group(1)), s)
+    assert not re.search(r'<script src="/assets/', s), 'script local sin incrustar'
     # scripts que la página carga más tarde (p. ej., el mapa por entidad): se incrustan como data URI
     # Se guardan inertes en el propio HTML (<script type="text/plain">) y el cargador los ejecuta como script en línea.
     # No se usan data: URI ni URLs externas: las vistas previas aisladas (CSP sin «data:») y sin conexión los bloquean.

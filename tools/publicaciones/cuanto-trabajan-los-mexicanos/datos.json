@@ -1,0 +1,50 @@
+{
+ "id": "cuanto-trabajan-los-mexicanos",
+ "descripcion": "Investigación 003. Las cifras vienen tal cual de agregados.json, el objeto de datos agregados del HTML editorial aprobado (fuente_v8.html, v8). figuras.py no recalcula ninguna cifra: solo las formatea y comprueba que las afirmaciones del texto coinciden con esos agregados y con el cuadro 2 del boletín 703/26 del INEGI.",
+ "corte": "2026-12-16",
+ "fuentes": [
+  {
+   "id": "inegi-enoe-micro",
+   "institucion": "INEGI",
+   "titulo": "Encuesta Nacional de Ocupación y Empleo (ENOE), población de 15 años y más: microdatos del tercer trimestre de 2026 (SDEMT326, COE1T326 y COE2T326)",
+   "fecha": "2026",
+   "url": "https://www.inegi.org.mx/programas/enoe/15ymas/#Microdatos",
+   "consultado": "2026-12-16"
+  },
+  {
+   "id": "inegi-enoe-boletin",
+   "institucion": "INEGI",
+   "titulo": "Encuesta Nacional de Ocupación y Empleo (ENOE), tercer trimestre de 2026. Comunicado de prensa 703/26, cuadro 2, p. 6",
+   "fecha": "2026-11-25",
+   "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/enoe/enoe2026_11.pdf#page=6",
+   "consultado": "2026-12-16"
+  },
+  {
+   "id": "inegi-enoe-sinco",
+   "institucion": "INEGI",
+   "titulo": "Clasificaciones de la ENOE: Sistema Nacional de Clasificación de Ocupaciones (SINCO) 2019",
+   "fecha": "s. f.",
+   "url": "https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/clasificaciones_enoe_123.pdf",
+   "consultado": "2026-12-16"
+  },
+  {
+   "id": "inegi-enoe-estructura",
+   "institucion": "INEGI",
+   "titulo": "ENOE: estructura de la base de datos (referencia de codificación 2025)",
+   "fecha": "2025",
+   "url": "https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/doc/enoe_325_fd_c_bas_amp.pdf",
+   "consultado": "2026-12-16"
+  },
+  {
+   "id": "dof-decreto-2026",
+   "institucion": "Diario Oficial de la Federación",
+   "titulo": "Decreto publicado el 1 de mayo de 2026 en el Diario Oficial de la Federación",
+   "fecha": "2026-05-01",
+   "url": "https://dof.gob.mx/abrirPDF.php?anio=2026&archivo=01052026-VES.pdf&repo=#page=4",
+   "consultado": "2026-12-16"
+  }
+ ],
+ "validacion": [
+  "16 dic 2026, Sin Sesgo (web): las seis categorías de duración de la jornada del cuadro 2 del comunicado 703/26 (25 nov 2026) suman 60,162,442 personas ocupadas, el mismo universo de agregados.json; «más de 48 horas» = 13,976,474 en ambos."
+ ]
+}

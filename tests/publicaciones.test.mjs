@@ -126,7 +126,10 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     assert.ok(figs.length >= 3 || !conFiguras);
     for (const id of figs) {
       const fig = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</figure>', html.indexOf(`id="${id}"`)));
-      assert.equal((fig.match(/<svg class="pub-svg"[^>]*role="img"/g) || []).length, 2, id);
+      // versión de escritorio y móvil en SVG, o una sola composición HTML adaptable (texto real, legible por lectores de pantalla)
+      const nSvg = (fig.match(/<svg class="pub-svg"[^>]*role="img"/g) || []).length;
+      const nHtml = (fig.match(/<div class="pub-html[ "]/g) || []).length;
+      assert.ok(nSvg === 2 || (nHtml === 1 && new RegExp(`<figure class="[^"]*\\bis-html\\b[^"]*" id="${id}"`).test(html)), id);
       // datos tabulares ocultos tras el botón «Datos», con su tabla
       assert.match(fig, new RegExp(`data-accion="datos"[^>]*aria-controls="${id}-datos"`), id);
       assert.match(fig, new RegExp(`<div class="pub-data" id="${id}-datos">[\\s\\S]*?<table`), id);

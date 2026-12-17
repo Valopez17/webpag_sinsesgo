@@ -263,7 +263,7 @@ def referencias(fuentes):
     """Referencias abreviadas «Institución (año + letra)» en el orden de la lista de fuentes."""
     grupos = {}
     for f in fuentes:
-        grupos.setdefault((f['institucion'], f['fecha'][:4]), []).append(f['id'])
+        grupos.setdefault((f['institucion'], 's. f.' if f['fecha'].startswith('s') else f['fecha'][:4]), []).append(f['id'])
     out = {}
     for (inst, y), ids in grupos.items():
         for i, fid in enumerate(ids):

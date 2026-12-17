@@ -70,7 +70,7 @@
   if(acc==='datos'){var d=document.getElementById(b.getAttribute('aria-controls'));var abre=d.hidden;d.hidden=!abre;b.setAttribute('aria-expanded',abre?'true':'false');if(abre)track('chart_data',{chart:id});return}
   if(acc==='ampliar'&&zoom&&zoom.showModal){
    // se amplía la versión de escritorio con su contexto: subtítulo (unidades), leyenda, notas y fuentes
-   var src=fig.querySelector('.v-w .pub-svg');if(!src)return;
+   var src=fig.querySelector('.v-w .pub-svg')||fig.querySelector('.v-w .pub-html');if(!src)return;
    var v=zoom.querySelector('.pub-zoom-v'),x=zoom.querySelector('.pub-zoom-x'),esc=zoom.querySelector('[data-zoom-escala]');
    v.className='pub-zoom-v';
    if(fig.classList.contains('is-tinta'))v.classList.add('is-tinta');
