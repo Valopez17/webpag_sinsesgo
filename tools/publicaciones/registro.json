@@ -80,7 +80,7 @@
    "slug": "cuanto-trabajan-los-mexicanos",
    "numero": "003",
    "hero_pie": "La persona de en medio trabajó 45 horas a la semana: cinco más que la semana de 40.",
-   "estado": "borrador",
+   "estado": "publicada",
    "categoria": "economia-y-sociedad",
    "titulo": "¿Cuánto trabajan realmente los mexicanos?",
    "titulo_seo": "¿Cuántas horas trabajan los mexicanos? Jornada laboral 2026 | Sin Sesgo",
@@ -92,7 +92,8 @@
     "nombre": "Valeria Falcón",
     "foto": "valeria-falcon"
    },
-   "fecha_actualizacion": "2026-12-16",
+   "fecha_publicacion": "2026-12-17",
+   "fecha_actualizacion": "2026-12-17",
    "lectura_min": 6,
    "etiquetas": [
     "ENOE",
