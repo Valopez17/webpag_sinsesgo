@@ -31,7 +31,8 @@ test('El hero del inicio no cambia y el bloque de publicaciones vive entre sus m
   assert.ok(a > index.indexOf('id="nosotros"') && b > a && b < index.indexOf('<section class="cta" id="contacto"'));
   assert.ok(index.indexOf('<div class="hero2" id="hero">') < a);
   const bloque = index.slice(a, b);
-  const vis = reg.publicaciones.filter(publicada);
+  // las tres más recientes por fecha de publicación (no por orden del registro)
+  const vis = reg.publicaciones.filter(publicada).sort((x, y) => (y.fecha_publicacion > x.fecha_publicacion ? 1 : -1));
   if (!vis.length) assert.equal(bloque.trim(), '<!-- publicaciones:inicio -->');
   else {
     assert.match(bloque, /<a class="btn" href="\/publicaciones">Ver todas las publicaciones/);
