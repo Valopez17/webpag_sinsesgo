@@ -1,199 +1,202 @@
 {
- "serie": "México, en datos",
- "descripcion_serie": "Investigaciones originales de Sin Sesgo sobre elecciones, mercados y sociedad en México, construidas con datos oficiales verificables, gráficas propias y metodología abierta.",
- "categorias": [
-  {
-   "slug": "electoral",
-   "nombre": "Electoral",
-   "descripcion": "Procesos electorales, reglas, participación y geografía del voto."
-  },
-  {
-   "slug": "mercados",
-   "nombre": "Mercados",
-   "descripcion": "Consumo, marcas y comportamiento de compra."
-  },
-  {
-   "slug": "economia-y-sociedad",
-   "nombre": "Economía y sociedad",
-   "descripcion": "Población, bienestar, trabajo y opinión pública."
+  "serie": "México, en datos",
+  "descripcion_serie": "Investigaciones originales de Sin Sesgo sobre elecciones, mercados y sociedad en México, construidas con datos oficiales verificables, gráficas propias y metodología abierta.",
+  "categorias": [
+    {
+      "slug": "electoral",
+      "nombre": "Electoral",
+      "descripcion": "Procesos electorales, reglas, participación y geografía del voto."
+    },
+    {
+      "slug": "mercados",
+      "nombre": "Mercados",
+      "descripcion": "Consumo, marcas y comportamiento de compra."
+    },
+    {
+      "slug": "economia-y-sociedad",
+      "nombre": "Economía y sociedad",
+      "descripcion": "Población, bienestar, trabajo y opinión pública."
+    }
+  ],
+  "publicaciones": [
+    {
+      "slug": "elecciones-mexico-2027",
+      "estado": "publicada",
+      "categoria": "electoral",
+      "titulo": "Elecciones México 2027: qué se elige, dónde y con qué reglas",
+      "titulo_seo": "Elecciones México 2027: qué se elige, dónde y con qué reglas | Sin Sesgo",
+      "descripcion": "El 6 de junio de 2027 se eligen 500 diputaciones federales y 19,288 cargos locales en las 32 entidades. Cartograma, gráficas y datos del INE y el TEPJF.",
+      "entradilla": "El 6 de junio de 2027 votan las 32 entidades: 500 diputaciones federales y 19,288 cargos locales, la mayoría en los ayuntamientos. Ordenamos lo que está en juego con datos oficiales del INE y del Tribunal Electoral.",
+      "resumen_tarjeta": "500 diputaciones federales, 17 gubernaturas y 19,288 cargos locales: el mapa de lo que se vota el 6 de junio.",
+      "autor": {
+        "tipo": "Person",
+        "nombre": "Valeria Falcón",
+        "foto": "valeria-falcon"
+      },
+      "fecha_publicacion": "2026-12-12",
+      "fecha_actualizacion": "2026-12-12",
+      "lectura_min": 7,
+      "etiquetas": [
+        "Elecciones 2027",
+        "INE",
+        "Gubernaturas",
+        "Cámara de Diputados",
+        "Ayuntamientos"
+      ],
+      "imagen_alt": "Cartograma hexagonal de México con las 17 entidades que eligen gubernatura en 2027 resaltadas en azul",
+      "hero_pie": "En azul claro, las 17 entidades que eligen gubernatura el 6 de junio de 2027. Fuente: TEPJF e INE.",
+      "numero": "001"
+    },
+    {
+      "slug": "que-preocupa-a-mexico",
+      "numero": "002",
+      "portada": {
+        "fondo": "#F26D6D",
+        "texto": "#17212B",
+        "grafico": "#F3F0E9"
+      },
+      "hero_pie": "Principales preocupaciones por entidad federativa: 13 temas × 32 entidades. A mayor intensidad, mayor porcentaje.",
+      "estado": "publicada",
+      "categoria": "economia-y-sociedad",
+      "titulo": "¿Qué preocupa a México?",
+      "titulo_seo": "Principales problemas de México por estado 2026 | Sin Sesgo",
+      "descripcion": "Explora los principales problemas que preocupan a los mexicanos en 2026. Compara las 32 entidades federativas con datos de la ENVIPE del INEGI.",
+      "entradilla": "Los principales problemas de cada estado en 2026",
+      "resumen_tarjeta": "Inseguridad, salud y precios encabezan las preocupaciones del país, pero el orden cambia de un estado a otro: 13 temas en las 32 entidades.",
+      "autor": {
+        "tipo": "Person",
+        "nombre": "Valeria Falcón",
+        "foto": "valeria-falcon"
+      },
+      "fecha_publicacion": "2026-12-13",
+      "fecha_actualizacion": "2026-12-13",
+      "lectura_min": 3,
+      "etiquetas": [
+        "ENVIPE 2026",
+        "INEGI",
+        "Inseguridad",
+        "Percepción ciudadana",
+        "Entidades federativas"
+      ],
+      "imagen_alt": "Barras con las 13 preocupaciones de la población adulta en México en 2026: inseguridad 60.7%, salud 36.7% y aumento de precios 33.8% encabezan la lista"
+    },
+    {
+      "slug": "cuanto-trabajan-los-mexicanos",
+      "numero": "003",
+      "hero_pie": "La persona de en medio trabajó 45 horas a la semana: cinco más que la semana de 40.",
+      "estado": "publicada",
+      "categoria": "economia-y-sociedad",
+      "titulo": "¿Cuánto trabajan realmente los mexicanos?",
+      "titulo_seo": "¿Cuántas horas trabajan los mexicanos? Jornada laboral 2026 | Sin Sesgo",
+      "descripcion": "La jornada mediana en México fue de 45 horas. Horas de trabajo por ocupación, trabajo en casa, informalidad e ingresos con datos de la ENOE del INEGI.",
+      "entradilla": "Horas de trabajo en México con datos de la ENOE, julio a septiembre de 2026",
+      "resumen_tarjeta": "La persona de en medio trabajó 45 horas a la semana, cinco más que la semana de 40. Quiénes llegan a 60 horas, el trabajo en casa y el ingreso por hora.",
+      "autor": {
+        "tipo": "Person",
+        "nombre": "Valeria Falcón",
+        "foto": "valeria-falcon"
+      },
+      "fecha_publicacion": "2026-12-17",
+      "fecha_actualizacion": "2026-12-17",
+      "lectura_min": 6,
+      "etiquetas": [
+        "ENOE",
+        "INEGI",
+        "Jornada laboral",
+        "Mercado laboral",
+        "Semana de 40 horas"
+      ],
+      "imagen_alt": "La jornada mediana semanal en México fue de 45 horas, cinco más que la semana de 40, en julio a septiembre de 2026"
+    },
+    {
+      "slug": "margen-de-error-encuestas",
+      "numero": "004",
+      "estado": "borrador",
+      "categoria": "electoral",
+      "titulo": "¿Qué significa el margen de error de una encuesta electoral?",
+      "titulo_seo": "Margen de error en encuestas electorales: cómo leerlo | Sin Sesgo",
+      "descripcion": "Qué mide el margen de error, por qué la ventaja entre dos opciones tiene un margen casi del doble y qué datos exige el INE publicar en cada encuesta.",
+      "entradilla": "Una guía para leer encuestas rumbo a 2027: qué mide el margen de error, por qué una ventaja de 4 puntos puede no significar nada y por qué una encuesta nacional no sirve para medir una entidad.",
+      "resumen_tarjeta": "±3.1 puntos con 1,000 entrevistas, pero ±5.5 para la ventaja entre dos opciones. Cómo leer el margen de error.",
+      "autor": {
+        "tipo": "Person",
+        "nombre": "Valeria Falcón",
+        "foto": "valeria-falcon"
+      },
+      "fecha_actualizacion": "2026-12-17",
+      "lectura_min": 6,
+      "etiquetas": [
+        "Encuestas",
+        "Margen de error",
+        "Metodología",
+        "Elecciones 2027",
+        "INE"
+      ],
+      "imagen_alt": "Gráfica del margen de error de una encuesta según el número de entrevistas",
+      "hero_pie": ""
+    },
+    {
+      "slug": "en-que-gastan-los-hogares",
+      "numero": "005",
+      "estado": "borrador",
+      "categoria": "mercados",
+      "titulo": "¿En qué gastan los hogares de cada estado?",
+      "titulo_seo": "Gasto de los hogares en México por estado, ENIGH 2024 | Sin Sesgo",
+      "descripcion": "El gasto mensual de los hogares y qué parte va a alimentos, transporte, educación o salud en cada estado, con microdatos de la ENIGH 2024 del INEGI.",
+      "entradilla": "Con los microdatos de la ENIGH 2024 calculamos cómo reparten su gasto los hogares de las 32 entidades: en Chiapas, casi la mitad se va en comida; en el norte, alrededor de un tercio.",
+      "resumen_tarjeta": "En Chiapas, 46.5 % del gasto del hogar es comida; en Coahuila, 31.8 %. El gasto de los hogares por estado, con datos de la ENIGH 2024.",
+      "autor": {
+        "tipo": "Person",
+        "nombre": "Valeria Falcón",
+        "foto": "valeria-falcon"
+      },
+      "fecha_actualizacion": "2026-12-17",
+      "lectura_min": 5,
+      "etiquetas": [
+        "ENIGH",
+        "INEGI",
+        "Gasto de los hogares",
+        "Consumo",
+        "Entidades federativas"
+      ],
+      "imagen_alt": "Franja con la proporción del gasto del hogar destinada a alimentos en las 32 entidades, de Coahuila a Chiapas",
+      "hero_pie": ""
+    },
+    {
+      "slug": "compras-por-internet",
+      "numero": "006",
+      "estado": "borrador",
+      "categoria": "mercados",
+      "bloque_comercial": "mercados",
+      "titulo": "¿Quién hace compras por internet en México?",
+      "titulo_seo": "Compras por internet en México por estado y edad | Sin Sesgo",
+      "descripcion": "Quién hace compras por internet en México: por estado, edad y nivel socioeconómico, qué compra y por qué no. Microdatos de la ENDUTIH 2025.",
+      "entradilla": "86.1 % de la población usa internet, pero solo 37.3 % de los usuarios compra en línea. Medimos quién compra, en qué estados, qué compra y por qué la mayoría todavía no lo hace.",
+      "resumen_tarjeta": "37.3 % de los usuarios de internet compra en línea: 47.4 % en la Ciudad de México y 20.6 % en Chiapas.",
+      "autor": {
+        "tipo": "Person",
+        "nombre": "Valeria Falcón",
+        "foto": "valeria-falcon"
+      },
+      "fecha_actualizacion": "2026-12-17",
+      "lectura_min": 5,
+      "etiquetas": [
+        "ENDUTIH",
+        "INEGI",
+        "Compras por internet",
+        "Comercio electrónico",
+        "Consumidor"
+      ],
+      "imagen_alt": "Barras con el porcentaje de usuarios de internet que compran en línea según estrato socioeconómico, de 20.0 % a 58.4 %",
+      "hero_pie": ""
+    }
+  ],
+  "reutilizacion": {
+    "estado": "propuesta",
+    "texto": [
+      "Medios de comunicación, docentes e investigadores pueden reproducir las gráficas, las piezas para redes y el CSV de esta investigación sin fines comerciales, siempre que citen «Fuente: Sin Sesgo, México, en datos» con enlace a la investigación.",
+      "No deben alterarse los datos, las escalas ni las proporciones de las gráficas, ni recortarlas de forma que cambie su sentido. La reproducción no implica que Sin Sesgo respalde una opinión, candidatura o partido.",
+      "Para usos comerciales, adaptaciones de las gráficas o su inclusión en materiales de campaña, escríbenos a contacto@sinsesgo.com."
+    ]
   }
- ],
- "publicaciones": [
-  {
-   "slug": "elecciones-mexico-2027",
-   "estado": "publicada",
-   "categoria": "electoral",
-   "titulo": "Elecciones México 2027: qué se elige, dónde y con qué reglas",
-   "titulo_seo": "Elecciones México 2027: qué se elige, dónde y con qué reglas | Sin Sesgo",
-   "descripcion": "El 6 de junio de 2027 se eligen 500 diputaciones federales y 19,288 cargos locales en las 32 entidades. Cartograma, gráficas y datos del INE y el TEPJF.",
-   "entradilla": "El 6 de junio de 2027 votan las 32 entidades: 500 diputaciones federales y 19,288 cargos locales, la mayoría en los ayuntamientos. Ordenamos lo que está en juego con datos oficiales del INE y del Tribunal Electoral.",
-   "resumen_tarjeta": "500 diputaciones federales, 17 gubernaturas y 19,288 cargos locales: el mapa de lo que se vota el 6 de junio.",
-   "autor": {
-    "tipo": "Person",
-    "nombre": "Valeria Falcón",
-    "foto": "valeria-falcon"
-   },
-   "fecha_publicacion": "2026-12-12",
-   "fecha_actualizacion": "2026-12-12",
-   "lectura_min": 7,
-   "etiquetas": [
-    "Elecciones 2027",
-    "INE",
-    "Gubernaturas",
-    "Cámara de Diputados",
-    "Ayuntamientos"
-   ],
-   "imagen_alt": "Cartograma hexagonal de México con las 17 entidades que eligen gubernatura en 2027 resaltadas en azul",
-   "hero_pie": "En azul claro, las 17 entidades que eligen gubernatura el 6 de junio de 2027. Fuente: TEPJF e INE.",
-   "numero": "001"
-  },
-  {
-   "slug": "que-preocupa-a-mexico",
-   "numero": "002",
-   "portada": {
-    "fondo": "#F26D6D",
-    "texto": "#17212B",
-    "grafico": "#F3F0E9"
-   },
-   "hero_pie": "Principales preocupaciones por entidad federativa: 13 temas × 32 entidades. A mayor intensidad, mayor porcentaje.",
-   "estado": "publicada",
-   "categoria": "economia-y-sociedad",
-   "titulo": "¿Qué preocupa a México?",
-   "titulo_seo": "Principales problemas de México por estado 2026 | Sin Sesgo",
-   "descripcion": "Explora los principales problemas que preocupan a los mexicanos en 2026. Compara las 32 entidades federativas con datos de la ENVIPE del INEGI.",
-   "entradilla": "Los principales problemas de cada estado en 2026",
-   "resumen_tarjeta": "Inseguridad, salud y precios encabezan las preocupaciones del país, pero el orden cambia de un estado a otro: 13 temas en las 32 entidades.",
-   "autor": {
-    "tipo": "Person",
-    "nombre": "Valeria Falcón",
-    "foto": "valeria-falcon"
-   },
-   "fecha_publicacion": "2026-12-13",
-   "fecha_actualizacion": "2026-12-13",
-   "lectura_min": 3,
-   "etiquetas": [
-    "ENVIPE 2026",
-    "INEGI",
-    "Inseguridad",
-    "Percepción ciudadana",
-    "Entidades federativas"
-   ],
-   "imagen_alt": "Barras con las 13 preocupaciones de la población adulta en México en 2026: inseguridad 60.7%, salud 36.7% y aumento de precios 33.8% encabezan la lista"
-  },
-  {
-   "slug": "cuanto-trabajan-los-mexicanos",
-   "numero": "003",
-   "hero_pie": "La persona de en medio trabajó 45 horas a la semana: cinco más que la semana de 40.",
-   "estado": "publicada",
-   "categoria": "economia-y-sociedad",
-   "titulo": "¿Cuánto trabajan realmente los mexicanos?",
-   "titulo_seo": "¿Cuántas horas trabajan los mexicanos? Jornada laboral 2026 | Sin Sesgo",
-   "descripcion": "La jornada mediana en México fue de 45 horas. Horas de trabajo por ocupación, trabajo en casa, informalidad e ingresos con datos de la ENOE del INEGI.",
-   "entradilla": "Horas de trabajo en México con datos de la ENOE, julio a septiembre de 2026",
-   "resumen_tarjeta": "La persona de en medio trabajó 45 horas a la semana, cinco más que la semana de 40. Quiénes llegan a 60 horas, el trabajo en casa y el ingreso por hora.",
-   "autor": {
-    "tipo": "Person",
-    "nombre": "Valeria Falcón",
-    "foto": "valeria-falcon"
-   },
-   "fecha_publicacion": "2026-12-17",
-   "fecha_actualizacion": "2026-12-17",
-   "lectura_min": 6,
-   "etiquetas": [
-    "ENOE",
-    "INEGI",
-    "Jornada laboral",
-    "Mercado laboral",
-    "Semana de 40 horas"
-   ],
-   "imagen_alt": "La jornada mediana semanal en México fue de 45 horas, cinco más que la semana de 40, en julio a septiembre de 2026"
-  },
-  {
-   "slug": "margen-de-error-encuestas",
-   "numero": "004",
-   "estado": "borrador",
-   "categoria": "electoral",
-   "titulo": "¿Qué significa el margen de error de una encuesta electoral?",
-   "titulo_seo": "Margen de error en encuestas electorales: cómo leerlo | Sin Sesgo",
-   "descripcion": "Qué mide el margen de error, por qué la ventaja entre dos opciones tiene un margen casi del doble y qué datos exige el INE publicar en cada encuesta.",
-   "entradilla": "Una guía para leer encuestas rumbo a 2027: qué mide el margen de error, por qué una ventaja de 4 puntos puede no significar nada y por qué una encuesta nacional no sirve para medir una entidad.",
-   "resumen_tarjeta": "±3.1 puntos con 1,000 entrevistas, pero ±5.5 para la ventaja entre dos opciones. Cómo leer el margen de error.",
-   "autor": {
-    "tipo": "Organization",
-    "nombre": "Sin Sesgo"
-   },
-   "fecha_actualizacion": "2026-12-17",
-   "lectura_min": 6,
-   "etiquetas": [
-    "Encuestas",
-    "Margen de error",
-    "Metodología",
-    "Elecciones 2027",
-    "INE"
-   ],
-   "imagen_alt": "Gráfica del margen de error de una encuesta según el número de entrevistas",
-   "hero_pie": ""
-  },
-  {
-   "slug": "en-que-gastan-los-hogares",
-   "numero": "005",
-   "estado": "borrador",
-   "categoria": "mercados",
-   "titulo": "¿En qué gastan los hogares de cada estado?",
-   "titulo_seo": "Gasto de los hogares en México por estado, ENIGH 2024 | Sin Sesgo",
-   "descripcion": "El gasto mensual de los hogares y qué parte va a alimentos, transporte, educación o salud en cada estado, con microdatos de la ENIGH 2024 del INEGI.",
-   "entradilla": "Con los microdatos de la ENIGH 2024 calculamos cómo reparten su gasto los hogares de las 32 entidades: en Chiapas, casi la mitad se va en comida; en el norte, alrededor de un tercio.",
-   "resumen_tarjeta": "En Chiapas, 46.5 % del gasto del hogar es comida; en Coahuila, 31.8 %. El gasto de los hogares por estado, con datos de la ENIGH 2024.",
-   "autor": {
-    "tipo": "Organization",
-    "nombre": "Sin Sesgo"
-   },
-   "fecha_actualizacion": "2026-12-17",
-   "lectura_min": 5,
-   "etiquetas": [
-    "ENIGH",
-    "INEGI",
-    "Gasto de los hogares",
-    "Consumo",
-    "Entidades federativas"
-   ],
-   "imagen_alt": "Franja con la proporción del gasto del hogar destinada a alimentos en las 32 entidades, de Coahuila a Chiapas",
-   "hero_pie": ""
-  },
-  {
-   "slug": "compras-por-internet",
-   "numero": "006",
-   "estado": "borrador",
-   "categoria": "mercados",
-   "bloque_comercial": "mercados",
-   "titulo": "¿Quién hace compras por internet en México?",
-   "titulo_seo": "Compras por internet en México por estado y edad | Sin Sesgo",
-   "descripcion": "Quién hace compras por internet en México: por estado, edad y nivel socioeconómico, qué compra y por qué no. Microdatos de la ENDUTIH 2025.",
-   "entradilla": "86.1 % de la población usa internet, pero solo 37.3 % de los usuarios compra en línea. Medimos quién compra, en qué estados, qué compra y por qué la mayoría todavía no lo hace.",
-   "resumen_tarjeta": "37.3 % de los usuarios de internet compra en línea: 47.4 % en la Ciudad de México y 20.6 % en Chiapas.",
-   "autor": {
-    "tipo": "Organization",
-    "nombre": "Sin Sesgo"
-   },
-   "fecha_actualizacion": "2026-12-17",
-   "lectura_min": 5,
-   "etiquetas": [
-    "ENDUTIH",
-    "INEGI",
-    "Compras por internet",
-    "Comercio electrónico",
-    "Consumidor"
-   ],
-   "imagen_alt": "Barras con el porcentaje de usuarios de internet que compran en línea según estrato socioeconómico, de 20.0 % a 58.4 %",
-   "hero_pie": ""
-  }
- ],
- "reutilizacion": {
-  "estado": "propuesta",
-  "texto": [
-   "Medios de comunicación, docentes e investigadores pueden reproducir las gráficas, las piezas para redes y el CSV de esta investigación sin fines comerciales, siempre que citen «Fuente: Sin Sesgo, México, en datos» con enlace a la investigación.",
-   "No deben alterarse los datos, las escalas ni las proporciones de las gráficas, ni recortarlas de forma que cambie su sentido. La reproducción no implica que Sin Sesgo respalde una opinión, candidatura o partido.",
-   "Para usos comerciales, adaptaciones de las gráficas o su inclusión en materiales de campaña, escríbenos a contacto@sinsesgo.com."
-  ]
- }
 }
