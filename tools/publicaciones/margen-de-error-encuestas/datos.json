@@ -1,0 +1,475 @@
+{
+ "id": "margen-de-error-encuestas",
+ "descripcion": "Cifras de la pieza metodológica sobre el margen de error. Todas se calculan en procesamiento/calculos.py; los ejemplos de 42 % y 38 % son ilustrativos.",
+ "corte": "2026-12-17",
+ "cifras": {
+  "moe_1000": {
+   "valor": 3.1,
+   "formula": "1.96·√(0.25/1000)",
+   "fuentes": [
+    "aapor-mose",
+    "pew-moe"
+   ]
+  },
+  "moe_2000": {
+   "valor": 2.2,
+   "formula": "1.96·√(0.25/2000)",
+   "fuentes": [
+    "aapor-mose"
+   ]
+  },
+  "moe_400": {
+   "valor": 4.9,
+   "fuentes": [
+    "aapor-mose"
+   ]
+  },
+  "moe_1000_deff2": {
+   "valor": 4.4,
+   "formula": "1.96·√(2·0.25/1000)",
+   "fuentes": [
+    "pew-moe",
+    "aapor-mose"
+   ]
+  },
+  "ejemplo": {
+   "pA": 42,
+   "pB": 38,
+   "n": 1000,
+   "moeA": 3.06,
+   "moeB": 3.01,
+   "dif": 4,
+   "moe_dif": 5.54,
+   "dif_inf": -1.54,
+   "dif_sup": 9.54,
+   "nota": "Ejemplo ilustrativo; no es una encuesta real.",
+   "fuentes": [
+    "pew-moe"
+   ]
+  },
+  "incisos_136_7": {
+   "valor": 7,
+   "fuentes": [
+    "ine-re-136",
+    "ine-anexo3"
+   ]
+  },
+  "zacatecas": {
+   "code": "ZAC",
+   "entidad": "Zacatecas",
+   "distritos": 4,
+   "entrevistas": 16.0,
+   "moe": 24.5,
+   "n_nacional": 1200,
+   "fuentes": [
+    "ine-distritos"
+   ]
+  },
+  "edomex": {
+   "code": "MEX",
+   "entidad": "Estado de México",
+   "distritos": 40,
+   "entrevistas": 160.0,
+   "moe": 7.7,
+   "fuentes": [
+    "ine-distritos"
+   ]
+  },
+  "muestra_propia": {
+   "n": 800,
+   "moe": 3.5,
+   "fuentes": [
+    "aapor-mose"
+   ]
+  },
+  "anexo3_sin_cambios": {
+   "valor": "INE/CG661/2016",
+   "fuentes": [
+    "ine-micrositio-re"
+   ]
+  }
+ },
+ "curva": [
+  {
+   "n": 100,
+   "mas": 9.8,
+   "deff2": 13.86
+  },
+  {
+   "n": 200,
+   "mas": 6.93,
+   "deff2": 9.8
+  },
+  {
+   "n": 300,
+   "mas": 5.66,
+   "deff2": 8.0
+  },
+  {
+   "n": 400,
+   "mas": 4.9,
+   "deff2": 6.93
+  },
+  {
+   "n": 500,
+   "mas": 4.38,
+   "deff2": 6.2
+  },
+  {
+   "n": 600,
+   "mas": 4.0,
+   "deff2": 5.66
+  },
+  {
+   "n": 800,
+   "mas": 3.46,
+   "deff2": 4.9
+  },
+  {
+   "n": 1000,
+   "mas": 3.1,
+   "deff2": 4.38
+  },
+  {
+   "n": 1200,
+   "mas": 2.83,
+   "deff2": 4.0
+  },
+  {
+   "n": 1500,
+   "mas": 2.53,
+   "deff2": 3.58
+  },
+  {
+   "n": 2000,
+   "mas": 2.19,
+   "deff2": 3.1
+  },
+  {
+   "n": 2400,
+   "mas": 2.0,
+   "deff2": 2.83
+  },
+  {
+   "n": 3000,
+   "mas": 1.79,
+   "deff2": 2.53
+  }
+ ],
+ "entidades_en_nacional": [
+  {
+   "code": "BCS",
+   "entidad": "Baja California Sur",
+   "distritos": 2,
+   "entrevistas": 8.0,
+   "moe": 34.6
+  },
+  {
+   "code": "CAMP",
+   "entidad": "Campeche",
+   "distritos": 2,
+   "entrevistas": 8.0,
+   "moe": 34.6
+  },
+  {
+   "code": "COL",
+   "entidad": "Colima",
+   "distritos": 2,
+   "entrevistas": 8.0,
+   "moe": 34.6
+  },
+  {
+   "code": "AGS",
+   "entidad": "Aguascalientes",
+   "distritos": 3,
+   "entrevistas": 12.0,
+   "moe": 28.3
+  },
+  {
+   "code": "NAY",
+   "entidad": "Nayarit",
+   "distritos": 3,
+   "entrevistas": 12.0,
+   "moe": 28.3
+  },
+  {
+   "code": "TLAX",
+   "entidad": "Tlaxcala",
+   "distritos": 3,
+   "entrevistas": 12.0,
+   "moe": 28.3
+  },
+  {
+   "code": "DGO",
+   "entidad": "Durango",
+   "distritos": 4,
+   "entrevistas": 16.0,
+   "moe": 24.5
+  },
+  {
+   "code": "QROO",
+   "entidad": "Quintana Roo",
+   "distritos": 4,
+   "entrevistas": 16.0,
+   "moe": 24.5
+  },
+  {
+   "code": "ZAC",
+   "entidad": "Zacatecas",
+   "distritos": 4,
+   "entrevistas": 16.0,
+   "moe": 24.5
+  },
+  {
+   "code": "MOR",
+   "entidad": "Morelos",
+   "distritos": 5,
+   "entrevistas": 20.0,
+   "moe": 21.9
+  },
+  {
+   "code": "QRO",
+   "entidad": "Querétaro",
+   "distritos": 6,
+   "entrevistas": 24.0,
+   "moe": 20.0
+  },
+  {
+   "code": "TAB",
+   "entidad": "Tabasco",
+   "distritos": 6,
+   "entrevistas": 24.0,
+   "moe": 20.0
+  },
+  {
+   "code": "YUC",
+   "entidad": "Yucatán",
+   "distritos": 6,
+   "entrevistas": 24.0,
+   "moe": 20.0
+  },
+  {
+   "code": "HGO",
+   "entidad": "Hidalgo",
+   "distritos": 7,
+   "entrevistas": 28.0,
+   "moe": 18.5
+  },
+  {
+   "code": "SLP",
+   "entidad": "San Luis Potosí",
+   "distritos": 7,
+   "entrevistas": 28.0,
+   "moe": 18.5
+  },
+  {
+   "code": "SIN",
+   "entidad": "Sinaloa",
+   "distritos": 7,
+   "entrevistas": 28.0,
+   "moe": 18.5
+  },
+  {
+   "code": "SON",
+   "entidad": "Sonora",
+   "distritos": 7,
+   "entrevistas": 28.0,
+   "moe": 18.5
+  },
+  {
+   "code": "COAH",
+   "entidad": "Coahuila",
+   "distritos": 8,
+   "entrevistas": 32.0,
+   "moe": 17.3
+  },
+  {
+   "code": "GRO",
+   "entidad": "Guerrero",
+   "distritos": 8,
+   "entrevistas": 32.0,
+   "moe": 17.3
+  },
+  {
+   "code": "TAMS",
+   "entidad": "Tamaulipas",
+   "distritos": 8,
+   "entrevistas": 32.0,
+   "moe": 17.3
+  },
+  {
+   "code": "BC",
+   "entidad": "Baja California",
+   "distritos": 9,
+   "entrevistas": 36.0,
+   "moe": 16.3
+  },
+  {
+   "code": "CHIH",
+   "entidad": "Chihuahua",
+   "distritos": 9,
+   "entrevistas": 36.0,
+   "moe": 16.3
+  },
+  {
+   "code": "OAX",
+   "entidad": "Oaxaca",
+   "distritos": 10,
+   "entrevistas": 40.0,
+   "moe": 15.5
+  },
+  {
+   "code": "MICH",
+   "entidad": "Michoacán",
+   "distritos": 11,
+   "entrevistas": 44.0,
+   "moe": 14.8
+  },
+  {
+   "code": "CHIS",
+   "entidad": "Chiapas",
+   "distritos": 13,
+   "entrevistas": 52.0,
+   "moe": 13.6
+  },
+  {
+   "code": "NL",
+   "entidad": "Nuevo León",
+   "distritos": 14,
+   "entrevistas": 56.0,
+   "moe": 13.1
+  },
+  {
+   "code": "GTO",
+   "entidad": "Guanajuato",
+   "distritos": 15,
+   "entrevistas": 60.0,
+   "moe": 12.7
+  },
+  {
+   "code": "PUE",
+   "entidad": "Puebla",
+   "distritos": 16,
+   "entrevistas": 64.0,
+   "moe": 12.2
+  },
+  {
+   "code": "VER",
+   "entidad": "Veracruz",
+   "distritos": 19,
+   "entrevistas": 76.0,
+   "moe": 11.2
+  },
+  {
+   "code": "JAL",
+   "entidad": "Jalisco",
+   "distritos": 20,
+   "entrevistas": 80.0,
+   "moe": 11.0
+  },
+  {
+   "code": "CDMX",
+   "entidad": "Ciudad de México",
+   "distritos": 22,
+   "entrevistas": 88.0,
+   "moe": 10.4
+  },
+  {
+   "code": "MEX",
+   "entidad": "Estado de México",
+   "distritos": 40,
+   "entrevistas": 160.0,
+   "moe": 7.7
+  }
+ ],
+ "cifras_texto": [
+  "-1.5",
+  "0.9",
+  "1,000",
+  "1,200",
+  "1.96",
+  "134",
+  "136",
+  "16",
+  "160",
+  "2",
+  "2,000",
+  "2.2",
+  "2016",
+  "2027",
+  "24.5",
+  "3",
+  "3.0",
+  "3.1",
+  "3.5",
+  "300",
+  "32",
+  "36.9",
+  "38",
+  "4",
+  "4.4",
+  "4.9",
+  "40",
+  "400",
+  "42",
+  "43.1",
+  "5.5",
+  "500",
+  "661",
+  "7",
+  "7.7",
+  "800",
+  "9.5",
+  "95"
+ ],
+ "fuentes": [
+  {
+   "id": "ine-re-136",
+   "institucion": "INE",
+   "titulo": "Reglamento de Elecciones, texto vigente (octubre de 2025), artículos 134 y 136 (copia publicada por el Instituto Estatal Electoral de Baja California Sur)",
+   "fecha": "2025-10",
+   "url": "https://www.ieebcs.org.mx/documentos/legislacion/REGLAMENTO_ELECCIONES_INE_(OCTUBRE_2025).pdf",
+   "consultado": "2026-12-17"
+  },
+  {
+   "id": "ine-anexo3",
+   "institucion": "INE",
+   "titulo": "Reglamento de Elecciones, Capítulo VII y Anexo 3: criterios generales de carácter científico para encuestas por muestreo (copia publicada por la Comisión Estatal Electoral de Nuevo León)",
+   "fecha": "2024",
+   "url": "https://ieepcnl.mx/info/procesos/2024/data/enc/Reglamento-VII%20y%20anexo%20INE.pdf",
+   "consultado": "2026-12-17"
+  },
+  {
+   "id": "ine-micrositio-re",
+   "institucion": "INE",
+   "titulo": "Micrositio del Reglamento de Elecciones: relación de reformas al Reglamento y sus anexos (actualización al 23 de julio de 2026)",
+   "fecha": "2026-07-23",
+   "url": "https://www.ine.mx/wp-content/uploads/2026/08/Micrositio-RE-23-07-2026.pdf",
+   "consultado": "2026-12-17"
+  },
+  {
+   "id": "pew-moe",
+   "institucion": "Pew Research Center",
+   "titulo": "Understanding the margin of error in election polls (Andrew Mercer)",
+   "fecha": "2016-09-08",
+   "url": "https://www.pewresearch.org/short-reads/2016/09/08/understanding-the-margin-of-error-in-election-polls/",
+   "consultado": "2026-12-17"
+  },
+  {
+   "id": "aapor-mose",
+   "institucion": "AAPOR",
+   "titulo": "Margin of Sampling Error/Credibility Interval",
+   "fecha": "2023",
+   "url": "https://aapor.org/wp-content/uploads/2023/01/Margin-of-Sampling-Error-508.pdf",
+   "consultado": "2026-12-17"
+  },
+  {
+   "id": "ine-distritos",
+   "institucion": "INE",
+   "titulo": "Geografía electoral: distritación federal 2023 (Acuerdo INE/CG875/2022), distritos federales por entidad",
+   "fecha": "2024",
+   "url": "https://ayuda.ine.mx/2024/assets/docs/elecciones/geografia-electoral.pdf",
+   "consultado": "2026-12-12"
+  }
+ ]
+}

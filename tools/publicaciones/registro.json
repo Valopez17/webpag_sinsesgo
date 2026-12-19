@@ -50,7 +50,11 @@
   {
    "slug": "que-preocupa-a-mexico",
    "numero": "002",
-   "portada": {"fondo": "#F26D6D", "texto": "#17212B", "grafico": "#F3F0E9"},
+   "portada": {
+    "fondo": "#F26D6D",
+    "texto": "#17212B",
+    "grafico": "#F3F0E9"
+   },
    "hero_pie": "Principales preocupaciones por entidad federativa: 13 temas × 32 entidades. A mayor intensidad, mayor porcentaje.",
    "estado": "publicada",
    "categoria": "economia-y-sociedad",
@@ -103,6 +107,85 @@
     "Semana de 40 horas"
    ],
    "imagen_alt": "La jornada mediana semanal en México fue de 45 horas, cinco más que la semana de 40, en julio a septiembre de 2026"
+  },
+  {
+   "slug": "margen-de-error-encuestas",
+   "numero": "004",
+   "estado": "borrador",
+   "categoria": "electoral",
+   "titulo": "¿Qué significa el margen de error de una encuesta electoral?",
+   "titulo_seo": "Margen de error en encuestas electorales: cómo leerlo | Sin Sesgo",
+   "descripcion": "Qué mide el margen de error, por qué la ventaja entre dos opciones tiene un margen casi del doble y qué datos exige el INE publicar en cada encuesta.",
+   "entradilla": "Una guía para leer encuestas rumbo a 2027: qué mide el margen de error, por qué una ventaja de 4 puntos puede no significar nada y por qué una encuesta nacional no sirve para medir una entidad.",
+   "resumen_tarjeta": "±3.1 puntos con 1,000 entrevistas, pero ±5.5 para la ventaja entre dos opciones. Cómo leer el margen de error.",
+   "autor": {
+    "tipo": "Organization",
+    "nombre": "Sin Sesgo"
+   },
+   "fecha_actualizacion": "2026-12-17",
+   "lectura_min": 6,
+   "etiquetas": [
+    "Encuestas",
+    "Margen de error",
+    "Metodología",
+    "Elecciones 2027",
+    "INE"
+   ],
+   "imagen_alt": "Gráfica del margen de error de una encuesta según el número de entrevistas",
+   "hero_pie": ""
+  },
+  {
+   "slug": "en-que-gastan-los-hogares",
+   "numero": "005",
+   "estado": "borrador",
+   "categoria": "mercados",
+   "titulo": "¿En qué gastan los hogares de cada estado?",
+   "titulo_seo": "Gasto de los hogares en México por estado, ENIGH 2024 | Sin Sesgo",
+   "descripcion": "El gasto mensual de los hogares y qué parte va a alimentos, transporte, educación o salud en cada estado, con microdatos de la ENIGH 2024 del INEGI.",
+   "entradilla": "Con los microdatos de la ENIGH 2024 calculamos cómo reparten su gasto los hogares de las 32 entidades: en Chiapas, casi la mitad se va en comida; en el norte, alrededor de un tercio.",
+   "resumen_tarjeta": "En Chiapas, 46.5 % del gasto del hogar es comida; en Coahuila, 31.8 %. El gasto de los hogares por estado, con datos de la ENIGH 2024.",
+   "autor": {
+    "tipo": "Organization",
+    "nombre": "Sin Sesgo"
+   },
+   "fecha_actualizacion": "2026-12-17",
+   "lectura_min": 5,
+   "etiquetas": [
+    "ENIGH",
+    "INEGI",
+    "Gasto de los hogares",
+    "Consumo",
+    "Entidades federativas"
+   ],
+   "imagen_alt": "Franja con la proporción del gasto del hogar destinada a alimentos en las 32 entidades, de Coahuila a Chiapas",
+   "hero_pie": ""
+  },
+  {
+   "slug": "compras-por-internet",
+   "numero": "006",
+   "estado": "borrador",
+   "categoria": "mercados",
+   "bloque_comercial": "mercados",
+   "titulo": "¿Quién hace compras por internet en México?",
+   "titulo_seo": "Compras por internet en México por estado y edad | Sin Sesgo",
+   "descripcion": "Quién hace compras por internet en México: por estado, edad y nivel socioeconómico, qué compra y por qué no. Microdatos de la ENDUTIH 2025.",
+   "entradilla": "86.1 % de la población usa internet, pero solo 37.3 % de los usuarios compra en línea. Medimos quién compra, en qué estados, qué compra y por qué la mayoría todavía no lo hace.",
+   "resumen_tarjeta": "37.3 % de los usuarios de internet compra en línea: 47.4 % en la Ciudad de México y 20.6 % en Chiapas.",
+   "autor": {
+    "tipo": "Organization",
+    "nombre": "Sin Sesgo"
+   },
+   "fecha_actualizacion": "2026-12-17",
+   "lectura_min": 5,
+   "etiquetas": [
+    "ENDUTIH",
+    "INEGI",
+    "Compras por internet",
+    "Comercio electrónico",
+    "Consumidor"
+   ],
+   "imagen_alt": "Barras con el porcentaje de usuarios de internet que compran en línea según estrato socioeconómico, de 20.0 % a 58.4 %",
+   "hero_pie": ""
   }
  ],
  "reutilizacion": {

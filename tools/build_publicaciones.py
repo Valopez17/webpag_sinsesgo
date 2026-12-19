@@ -89,6 +89,41 @@ def wa(code, texto='Hola%2C%20quiero%20cotizar%20una%20encuesta%20electoral.', l
             % (texto, code, loc, IC))
 
 
+BLOQUES_COMERCIALES = {
+    'electoral': {
+        'kicker': 'Para medir 2027', 'titulo': '¿Necesitas datos propios de tu entidad o distrito?',
+        'texto': 'Esta investigación usa solo información pública. Para conocer preferencias, evaluación de gobierno o competitividad en un territorio concreto, diseñamos encuestas a la medida.',
+        'servicio': None, 'wa_texto': 'Hola%2C%20quiero%20cotizar%20una%20encuesta%20electoral.', 'wa_codigo': '2027',
+        'enlaces': [('/encuestas-electorales', 'Encuestas electorales'), ('/encuestas-electorales#directorio', 'Directorio de las 32 entidades'),
+                    ('/#servicios', 'Encuestas de entrada y de salida'), ('/#servicios', 'Conteos rápidos')]},
+    'mercados': {
+        'kicker': 'Para decidir con datos', 'titulo': '¿Necesitas conocer a tus clientes o a tu mercado?',
+        'texto': 'Esta investigación usa solo información pública. Para medir tu mercado, tu marca o la experiencia de tus clientes en un territorio o segmento concreto, diseñamos estudios a la medida.',
+        'servicio': 'Investigación de mercados', 'wa_texto': 'Hola%2C%20quiero%20cotizar%20una%20investigaci%C3%B3n%20de%20mercados.', 'wa_codigo': 'IM',
+        'enlaces': [('/investigacion-de-mercados#estudios-de-mercado', 'Estudios de mercado'),
+                    ('/investigacion-de-mercados#perfil-del-consumidor', 'Perfil del consumidor'),
+                    ('/investigacion-de-mercados#satisfaccion-del-cliente', 'Satisfacción del cliente'),
+                    ('/investigacion-de-mercados#levantamiento-de-encuestas', 'Levantamiento de encuestas')]},
+}
+
+
+def tipo_bloque(p):
+    t = p.get('bloque_comercial') or ('mercados' if p['categoria'] == 'mercados' else 'electoral')
+    assert t in BLOQUES_COMERCIALES, 'bloque_comercial no válido: %s (%s)' % (t, p['slug'])
+    return t
+
+
+def servicios(p):
+    b = BLOQUES_COMERCIALES[tipo_bloque(p)]
+    serv = (' data-servicio="%s"' % esc(b['servicio'])) if b['servicio'] else ''
+    lis = ''.join('<li><a href="%s" data-ev="servicio" data-loc="pub-servicios">%s <span aria-hidden="true">→</span></a></li>' % (u, esc(t)) for u, t in b['enlaces'])
+    return ('<section class="pub-svc" aria-labelledby="svc-t"><div class="wrap pub-svc-g"><div class="pub-svc-a"><span class="kicker">%s</span>'
+            '<h2 id="svc-t">%s</h2><p>%s</p>'
+            '<div class="ctas"><a class="btn primary" href="/#contacto" data-modal%s data-ev="cotiza" data-loc="pub-%s">Cotiza <i>→</i></a>%s</div></div>'
+            '<ul class="pub-svc-l">%s</ul></div></section>') % (
+        esc(b['kicker']), esc(b['titulo']), esc(b['texto']), serv, p['slug'], wa(b['wa_codigo'], texto=b['wa_texto'], loc='pub-' + p['slug']), lis)
+
+
 def head(titulo, desc, canon, og_img, og_alt, ld, og_type='article', robots=None, extra=''):
     return ('<!DOCTYPE html>\n<html lang="es-MX">\n<head>\n<meta charset="utf-8">\n' + HEAD_TAGS + '\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
@@ -190,17 +225,10 @@ for p in REG['publicaciones']:
     CIFRAS = B.get('cifras', '')
     MARCADORES = B.get('marcadores', {})
 
-    # Bloque comercial: sección propia a ancho completo, después de todo el contenido editorial
-    SERVICIOS = ('<section class="pub-svc" aria-labelledby="svc-t"><div class="wrap pub-svc-g"><div class="pub-svc-a"><span class="kicker">Para medir 2027</span>'
-                 '<h2 id="svc-t">¿Necesitas datos propios de tu entidad o distrito?</h2>'
-                 '<p>Esta investigación usa solo información pública. Para conocer preferencias, evaluación de gobierno o competitividad en un territorio concreto, diseñamos encuestas a la medida.</p>'
-                 '<div class="ctas"><a class="btn primary" href="/#contacto" data-modal data-ev="cotiza" data-loc="pub-%s">Cotiza <i>→</i></a>%s</div></div>'
-                 '<ul class="pub-svc-l"><li><a href="/encuestas-electorales" data-ev="servicio" data-loc="pub-servicios">Encuestas electorales <span aria-hidden="true">→</span></a></li>'
-                 '<li><a href="/encuestas-electorales#directorio" data-ev="servicio" data-loc="pub-servicios">Directorio de las 32 entidades <span aria-hidden="true">→</span></a></li>'
-                 '<li><a href="/#servicios" data-ev="servicio" data-loc="pub-servicios">Encuestas de entrada y de salida <span aria-hidden="true">→</span></a></li>'
-                 '<li><a href="/#servicios" data-ev="servicio" data-loc="pub-servicios">Conteos rápidos <span aria-hidden="true">→</span></a></li></ul>'
-                 '</div></section>') % (slug, wa('2027', loc='pub-' + slug))
-
+    # Bloque comercial: sección propia a ancho completo, después de todo el contenido editorial.
+    # Se adapta a la temática: registro.json → "bloque_comercial" ("electoral" | "mercados"); si no se indica,
+    # se deduce de la categoría (mercados → mercados; electoral y economía y sociedad → electoral).
+    SERVICIOS = servicios(p)
     # Continuidad editorial: investigaciones relacionadas reales (misma categoría primero) o, si no hay, solo la biblioteca
     rel = sorted([q for q in visibles if q is not p and publicada(q)], key=lambda q: q.get('fecha_publicacion') or '', reverse=True)
     rel = sorted(rel, key=lambda q: q['categoria'] != p['categoria'])[:3]  # orden estable: misma categoría primero, luego las más recientes
@@ -230,7 +258,7 @@ for p in REG['publicaciones']:
                  '<text x="40" y="98" font-family="Manrope,Arial,sans-serif" font-size="15" fill="#3A4651">%s</text>'
                  '<g transform="translate(40 130)">%s</g>'
                  '<text x="40" y="%d" font-family="Manrope,Arial,sans-serif" font-size="12" fill="#55606B">Fuente: %s</text>'
-                 '<text x="%d" y="%d" text-anchor="end" font-family="\'Instrument Serif\',Georgia,serif" font-size="16" fill="#17212B">Sin Sesgo · México, en datos · sinsesgo.com</text></svg>') % (
+                 '<text x="%d" y="%d" text-anchor="end" font-family="\'Instrument Serif\',Georgia,serif" font-size="16" fill="#17212B">Sin Sesgo · México, en datos · <tspan font-family="Manrope,Arial,sans-serif" font-weight="800">sinsesgo.com</tspan></text></svg>') % (
             W, H, W, H, esc(s['titulo']), esc(re.sub('<[^>]+>', '', s['subtitulo'])), inner, H - 36, esc(s['fuente'][:150]), W - 40, H - 36)
         open(os.path.join(root, assets_rel, s['id'] + '.svg'), 'w', encoding='utf-8').write(alone)
     ARCH = list(B.get('descargas', []))

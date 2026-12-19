@@ -1,0 +1,60 @@
+{
+ "publicacion": "compras-por-internet",
+ "laminas": [
+  {
+   "archivo": "fig-entidades-redes.png",
+   "ancho": 1080,
+   "alto": 1350,
+   "dominio": "sinsesgo.com",
+   "dominio_peso": 800,
+   "dominio_px": 30,
+   "junto_logo": true,
+   "url": "sinsesgo.com/publicaciones/compras-por-internet",
+   "fuente": "INEGI, ENDUTIH 2025. Estimaciones de Sin Sesgo"
+  },
+  {
+   "archivo": "fig-edad-redes.png",
+   "ancho": 1080,
+   "alto": 1350,
+   "dominio": "sinsesgo.com",
+   "dominio_peso": 800,
+   "dominio_px": 30,
+   "junto_logo": true,
+   "url": "sinsesgo.com/publicaciones/compras-por-internet",
+   "fuente": "INEGI, ENDUTIH 2025. Estimaciones de Sin Sesgo"
+  },
+  {
+   "archivo": "fig-estrato-redes.png",
+   "ancho": 1080,
+   "alto": 1350,
+   "dominio": "sinsesgo.com",
+   "dominio_peso": 800,
+   "dominio_px": 30,
+   "junto_logo": true,
+   "url": "sinsesgo.com/publicaciones/compras-por-internet",
+   "fuente": "INEGI, ENDUTIH 2025. Estimaciones de Sin Sesgo"
+  },
+  {
+   "archivo": "fig-productos-redes.png",
+   "ancho": 1080,
+   "alto": 1350,
+   "dominio": "sinsesgo.com",
+   "dominio_peso": 800,
+   "dominio_px": 30,
+   "junto_logo": true,
+   "url": "sinsesgo.com/publicaciones/compras-por-internet",
+   "fuente": "INEGI, ENDUTIH 2025. Estimaciones de Sin Sesgo"
+  },
+  {
+   "archivo": "fig-razones-redes.png",
+   "ancho": 1080,
+   "alto": 1350,
+   "dominio": "sinsesgo.com",
+   "dominio_peso": 800,
+   "dominio_px": 30,
+   "junto_logo": true,
+   "url": "sinsesgo.com/publicaciones/compras-por-internet",
+   "fuente": "INEGI, ENDUTIH 2025. Estimaciones de Sin Sesgo"
+  }
+ ]
+}
