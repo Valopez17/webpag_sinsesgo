@@ -35,6 +35,7 @@ Un borrador se genera siempre con `noindex, nofollow`, una marca visible «Borra
 - Cada gráfica se dibuja en dos tamaños (escritorio 960 y móvil 400) para conservar el tamaño del texto; el CSS muestra uno.
 - Datos en tinta, grises y mineral. El coral solo marca un umbral o la fecha de corte, una vez por gráfica.
 - Accesibilidad: `role="img"` con título, tabla «Ver los datos» y, en el cartograma, leyenda en HTML.
+- Diseño de cada gráfica, líneas editoriales, pieza para redes, ejes de variación y QC visual: `docs/identidad-visual.md`; componentes en `tools/vizkit.py` (catálogo: `python3 tools/vizkit_catalogo.py salida.html`).
 
 ## Registro de validación · Elecciones México 2027 (corte: 12 de diciembre de 2026)
 

@@ -103,6 +103,35 @@
     "Semana de 40 horas"
    ],
    "imagen_alt": "La jornada mediana semanal en México fue de 45 horas, cinco más que la semana de 40, en julio a septiembre de 2026"
+  },
+  {
+   "slug": "compras-por-internet",
+   "numero": "006",
+   "estado": "publicada",
+   "categoria": "mercados",
+   "bloque_comercial": "mercados",
+   "titulo": "¿Quién hace compras por internet en México?",
+   "titulo_seo": "Compras por internet en México por estado y edad | Sin Sesgo",
+   "descripcion": "Quién hace compras por internet en México: por estado, edad y nivel socioeconómico, qué compra y por qué no. Microdatos de la ENDUTIH 2025.",
+   "entradilla": "86.1 % de la población usa internet, pero solo 37.3 % de los usuarios compra en línea. Medimos quién compra, en qué estados, qué compra y por qué la mayoría todavía no lo hace.",
+   "resumen_tarjeta": "37.3 % de los usuarios de internet compra en línea: 47.4 % en la Ciudad de México y 20.6 % en Chiapas.",
+   "autor": {
+    "tipo": "Person",
+    "nombre": "Valeria Falcón",
+    "foto": "valeria-falcon"
+   },
+   "fecha_publicacion": "2026-12-21",
+   "fecha_actualizacion": "2026-12-21",
+   "lectura_min": 5,
+   "etiquetas": [
+    "ENDUTIH",
+    "INEGI",
+    "Compras por internet",
+    "Comercio electrónico",
+    "Consumidor"
+   ],
+   "imagen_alt": "Barras con el porcentaje de usuarios de internet que compran en línea según estrato socioeconómico, de 20.0 % a 58.4 %",
+   "hero_pie": ""
   }
  ],
  "reutilizacion": {

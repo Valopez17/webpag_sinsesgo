@@ -31,7 +31,8 @@ test('El hero del inicio no cambia y el bloque de publicaciones vive entre sus m
   assert.ok(a > index.indexOf('id="nosotros"') && b > a && b < index.indexOf('<section class="cta" id="contacto"'));
   assert.ok(index.indexOf('<div class="hero2" id="hero">') < a);
   const bloque = index.slice(a, b);
-  const vis = reg.publicaciones.filter(publicada);
+  // las tres más recientes por fecha de publicación (no por orden del registro)
+  const vis = reg.publicaciones.filter(publicada).sort((x, y) => (y.fecha_publicacion > x.fecha_publicacion ? 1 : -1));
   if (!vis.length) assert.equal(bloque.trim(), '<!-- publicaciones:inicio -->');
   else {
     assert.match(bloque, /<a class="btn" href="\/publicaciones">Ver todas las publicaciones/);
@@ -103,7 +104,7 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     const iArt = html.indexOf('</article>'), iSvc = html.indexOf('<section class="pub-svc"'), iMet = html.indexOf('<section class="pub-method"');
     assert.ok(iMet > 0 && iMet < iArt && iArt < iSvc, 'servicios tras metodología y fuera del artículo');
     assert.equal((html.match(/data-loc="pub-servicios"/g) || []).length, 4, 'cuatro enlaces de servicios');
-    assert.match(html.slice(iSvc), /^<section class="pub-svc"[^>]*><div class="wrap pub-svc-g">[\s\S]*?data-modal data-ev="cotiza"[\s\S]*?data-ev="whatsapp"/);
+    assert.match(html.slice(iSvc), /^<section class="pub-svc"[^>]*><div class="wrap pub-svc-g">[\s\S]*?data-modal( data-servicio="[^"]+")? data-ev="cotiza"[\s\S]*?data-ev="whatsapp"/);
     // continuidad editorial: sin contenido ficticio
     const otras = reg.publicaciones.filter((q) => q.slug !== p.slug && publicada(q));
     const next = html.slice(html.indexOf('<section class="pub-next"'), html.indexOf('</section>', html.indexOf('<section class="pub-next"')));
@@ -119,8 +120,18 @@ test('Cada publicación: URL propia, metadatos SEO, Article, autor, fecha, fuent
     // protagonista: visualización junto al encabezado, o (sin ella) una pieza interactiva al inicio del cuerpo
     if (/<figure class="pub-hero-v">/.test(html)) assert.match(html, /<div class="pub-hero">[\s\S]*?<h1>[\s\S]*?<figure class="pub-hero-v">[\s\S]*?(<svg class="pub-svg"[^>]*role="img"|<div class="pub-hero-mx" role="img")/, 'resumen gráfico junto al encabezado');
     else assert.match(html, /<div class="pub-hero-g is-solo">/);
-    assert.match(html, /<a href="\/encuestas-electorales"/, 'enlace pertinente a servicios');
-    assert.match(html, /data-modal data-ev="cotiza"/);
+    // bloque comercial según la temática (registro.json → bloque_comercial; por defecto, según la categoría)
+    const bloque = p.bloque_comercial || (p.categoria === 'mercados' ? 'mercados' : 'electoral');
+    const svc = html.slice(html.indexOf('<section class="pub-svc"'), html.indexOf('</section>', html.indexOf('<section class="pub-svc"')));
+    if (bloque === 'mercados') {
+      assert.match(svc, /<a href="\/investigacion-de-mercados#[a-z-]+" data-ev="servicio" data-loc="pub-servicios">/, 'enlaces a investigación de mercados');
+      assert.match(svc, /data-modal data-servicio="Investigación de mercados" data-ev="cotiza"/, 'cotización preseleccionada');
+      assert.match(svc, /%5BPUB-IM%5D/, 'código de origen de WhatsApp');
+      assert.doesNotMatch(svc, /href="\/encuestas-electorales/, 'sin servicios electorales en una pieza de mercados');
+    } else {
+      assert.match(html, /<a href="\/encuestas-electorales"/, 'enlace pertinente a servicios');
+    }
+    assert.match(html, /data-modal( data-servicio="[^"]+")? data-ev="cotiza"/);
     // Gráficas SVG originales con nombre accesible, datos tabulares y descargas existentes
     const figs = [...html.matchAll(/<figure class="pub-fig[^"]*" id="([^"]+)"/g)].map((m) => m[1]);
     assert.ok(figs.length >= 3 || !conFiguras);

@@ -26,7 +26,23 @@ h1{font:400 90px/.94 'Instrument Serif',serif;letter-spacing:-.02em;margin-top:3
 .f p{font:500 21px/1.4 Manrope}
 .f p b{font-weight:800}
 .f img{height:52px;width:auto}
+/* sistema editorial 2026: encabezado con la diana, titular con el hallazgo en itálica coral, pie con filete y logotipo */
+.ed{width:1080px;height:1350px;background:#F3F0E9;color:#17212B;padding:58px 64px 46px;display:flex;flex-direction:column}
+.ed-k{display:flex;align-items:center;gap:12px;font:800 16px/1 Manrope;letter-spacing:.16em;text-transform:uppercase}
+.ed-k svg{width:28px;height:28px}
+.ed-k span{font-weight:600;letter-spacing:.02em;text-transform:none;color:#55606B}
+.ed-k b{margin-left:auto;font:400 24px/1 'Instrument Serif',serif;font-style:italic;letter-spacing:0;text-transform:none}
+.ed h1{font:400 82px/.97 'Instrument Serif',serif;letter-spacing:-.012em;margin-top:28px;-webkit-text-stroke:0}
+.ed h1 em{font-style:italic;color:#B83A3A}
+.ed .s{font:500 22px/1.4 Manrope;color:#55606B;margin-top:16px;opacity:1;max-width:900px}
+.ed .c{padding:22px 0 18px}
+.ed .c svg{width:100%%;height:auto;max-height:100%%}
+.ed-f{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-top:2px solid #17212B;padding-top:18px}
+.ed-f p{font:500 16px/1.5 Manrope;color:#55606B}.ed-f p b{color:#17212B;font-weight:700}
+.ed-f img{height:54px;width:auto}.ed-f .dominio{margin-left:auto;font:800 30px/54px Manrope,sans-serif;color:#17212B;white-space:nowrap;letter-spacing:-.025em}
 """
+GLIFO = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="#17212B" stroke-width="1.4"/>'
+         '<circle cx="12" cy="12" r="7.6" fill="none" stroke="#17212B" stroke-width="1.4"/><circle cx="12" cy="12" r="5" fill="#17212B"/></svg>')
 
 
 def page(body, w, h, fonts):
@@ -55,20 +71,47 @@ def render(root, p, sociales, assets_rel, cats, figs):
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None)
         pg = b.new_page(viewport={'width': 1080, 'height': 1350}, device_scale_factor=1)
+        total = sum(1 for x in sociales if x['social'])
+        laminas = []
         for s in sociales:
             if not s['social']:
                 continue
             so = s['social']
+            if so.get('estilo') == 'editorial':
+                body = ('<article class="ed"><p class="ed-k">%sMéxico, en datos<span>%s</span><b>N.º %s</b></p>'
+                        '<h1>%s</h1><p class="s">%s</p><div class="c">%s</div>'
+                        '<footer class="ed-f"><p><b>Fuente: %s</b><br>%s</p><strong class="dominio">sinsesgo.com</strong><img src="%s" alt=""></footer></article>') % (
+                    GLIFO, esc(so['tema']), esc(so['numero']), so['titulo_html'], esc(so['sub']), s['svg_social'], esc(s['fuente']), url, logo_ink)
+                pg.set_viewport_size({'width': 1080, 'height': 1350})
+                cargar(pg, page(body, 1080, 1350, fonts))
+                alto = pg.evaluate("document.querySelector('.ed').scrollHeight")
+                if alto > 1350:
+                    raise SystemExit('La lámina %s no cabe en 1080×1350 (%d px de alto)' % (s['id'], alto))
+                # requisito permanente: sinsesgo.com visible y en negrita junto al logotipo, además de la fuente y la URL del artículo
+                firma = pg.evaluate('''() => { const d = document.querySelector('.ed-f .dominio'), l = document.querySelector('.ed-f img'),
+                    p = document.querySelector('.ed-f p'); if (!d || !l) return null; const r = d.getBoundingClientRect(), rl = l.getBoundingClientRect();
+                    return {texto: d.textContent.trim(), peso: +getComputedStyle(d).fontWeight, px: parseFloat(getComputedStyle(d).fontSize),
+                            visible: r.width > 0 && r.bottom <= 1350, junto_logo: Math.abs(rl.left - r.right) < 80, pie: p ? p.textContent : ''} }''')
+                if not firma or firma['texto'] != 'sinsesgo.com' or firma['peso'] < 700 or not firma['visible'] or not firma['junto_logo'] \
+                        or url not in firma['pie'] or 'Fuente' not in firma['pie']:
+                    raise SystemExit('La lámina %s no cumple la firma: sinsesgo.com en negrita junto al logotipo, fuente y URL (%r)' % (s['id'], firma))
+                laminas.append({'archivo': s['id'] + '-redes.png', 'ancho': 1080, 'alto': 1350, 'dominio': firma['texto'],
+                                'dominio_peso': firma['peso'], 'dominio_px': firma['px'], 'junto_logo': firma['junto_logo'], 'url': url,
+                                'fuente': s['fuente']})
+                pg.screenshot(path=os.path.join(out, s['id'] + '-redes.png'))
+                print('  ', s['id'] + '-redes.png')
+                continue
             oscuro = so['fondo'] == INK
             txt = MARFIL if oscuro else INK
             acc = BLUE if oscuro else '#3458A4'
             # pie: tinta sobre fondos claros, marfil sobre tinta
             pie, pietxt, logo = (MARFIL, INK, logo_ink) if oscuro else (INK, MARFIL, logo_ivory)
             body = ('<div class="pz" style="width:1080px;height:1350px;background:%s;color:%s;--acc:%s;--pie:%s;--pietxt:%s">'
-                    '<p class="k">México, en datos <b>%s</b><span class="n">Elecciones 2027 · %d/5</span></p>'
+                    '<p class="k">México, en datos <b>%s</b><span class="n">%s</span></p>'
                     '<h1>%s</h1><p class="s">%s</p><div class="c">%s</div>'
                     '<div class="f"><p>Fuente: <b>%s</b><br>%s</p><img src="%s" alt=""></div></div>') % (
-                so['fondo'], txt, acc, pie, pietxt, esc(cat), s['n'] if s['n'] <= 5 else 5, esc(so['titulo']), esc(so['sub']),
+                so['fondo'], txt, acc, pie, pietxt, esc(cat),
+                esc((so.get('serie') or 'Elecciones 2027') + (' · %d/%d' % (min(s['n'], total), total) if total > 1 else '')), esc(so['titulo']), esc(so['sub']),
                 s['svg_social'], esc(s['fuente']), url, logo)
             pg.set_viewport_size({'width': 1080, 'height': 1350})
             cargar(pg, page(body, 1080, 1350, fonts))
@@ -91,5 +134,9 @@ def render(root, p, sociales, assets_rel, cats, figs):
         pg.set_viewport_size({'width': 1200, 'height': 630})
         cargar(pg, page(body, 1200, 630, fonts))
         pg.screenshot(path=os.path.join(out, 'portada.jpg'), type='jpeg', quality=88)
+        if laminas:   # registro de láminas que revisa el control de calidad visual
+            import json
+            with open(os.path.join(out, 'laminas.json'), 'w', encoding='utf-8') as fh:
+                json.dump({'publicacion': p['slug'], 'laminas': laminas}, fh, ensure_ascii=False, indent=1)
         print('   portada.jpg')
         b.close()
