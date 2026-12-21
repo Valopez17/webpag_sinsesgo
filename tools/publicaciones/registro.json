@@ -105,63 +105,9 @@
    "imagen_alt": "La jornada mediana semanal en México fue de 45 horas, cinco más que la semana de 40, en julio a septiembre de 2026"
   },
   {
-   "slug": "margen-de-error-encuestas",
-   "numero": "004",
-   "estado": "borrador",
-   "categoria": "electoral",
-   "titulo": "¿Qué significa el margen de error de una encuesta electoral?",
-   "titulo_seo": "Margen de error en encuestas electorales: cómo leerlo | Sin Sesgo",
-   "descripcion": "Qué mide el margen de error, por qué la ventaja entre dos opciones tiene un margen casi del doble y qué datos exige el INE publicar en cada encuesta.",
-   "entradilla": "Una guía para leer encuestas rumbo a 2027: qué mide el margen de error, por qué una ventaja de 4 puntos puede no significar nada y por qué una encuesta nacional no sirve para medir una entidad.",
-   "resumen_tarjeta": "±3.1 puntos con 1,000 entrevistas, pero ±5.5 para la ventaja entre dos opciones. Cómo leer el margen de error.",
-   "autor": {
-    "tipo": "Person",
-    "nombre": "Valeria Falcón",
-    "foto": "valeria-falcon"
-   },
-   "fecha_actualizacion": "2026-12-17",
-   "lectura_min": 6,
-   "etiquetas": [
-    "Encuestas",
-    "Margen de error",
-    "Metodología",
-    "Elecciones 2027",
-    "INE"
-   ],
-   "imagen_alt": "Gráfica del margen de error de una encuesta según el número de entrevistas",
-   "hero_pie": ""
-  },
-  {
-   "slug": "en-que-gastan-los-hogares",
-   "numero": "005",
-   "estado": "borrador",
-   "categoria": "mercados",
-   "titulo": "¿En qué gastan los hogares de cada estado?",
-   "titulo_seo": "Gasto de los hogares en México por estado, ENIGH 2024 | Sin Sesgo",
-   "descripcion": "El gasto mensual de los hogares y qué parte va a alimentos, transporte, educación o salud en cada estado, con microdatos de la ENIGH 2024 del INEGI.",
-   "entradilla": "Con los microdatos de la ENIGH 2024 calculamos cómo reparten su gasto los hogares de las 32 entidades: en Chiapas, casi la mitad se va en comida; en el norte, alrededor de un tercio.",
-   "resumen_tarjeta": "En Chiapas, 46.5 % del gasto del hogar es comida; en Coahuila, 31.8 %. El gasto de los hogares por estado, con datos de la ENIGH 2024.",
-   "autor": {
-    "tipo": "Person",
-    "nombre": "Valeria Falcón",
-    "foto": "valeria-falcon"
-   },
-   "fecha_actualizacion": "2026-12-17",
-   "lectura_min": 5,
-   "etiquetas": [
-    "ENIGH",
-    "INEGI",
-    "Gasto de los hogares",
-    "Consumo",
-    "Entidades federativas"
-   ],
-   "imagen_alt": "Franja con la proporción del gasto del hogar destinada a alimentos en las 32 entidades, de Coahuila a Chiapas",
-   "hero_pie": ""
-  },
-  {
    "slug": "compras-por-internet",
    "numero": "006",
-   "estado": "borrador",
+   "estado": "publicada",
    "categoria": "mercados",
    "bloque_comercial": "mercados",
    "titulo": "¿Quién hace compras por internet en México?",
@@ -174,7 +120,8 @@
     "nombre": "Valeria Falcón",
     "foto": "valeria-falcon"
    },
-   "fecha_actualizacion": "2026-12-17",
+   "fecha_publicacion": "2026-12-21",
+   "fecha_actualizacion": "2026-12-21",
    "lectura_min": 5,
    "etiquetas": [
     "ENDUTIH",
