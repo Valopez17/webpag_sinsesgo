@@ -376,3 +376,42 @@ test('Firma: autoría con foto, fecha y botones de «me gusta» y compartir en c
     assert.deepEqual(art.author.map((x) => x.name), A.map((a) => a.nombre));
   }
 });
+
+test('Pie de gráficas: «Fuente: … · sinsesgo.com», en negritas y enlazado, en la página, la vista ampliada y las descargas', () => {
+  const DOM = '<a class="pub-dom" href="https://sinsesgo.com"><b>sinsesgo.com</b></a>';
+  for (const p of reg.publicaciones) {
+    const f = `publicaciones/${p.slug}.html`;
+    if (!exists(f)) continue;
+    const html = read(f);
+    assert.doesNotMatch(html, /pub-sig">· Sin Sesgo</, `${f}: firma anterior «· Sin Sesgo»`);
+    // cada pie de fuente (escritorio y móvil comparten el mismo HTML) termina con el dominio enlazado
+    const refs = [...html.matchAll(/<p class="pub-fig-ref">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+    for (const r of refs) {
+      assert.match(r, /^Fuentes?:/, `${f}: el pie empieza por «Fuente»`);
+      assert.ok(r.endsWith(`<span class="pub-sig">· ${DOM}</span>`), `${f}: pie sin «· sinsesgo.com» al final: ${r.slice(-120)}`);
+    }
+    const figs = (html.match(/<figure class="pub-fig[ "]/g) || []).length;
+    assert.ok(refs.length >= figs, `${f}: ${figs} gráficas y ${refs.length} pies`);
+    // descargas: SVG con «Fuente: … · sinsesgo.com» en negritas y enlazado; PNG con su registro de firma
+    const dir = `assets/publicaciones/${p.slug}`;
+    if (!exists(dir)) continue;
+    const arch = fs.readdirSync(path.join(root, dir));
+    for (const a of arch.filter((x) => /^fig-.*\.svg$/.test(x))) {
+      const svg = read(`${dir}/${a}`);
+      assert.match(svg, /<text[^>]*>Fuente: [^<]+ · <a href="https:\/\/sinsesgo\.com"[^>]*><tspan font-weight="800"[^>]*>sinsesgo\.com<\/tspan><\/a><\/text>/, `${dir}/${a}`);
+    }
+    const png = arch.filter((x) => /-redes\.png$/.test(x));
+    if (png.length) {
+      const lam = JSON.parse(read(`${dir}/laminas.json`)).laminas;
+      for (const a of png) {
+        const l = lam.find((x) => x.archivo === a);
+        assert.ok(l && l.dominio === 'sinsesgo.com' && l.dominio_peso >= 700 && l.junto_logo, `${dir}/${a}: lámina sin firma verificada`);
+      }
+    }
+  }
+  // vista ampliada: copia el pie (con el enlace) de la gráfica
+  assert.match(read('assets/js/publicaciones.js'), /querySelectorAll\('\.pub-fig-note,\.pub-fig-ref'\)\)\.filter\(/);
+  // estilo: dominio en negritas y legible
+  const css = read('assets/css/publicaciones.css');
+  assert.match(css, /\.pub-fig-ref a\.pub-dom,\.pub-dom\{color:var\(--ink\);font-weight:800;[^}]*font-size:14px/);
+});

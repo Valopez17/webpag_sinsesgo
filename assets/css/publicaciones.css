@@ -174,7 +174,11 @@ nav.pub-idx-m a[aria-current="true"],nav.pub-idx-l a[aria-current="true"]{color:
 .is-tinta .pub-fig-bar{border-top-color:#3A4651}
 .pub-fig-ref{font-size:13.5px;line-height:1.45;color:#3A4651;margin:0;flex:1 1 260px}
 .pub-fig-ref a{color:inherit;text-underline-offset:3px}
-.pub-sig{font:400 14px/1 var(--serif);white-space:nowrap}
+.pub-sig{white-space:nowrap}
+.pub-fig-ref a.pub-dom,.pub-dom{color:var(--ink);font-weight:800;text-decoration:none;font-size:14px;letter-spacing:.01em}
+.pub-dom b{font-weight:800}
+.pub-dom:hover,.pub-dom:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.is-tinta .pub-fig-ref a.pub-dom{color:#FFFFFF}
 .pub-tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .pub-t{display:inline-flex;align-items:center;gap:6px;font:700 13px/1 var(--sans);color:inherit;background:transparent;border:1px solid transparent;border-radius:999px;padding:7px 10px;cursor:pointer;list-style:none;white-space:nowrap}
 .pub-t::-webkit-details-marker{display:none}

@@ -271,6 +271,17 @@ def referencias(fuentes):
     return out
 
 
+# Firma del pie de cada gráfica: «Fuente: … · sinsesgo.com», con el dominio en negritas y enlazado.
+# Requisito permanente (dic 2026): cualquier captura o gráfica compartida debe llevar a la página.
+DOMINIO = 'sinsesgo.com'
+FIRMA = '<a class="pub-dom" href="https://sinsesgo.com"><b>sinsesgo.com</b></a>'
+
+
+def firma_pie():
+    """« · sinsesgo.com» para pies de gráfica escritos a mano (explorador, histogramas)."""
+    return ' <span class="pub-sig">· %s</span>' % FIRMA
+
+
 def figura(fid, n, titulo, subtitulo, svg_ancho, svg_movil, refs, tabla, descargas, nota=None, clase=''):
     """Bloque <figure> completo: título y subtítulo en HTML (indexables), gráfica en dos tamaños, nota,
     referencias abreviadas enlazadas a las fuentes completas y una barra compacta de herramientas:
@@ -288,7 +299,7 @@ def figura(fid, n, titulo, subtitulo, svg_ancho, svg_movil, refs, tabla, descarg
             '<div class="pub-fig-h"><a class="pub-fig-n" href="#%s">Gráfica %d</a><h3 id="%s-t">%s</h3><p class="pub-fig-s">%s</p></div>'
             '<div class="pub-fig-c"><div class="v-w">%s</div><div class="v-m">%s</div></div>'
             '%s'
-            '<figcaption class="pub-fig-bar"><p class="pub-fig-ref">%s: %s <span class="pub-sig">· Sin Sesgo</span></p>'
+            '<figcaption class="pub-fig-bar"><p class="pub-fig-ref">%s: %s <span class="pub-sig">· <a class="pub-dom" href="https://sinsesgo.com"><b>sinsesgo.com</b></a></span></p>'
             '<div class="pub-tools" role="group" aria-label="Herramientas de la gráfica %d">'
             '<button type="button" class="pub-t" data-accion="ampliar" data-fig="%s">%s<span>Ampliar</span></button>'
             '<button type="button" class="pub-t" data-accion="datos" aria-expanded="false" aria-controls="%s-datos">%s<span>Datos</span></button>'

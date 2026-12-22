@@ -22,6 +22,7 @@ La línea se declara en `brief.yml → linea_editorial` del pipeline de contenid
 3. **Cifras en Instrument Serif** dentro de la gráfica, grandes y escritas sobre el dato; la cifra del hallazgo, en itálica coral.
 4. **Encabezado de lámina** con el glifo de la diana, «México, en datos», el tema y el número de la investigación en itálica («N.º 06»).
 5. **Pie** con filete tinta, fuente, dirección del artículo, **sinsesgo.com en negrita** y el logotipo oficial (`assets/img/logo-ink.png`).
+6. **Pie de cada gráfica en la página** (escritorio, móvil y vista ampliada): «Fuente: INEGI (2026a) · **sinsesgo.com**», con el dominio en negritas (800, 14 px), en tinta (blanco sobre fondo tinta) y enlazado a https://sinsesgo.com. Lo genera `pubkit.figura()`; los pies escritos a mano usan `pubkit.firma_pie()`. El SVG descargable lleva el mismo pie dentro de la imagen («Fuente: … · sinsesgo.com», enlazado) y la lámina PNG, sinsesgo.com en negrita junto al logotipo en ambos estilos. Requisito permanente: lo comprueban `tests/publicaciones.test.mjs` y la regla `pie_dominio` del control de calidad visual.
 
 Influencia de Latinometrics que se conserva: el dato como protagonista, titulares de hallazgo, anotaciones sobre los datos, cartogramas, mapas de áreas y cuadrículas, cifras destacadas y composiciones según la historia. Lo que no se usa: su barra superior con la marca, su serif negra y pesada, su paleta, sus ilustraciones decorativas y la fila de tres cifras al pie como plantilla.
 
