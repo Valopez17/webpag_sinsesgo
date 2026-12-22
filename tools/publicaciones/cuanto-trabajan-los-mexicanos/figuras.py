@@ -520,7 +520,7 @@ def histograma(D, au):
             '<p class="pj-hd-n">La última barra agrupa las jornadas de 85 horas o más. En azul, menos de 45 horas; en coral, 45 horas o más.</p>'
             '<div class="pub-tw"><table class="pj-hd-tb"><caption>Las diez jornadas más frecuentes en México</caption><thead><tr><th scope="col">Lugar</th><th scope="col">Horas semanales</th>'
             '<th scope="col">Personas estimadas</th><th scope="col">Porcentaje</th></tr></thead><tbody>%s</tbody></table></div>'
-            '<p class="pub-fig-ref">Fuente: elaboración de Sin Sesgo con microdatos de la <a href="#fuente-inegi-enoe-micro">ENOE del INEGI, 3T 2026</a>.</p></div></details>') % (sw, sm, filas), vals
+            '<p class="pub-fig-ref">Fuente: elaboración de Sin Sesgo con microdatos de la <a href="#fuente-inegi-enoe-micro">ENOE del INEGI, 3T 2026</a>. <span class="pub-sig">· <a class="pub-dom" href="https://sinsesgo.com"><b>sinsesgo.com</b></a></span></p></div></details>') % (sw, sm, filas), vals
 
 
 # ------------------------------------------------------------------ encabezado, portada y biblioteca

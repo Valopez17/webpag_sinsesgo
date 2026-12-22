@@ -252,14 +252,16 @@ for p in REG['publicaciones']:
         vb = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', s['svg_descarga']).groups()
         cw, ch = float(vb[0]), float(vb[1])
         W, H = cw + 80, ch + 210
-        alone = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d">'
+        alone = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 %d %d" width="%d" height="%d">'
                  '<rect width="100%%" height="100%%" fill="#FFFFFF"/>'
                  '<text x="40" y="66" font-family="\'Instrument Serif\',Georgia,serif" font-size="40" fill="#17212B">%s</text>'
                  '<text x="40" y="98" font-family="Manrope,Arial,sans-serif" font-size="15" fill="#3A4651">%s</text>'
                  '<g transform="translate(40 130)">%s</g>'
-                 '<text x="40" y="%d" font-family="Manrope,Arial,sans-serif" font-size="12" fill="#55606B">Fuente: %s</text>'
-                 '<text x="%d" y="%d" text-anchor="end" font-family="\'Instrument Serif\',Georgia,serif" font-size="16" fill="#17212B">Sin Sesgo · México, en datos · <tspan font-family="Manrope,Arial,sans-serif" font-weight="800">sinsesgo.com</tspan></text></svg>') % (
-            W, H, W, H, esc(s['titulo']), esc(re.sub('<[^>]+>', '', s['subtitulo'])), inner, H - 36, esc(s['fuente'][:150]), W - 40, H - 36)
+                 # pie: «Fuente: … · sinsesgo.com», con el dominio en negritas y enlazado (requisito permanente, dic 2026)
+                 '<text x="40" y="%d" font-family="Manrope,Arial,sans-serif" font-size="13" fill="#3A4651">Fuente: %s · '
+                 '<a href="https://sinsesgo.com" xlink:href="https://sinsesgo.com"><tspan font-weight="800" fill="#17212B">sinsesgo.com</tspan></a></text>'
+                 '<text x="%d" y="%d" text-anchor="end" font-family="\'Instrument Serif\',Georgia,serif" font-size="16" fill="#17212B">Sin Sesgo · México, en datos</text></svg>') % (
+            W, H, W, H, esc(s['titulo']), esc(re.sub('<[^>]+>', '', s['subtitulo'])), inner, H - 58, esc(s['fuente'][:150]), W - 40, H - 30)
         open(os.path.join(root, assets_rel, s['id'] + '.svg'), 'w', encoding='utf-8').write(alone)
     ARCH = list(B.get('descargas', []))
     ARCH += [(s['id'] + '-redes.png', 'Gráfica %d para redes (PNG)' % s['n'], s['titulo']) for s in sociales if s['social']]

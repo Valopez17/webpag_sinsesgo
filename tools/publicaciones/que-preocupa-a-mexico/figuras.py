@@ -124,7 +124,7 @@ def explorador(data, prec, temas, estados, nombre_a_ent, base_url):
             'Las flechas recorren la tabla; Intro sobre el nombre de una preocupación ordena las entidades.</caption>'
             '<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
             '<p class="pub-fig-ref">Fuente: elaboración de Sin Sesgo con microdatos de la <a href="#fuente-inegi-envipe-2026">ENVIPE 2026 del INEGI</a>, pregunta 4.2. '
-            'Respuestas múltiples: los porcentajes no suman 100 %%. Ordenamientos descriptivos, sin pruebas de significancia. Intervalos de confianza: cálculo propio.</p>'
+            'Respuestas múltiples: los porcentajes no suman 100 %%. Ordenamientos descriptivos, sin pruebas de significancia. Intervalos de confianza: cálculo propio. <span class="pub-sig">· <a class="pub-dom" href="https://sinsesgo.com"><b>sinsesgo.com</b></a></span></p>'
             '</section>') % (top, opt_tema, opt_ent, base_url, base_url, ley, ''.join(th), ''.join(filas))
 
 

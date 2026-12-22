@@ -81,7 +81,7 @@
    v.innerHTML='';v.appendChild(clon);
    var sub=fig.querySelector('.pub-fig-s');zoom.querySelector('.pub-zoom-s').textContent=sub?sub.textContent:'';
    x.innerHTML='';
-   [].slice.call(fig.querySelectorAll('.pub-fig-note,.pub-fig-ref')).forEach(function(n){x.appendChild(n.cloneNode(true))});
+   [].slice.call(fig.querySelectorAll('.pub-fig-note,.pub-fig-ref')).filter(function(n){return !n.parentElement.closest('.pub-fig-note')}).forEach(function(n){x.appendChild(n.cloneNode(true))});
    esc.setAttribute('aria-pressed','false');esc.textContent='Acercar';
    zoom.querySelector('#pub-zoom-t').textContent=(fig.querySelector('.pub-fig-n')||{}).textContent+'. '+(fig.querySelector('h3')||{}).textContent;
    zoom.showModal();zoom.querySelector('.pub-zoom-c').scrollTop=0;track('chart_zoom',{chart:id});

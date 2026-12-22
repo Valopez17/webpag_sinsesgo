@@ -26,6 +26,7 @@ h1{font:400 90px/.94 'Instrument Serif',serif;letter-spacing:-.02em;margin-top:3
 .f p{font:500 21px/1.4 Manrope}
 .f p b{font-weight:800}
 .f img{height:52px;width:auto}
+.f .dominio{margin-left:auto;font:800 28px/52px Manrope,sans-serif;white-space:nowrap;letter-spacing:-.02em}
 /* sistema editorial 2026: encabezado con la diana, titular con el hallazgo en itálica coral, pie con filete y logotipo */
 .ed{width:1080px;height:1350px;background:#F3F0E9;color:#17212B;padding:58px 64px 46px;display:flex;flex-direction:column}
 .ed-k{display:flex;align-items:center;gap:12px;font:800 16px/1 Manrope;letter-spacing:.16em;text-transform:uppercase}
@@ -60,6 +61,27 @@ def cargar(pg, html):
     os.remove(path)
 
 
+JS_FIRMA = '''(sel) => { const f = document.querySelector(sel); if (!f) return null;
+    const d = f.querySelector('.dominio'), l = f.querySelector('img'), p = f.querySelector('p'); if (!d || !l) return null;
+    const r = d.getBoundingClientRect(), rl = l.getBoundingClientRect();
+    return {texto: d.textContent.trim(), peso: +getComputedStyle(d).fontWeight, px: parseFloat(getComputedStyle(d).fontSize),
+            visible: r.width > 0 && r.top >= 0 && r.bottom <= 1350, junto_logo: Math.abs(rl.left - r.right) < 80, pie: p ? p.textContent : ''} }'''
+
+
+def firmar(pg, sel, s, url, out, laminas):
+    """Requisito permanente de toda lámina PNG: sinsesgo.com visible y en negrita junto al logotipo,
+    además de la fuente y la URL del artículo. Si no se cumple, el build se detiene."""
+    firma = pg.evaluate(JS_FIRMA, sel)
+    if not firma or firma['texto'] != 'sinsesgo.com' or firma['peso'] < 700 or firma['px'] < 24 or not firma['visible'] \
+            or not firma['junto_logo'] or url not in firma['pie'] or 'Fuente' not in firma['pie']:
+        raise SystemExit('La lámina %s no cumple la firma: sinsesgo.com en negrita junto al logotipo, fuente y URL (%r)' % (s['id'], firma))
+    laminas.append({'archivo': s['id'] + '-redes.png', 'ancho': 1080, 'alto': 1350, 'dominio': firma['texto'],
+                    'dominio_peso': firma['peso'], 'dominio_px': firma['px'], 'junto_logo': firma['junto_logo'], 'url': url,
+                    'fuente': s['fuente']})
+    pg.screenshot(path=os.path.join(out, s['id'] + '-redes.png'))
+    print('  ', s['id'] + '-redes.png')
+
+
 def render(root, p, sociales, assets_rel, cats, figs):
     from playwright.sync_api import sync_playwright
     fonts = os.path.join(root, 'tools', 'fonts')
@@ -88,18 +110,7 @@ def render(root, p, sociales, assets_rel, cats, figs):
                 if alto > 1350:
                     raise SystemExit('La lámina %s no cabe en 1080×1350 (%d px de alto)' % (s['id'], alto))
                 # requisito permanente: sinsesgo.com visible y en negrita junto al logotipo, además de la fuente y la URL del artículo
-                firma = pg.evaluate('''() => { const d = document.querySelector('.ed-f .dominio'), l = document.querySelector('.ed-f img'),
-                    p = document.querySelector('.ed-f p'); if (!d || !l) return null; const r = d.getBoundingClientRect(), rl = l.getBoundingClientRect();
-                    return {texto: d.textContent.trim(), peso: +getComputedStyle(d).fontWeight, px: parseFloat(getComputedStyle(d).fontSize),
-                            visible: r.width > 0 && r.bottom <= 1350, junto_logo: Math.abs(rl.left - r.right) < 80, pie: p ? p.textContent : ''} }''')
-                if not firma or firma['texto'] != 'sinsesgo.com' or firma['peso'] < 700 or not firma['visible'] or not firma['junto_logo'] \
-                        or url not in firma['pie'] or 'Fuente' not in firma['pie']:
-                    raise SystemExit('La lámina %s no cumple la firma: sinsesgo.com en negrita junto al logotipo, fuente y URL (%r)' % (s['id'], firma))
-                laminas.append({'archivo': s['id'] + '-redes.png', 'ancho': 1080, 'alto': 1350, 'dominio': firma['texto'],
-                                'dominio_peso': firma['peso'], 'dominio_px': firma['px'], 'junto_logo': firma['junto_logo'], 'url': url,
-                                'fuente': s['fuente']})
-                pg.screenshot(path=os.path.join(out, s['id'] + '-redes.png'))
-                print('  ', s['id'] + '-redes.png')
+                firmar(pg, '.ed-f', s, url, out, laminas)
                 continue
             oscuro = so['fondo'] == INK
             txt = MARFIL if oscuro else INK
@@ -109,14 +120,13 @@ def render(root, p, sociales, assets_rel, cats, figs):
             body = ('<div class="pz" style="width:1080px;height:1350px;background:%s;color:%s;--acc:%s;--pie:%s;--pietxt:%s">'
                     '<p class="k">México, en datos <b>%s</b><span class="n">%s</span></p>'
                     '<h1>%s</h1><p class="s">%s</p><div class="c">%s</div>'
-                    '<div class="f"><p>Fuente: <b>%s</b><br>%s</p><img src="%s" alt=""></div></div>') % (
+                    '<div class="f"><p>Fuente: <b>%s</b><br>%s</p><strong class="dominio">sinsesgo.com</strong><img src="%s" alt=""></div></div>') % (
                 so['fondo'], txt, acc, pie, pietxt, esc(cat),
                 esc((so.get('serie') or 'Elecciones 2027') + (' · %d/%d' % (min(s['n'], total), total) if total > 1 else '')), esc(so['titulo']), esc(so['sub']),
                 s['svg_social'], esc(s['fuente']), url, logo)
             pg.set_viewport_size({'width': 1080, 'height': 1350})
             cargar(pg, page(body, 1080, 1350, fonts))
-            pg.screenshot(path=os.path.join(out, s['id'] + '-redes.png'))
-            print('  ', s['id'] + '-redes.png')
+            firmar(pg, '.f', s, url, out, laminas)
         # Portada 1200×630: banda tinta, titular y cartograma con el hallazgo
         mapa = figs.get('HERO_PORTADA') or figs['HERO'].split('<div class="v-m">')[0].replace('<div class="v-w">', '')
         # Color de portada por investigación (registro.json → "portada"), dentro de la paleta editorial institucional.
