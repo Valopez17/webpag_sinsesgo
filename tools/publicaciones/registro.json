@@ -160,6 +160,34 @@
    ],
    "imagen_alt": "Franja con la proporción del gasto del hogar destinada a alimentos en las 32 entidades, de Coahuila a Chiapas",
    "hero_pie": ""
+  },
+  {
+   "slug": "margen-de-error-encuestas",
+   "numero": "004",
+   "estado": "publicada",
+   "categoria": "electoral",
+   "titulo": "¿Qué significa el margen de error de una encuesta electoral?",
+   "titulo_seo": "Margen de error en encuestas electorales: cómo leerlo | Sin Sesgo",
+   "descripcion": "Qué mide el margen de error, por qué la ventaja entre dos opciones tiene un margen casi del doble y qué datos exige el INE publicar en cada encuesta.",
+   "entradilla": "Una guía para leer encuestas rumbo a 2027: qué mide el margen de error, por qué una ventaja de 4 puntos puede no significar nada y por qué una encuesta nacional no sirve para medir una entidad.",
+   "resumen_tarjeta": "±3.1 puntos con 1,000 entrevistas, pero ±5.5 para la ventaja entre dos opciones. Cómo leer el margen de error.",
+   "autor": {
+    "tipo": "Person",
+    "nombre": "Valeria Falcón",
+    "foto": "valeria-falcon"
+   },
+   "fecha_publicacion": "2026-12-23",
+   "fecha_actualizacion": "2026-12-23",
+   "lectura_min": 6,
+   "etiquetas": [
+    "Encuestas",
+    "Margen de error",
+    "Metodología",
+    "Elecciones 2027",
+    "INE"
+   ],
+   "imagen_alt": "Gráfica del margen de error de una encuesta según el número de entrevistas",
+   "hero_pie": ""
   }
  ],
  "reutilizacion": {
