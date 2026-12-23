@@ -1,0 +1,38 @@
+{
+ "publicacion": "margen-de-error-encuestas",
+ "laminas": [
+  {
+   "archivo": "fig-curva-redes.png",
+   "ancho": 1080,
+   "alto": 1350,
+   "dominio": "sinsesgo.com",
+   "dominio_peso": 800,
+   "dominio_px": 30,
+   "junto_logo": true,
+   "url": "sinsesgo.com/publicaciones/margen-de-error-encuestas",
+   "fuente": "Sin Sesgo con AAPOR e Pew Research Center"
+  },
+  {
+   "archivo": "fig-ventaja-redes.png",
+   "ancho": 1080,
+   "alto": 1350,
+   "dominio": "sinsesgo.com",
+   "dominio_peso": 800,
+   "dominio_px": 30,
+   "junto_logo": true,
+   "url": "sinsesgo.com/publicaciones/margen-de-error-encuestas",
+   "fuente": "Sin Sesgo con Pew Research Center"
+  },
+  {
+   "archivo": "fig-entidades-redes.png",
+   "ancho": 1080,
+   "alto": 1350,
+   "dominio": "sinsesgo.com",
+   "dominio_peso": 800,
+   "dominio_px": 30,
+   "junto_logo": true,
+   "url": "sinsesgo.com/publicaciones/margen-de-error-encuestas",
+   "fuente": "Sin Sesgo con INE e AAPOR"
+  }
+ ]
+}
