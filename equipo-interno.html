@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mis visitas · Sin Sesgo</title>
+
+<style>
+body{background:#f3f0e9;color:#162331;font:18px/1.55 system-ui;margin:0}
+main{width:min(88%,570px);margin:10vh auto;border-top:2px solid;padding-top:24px}
+b{letter-spacing:.16em;font-size:14px}h1{font:normal clamp(46px,8vw,78px)/1.04 Georgia;margin:36px 0}
+#estado{font-weight:bold;color:#264993}button{font:inherit;font-weight:bold;background:#203f84;color:white;border:0;padding:13px 21px;cursor:pointer}
+small{display:block;margin-top:32px;border-top:1px solid;padding-top:15px}
+</style></head>
+<body><main><b>SIN SESGO</b><h1>Mis visitas a sinsesgo.com</h1>
+<p>Elige si quieres excluir tu actividad de Google Analytics en este navegador. La preferencia se guarda en una cookie por hasta un año y funciona aunque cambies de red.</p>
+<p id="estado" role="status">Comprobando la preferencia…</p>
+<button id="cambiar" disabled>Configurar</button><noscript>Activa JavaScript para cambiar esta preferencia.</noscript>
+<small>Recarga las pestañas abiertas después de hacer cambios. Repite el ajuste en cada dispositivo o perfil y si borras las cookies o caducan. La configuración de Search Console permanece igual.</small>
+</main><script>
+(() => {
+  const name = '__Host-ss_interno';
+  const internal = () => {
+    try { return document.cookie.split(';').some(pair => pair.trim() === name + '=1'); }
+    catch { return false; }
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    const status = document.querySelector('#estado');
+    const button = document.querySelector('#cambiar');
+    if (!status || !button) return;
+    function show() {
+      const on = internal();
+      status.textContent = on ? 'Exclusión activa en este navegador' : 'Exclusión desactivada';
+      button.textContent = on ? 'Volver a incluir mis visitas' : 'Excluir mis visitas';
+      button.disabled = false;
+    }
+    show();
+    button.addEventListener('click', () => {
+      const enable = !internal();
+      try {
+        document.cookie = name + '=' + (enable ? '1' : '') +
+          '; Path=/; Secure; SameSite=Lax; Max-Age=' + (enable ? '31536000' : '0');
+      } catch {}
+      show();
+      if (internal() !== enable) status.textContent = 'No se pudo guardar el cambio. Revisa los permisos de cookies.';
+    });
+  });
+})();
+</script></body></html>

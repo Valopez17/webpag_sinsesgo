@@ -84,7 +84,12 @@ test('Estructura: secciones pedidas, galería de seis servicios con desplegables
   }
   assert.ok(!/open/.test((p.match(/<details class="mk-faq"[^>]*>/g) || []).join('')), 'preguntas frecuentes cerradas al inicio');
   assert.ok(!/5k\+|5,000 personas|personas en campo/.test(main), 'sin la cifra de personas en campo hasta validarla');
-  assert.equal((main.match(/que-preocupa-a-mexico/g) || []).length, 2, 'la investigación 002 solo en «México, en datos» (enlace e imagen)');
+  const bloque = main.match(/<section class="mk-pubs"[\s\S]*?<\/section>/)[0];
+  assert.ok(!main.replace(bloque, '').includes('que-preocupa-a-mexico'), 'la investigación 002 solo puede aparecer en México, en datos');
+  for (const [,slug] of bloque.matchAll(/class="mk-pub" href="\/publicaciones\/([^"]+)"/g)) {
+    assert.ok(bloque.includes(`src="/assets/publicaciones/${slug}/portada.jpg"`), slug);
+    assert.equal(main.split(slug).length - 1, 2, 'solo enlace e imagen por investigación');
+  }
   assert.match(p, /Ejemplos ilustrativos con datos ficticios/);
   assert.equal((p.match(/<details class="mk-faq"/g) || []).length, 8, 'ocho preguntas frecuentes');
   assert.ok(!/entrevista-vivienda|<picture|<img [^>]*opt\//.test(main), 'sin fotografías');
@@ -205,7 +210,12 @@ test('Enlaces internos: inicio, pie, publicaciones y recursos locales existentes
   for (const f of ['index.html', 'encuestas-electorales.html', 'publicaciones.html']) assert.match(read(f), /<li><a href="\/investigacion-de-mercados">Investigación de mercados<\/a><\/li>/, f);
   assert.match(p, /<li><a href="\/investigacion-de-mercados" aria-current="page">/);
   const reg = JSON.parse(read('tools/publicaciones/registro.json'));
-  for (const pub of reg.publicaciones.filter((x) => x.estado === 'publicada')) assert.ok(p.includes(`href="/publicaciones/${pub.slug}"`), pub.slug);
+  const publicadas = reg.publicaciones.filter(x => x.estado === 'publicada')
+    .sort((a,b) => b.fecha_publicacion.localeCompare(a.fecha_publicacion));
+  const tarjetas = [...p.matchAll(/class="mk-pub" href="\/publicaciones\/([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(tarjetas, publicadas.slice(0,3).map(x => x.slug), 'tres publicaciones más recientes en orden');
+  assert.ok(p.includes(`<dt>${publicadas.length}</dt><dd>investigaciones públicas`));
+  for (const pub of publicadas) assert.ok(read('publicaciones.html').includes(`href="/publicaciones/${pub.slug}"`), pub.slug);
   assert.match(p, /href="\/publicaciones"/); assert.match(p, /href="\/encuestas-electorales"/);
   for (const m of p.matchAll(/(?:src|href|srcset)="(\/assets\/[^" ]+)"/g)) assert.ok(fs.existsSync(path.join(root, m[1])), m[1]);
   assert.match(p, /<link rel="stylesheet" href="\/assets\/css\/mercados\.css">/);
