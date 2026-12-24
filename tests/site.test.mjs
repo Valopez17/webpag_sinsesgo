@@ -133,6 +133,12 @@ test('Sin rastreadores ni secretos; configuración del Worker intacta', () => {
   assert.ok(pages.length >= 3);
   for (const f of pages) {
     const h = read(f);
+    if (f === 'equipo-interno.html') {
+      assert.doesNotMatch(h, /googletagmanager|google-analytics|gtag\(|<script[^>]+src=/);
+      assert.match(h, /name="robots" content="noindex,nofollow"/);
+      assert.doesNotMatch(read('sitemap.xml'), /equipo-interno/);
+      continue;
+    }
     assert.equal((h.match(/googletagmanager\.com\/gtm\.js\?id=/g) || []).length, 1, `${f}: un solo GTM`);
     assert.match(h, /'dataLayer','GTM-NGPRJS52'\)/, `${f}: contenedor GTM`);
     assert.match(h, /<body[^>]*>\n<!-- Google Tag Manager \(noscript\) -->\n<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html\?id=GTM-NGPRJS52"/, `${f}: noscript tras <body>`);
@@ -313,4 +319,30 @@ test('Formulario de cotización: el panel tiene alto acotado y se desplaza, para
   assert.match(css, /\.mdl-main\{display:flex;min-height:0;max-height:calc\(100dvh - 32px\);overflow-y:auto\}/);
   assert.match(css, /\.mdl-main\{max-height:100dvh\}/);
   assert.match(css, /\.mdl-foot\{position:sticky;bottom:0/);
+});
+
+test('Exclusión por navegador antes del consentimiento y de GTM en cada página pública', async () => {
+  const vm = await import('node:vm');
+  const archivos = ['404.html', ...[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => (new URL(m[1]).pathname.slice(1) || 'index') + '.html')];
+  for (const f of archivos) {
+    const h = read(f);
+    const scripts = [...h.split('</head>')[0].matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+    const gtm = scripts.findIndex(s=>s.includes('googletagmanager.com/gtm.js'));
+    const guard = scripts.findIndex(s=>s.includes('__Host-ss_interno'));
+    const consent = scripts.findIndex(s=>s.includes("gtag('consent','default'"));
+    assert.ok(guard >= 0 && guard < consent && consent < gtm, f);
+    for (const cookie of ['', 'otra=1; __Host-ss_interno=1', '__Host-ss_interno=10', null]) {
+      let insertados = 0;
+      const context = {addEventListener(){}, document: {
+        addEventListener(){}, get cookie(){ if(cookie===null) throw Error('sin acceso'); return cookie; },
+        createElement(){return {};}, getElementsByTagName(){return [{parentNode:{insertBefore(){insertados++;}}}];}
+      }};
+      context.window=context;
+      vm.createContext(context);
+      for (const i of [guard,consent,gtm]) vm.runInContext(scripts[i],context);
+      const excluido = cookie === 'otra=1; __Host-ss_interno=1';
+      assert.equal(Boolean(context['ga-disable-G-SPRL9KR22Z']),excluido,f);
+      assert.equal(insertados,excluido ? 0 : 1,f);
+    }
+  }
 });

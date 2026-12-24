@@ -65,3 +65,9 @@ En GA4 (Administrar): registrar como dimensiones personalizadas de evento `cta_l
 - Los contadores públicos se guardan en el Durable Object `Reacciones` del Worker (`/api/reacciones`, binding `REACCIONES`, almacenamiento SQLite, migración `v1` en `wrangler.jsonc`). Cloudflare lo crea al desplegar; no requiere configuración en el panel.
 - Solo se guardan dos números por publicación (`l:<slug>`, `s:<slug>`). No se guarda la IP ni ningún dato de la persona; el límite por IP (30 acciones cada 10 min) vive en memoria del Worker.
 - El «me gusta» de cada navegador se recuerda en `localStorage` (`ss_like:<slug>`) para poder quitarlo. Es un contador orientativo: no impide que alguien lo infle borrando su almacenamiento.
+
+## Excluir las visitas del equipo aunque cambie la IP
+
+Abre /equipo-interno en el dominio principal y elige «Excluir mis visitas». Recarga las pestañas abiertas. Cada perfil usa su propia cookie __Host-ss_interno, sin identificadores personales, con vigencia máxima de un año. Si se borra o caduca, vuelve a activar la exclusión. Para revertirla usa «Volver a incluir mis visitas» y recarga las pestañas. La página de preferencias se sirve sin etiquetas y fuera del sitemap.
+
+El bloque de exclusión consulta la cookie antes del consentimiento, desactiva la medición de GA4 y omite la carga de GTM en el navegador marcado. El consentimiento de privacidad sigue siendo independiente. Para pruebas instrumentadas usa otro perfil. Esta opción no afecta al histórico de GA4, al registro del servidor ni a Search Console.
