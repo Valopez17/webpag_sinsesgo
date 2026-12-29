@@ -2,3 +2,9 @@
 # Las imágenes de assets/img/opt llevan un hash del contenido en el nombre: si cambian, cambia la URL.
 /assets/img/opt/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Los datos siguen disponibles para consulta y descarga. Permitir el rastreo.
+/assets/publicaciones/*.csv
+  X-Robots-Tag: noindex
+/assets/publicaciones/*.json
+  X-Robots-Tag: noindex
